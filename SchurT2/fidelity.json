@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "target": "SchurT2",
+  "sources_sha256": "17799f09969be13b3e00325c187517192b9eddb3812f594f48d2a031c212fd70",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "lean_theorem": "SchurT2.main",
+      "informal_statement": "The symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`) is well-formed (every literal in every clause is nonzero), every direct CNF formula `encD u` (`D(20u - 1; 4, 7, u)`) for natural `u` is well-formed, and if `encF ()` is unsatisfiable and `encD u` is unsatisfiable for every integer `u` with `7 <= u < 31`, then Ahmed and Schaal's Conjecture 2 holds at `(4, 7)`: for every integer `u >= 7`, `S(3; 4, 7, u) = 20u - 1` (that is, `1 <= 20u - 1`, `[1, 20u - 2]` admits a good 3-colouring for `(4, 7, u)`, and `[1, 20u - 1]` admits none).",
+      "lean_statement_sha256": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "lean_theorem": "SchurT2.symbolic_tail",
+      "informal_statement": "For every integer `U >= 31`, the fixed symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`) is well-formed, and if `encF ()` is unsatisfiable then `S(3; 4, 7, U) = 20U - 1`.",
+      "lean_statement_sha256": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0",
+      "nonvacuous_witness": "SchurT2Sanity.symbolic_tail_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "lean_theorem": "SchurT2.cell_D",
+      "informal_statement": "For every integer `u >= 7`, `7 <= u`, the direct CNF formula `encD u` (`D(20u - 1; 4, 7, u)`) is well-formed, and if `encD u` is unsatisfiable then `S(3; 4, 7, u) = 20u - 1`.",
+      "lean_statement_sha256": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1",
+      "nonvacuous_witness": "SchurT2Sanity.cell_D_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "lean_theorem": "SchurT2.lower_holds",
+      "informal_statement": "For every integer `u >= 7`, the explicit 3-colouring `colOf (lowF u)` of `[1, 20u - 2]` (colour 0 on `{1, 2, 18, 19}` and `{20u - 20, 20u - 19, 20u - 3, 20u - 2}`, colour 1 on `[3, 17]` and `[20u - 18, 20u - 4]`, and colour 2 on `[20, 20u - 21]`) contains no monochromatic solution of `x_1 + x_2 + x_3 = x_4` in colour 0, `x_1 + ... + x_6 = x_7` in colour 1, or `x_1 + ... + x_(u-1) = x_u` in colour 2.",
+      "lean_statement_sha256": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b",
+      "nonvacuous_witness": "SchurT2Sanity.lower_holds_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C5",
+      "is_main": true,
+      "lean_theorem": "SchurT2.dir_model",
+      "informal_statement": "For every natural number `N`, every integer `u >= 2`, and every 3-colouring `chi : Nat -> Fin 3` that is good on `[1, N]` for parameters `(4, 7, u)`, the direct CNF formula `dirClauses N [4, 7, u]` is satisfiable.",
+      "lean_statement_sha256": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331",
+      "nonvacuous_witness": "SchurT2Sanity.dir_model_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "lean_theorem": "SchurT2.restricts",
+      "informal_statement": "For all parameters `k : Fin 3 -> Nat`, all `N <= N'`, and every 3-colouring `chi : Nat -> Fin 3`, if `chi` is good on `[1, N']` for `k` then `chi` is good on `[1, N]` for `k` (confirming that `SchurValue` characterizes the exact least forcing threshold).",
+      "lean_statement_sha256": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc",
+      "nonvacuous_witness": "SchurT2Sanity.restricts_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "lean_theorem": "SchurT2.smallValue",
+      "informal_statement": "`S(3; 3, 3, 2) = 5`: `1 <= 5`, `[1, 4]` admits a good 3-colouring for `(3, 3, 2)`, and `[1, 5]` admits none (where colour 2 avoids `x_1 = x_2` and is unusable, recovering the classical 2-colour Schur number `S(2) = 5`).",
+      "lean_statement_sha256": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.CellStatement",
+      "justification": "CellStatement requires 7 ≤ u as its first conjunct, also an input to cell_D. Thus 20u ≥ 140 and 20u − 1 is exact wherever the cell applies.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.Conjecture47",
+      "justification": "Conjecture47 asks for a value only under 7 ≤ u. Both 20u − 1 and its predecessor are then positive and exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.HasSolution",
+      "justification": "All concrete equation lengths are at least 2. C6 permits k = 0 or 1, where k − 1 gives zero. The empty list sums to 0 and fails positivity on both intervals, so restriction still holds.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.SchurValue",
+      "justification": "The first conjunct 1 ≤ n guards n − 1. At n = 1 the predecessor interval is empty as required. At n = 0 the predicate already fails.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "SchurT2.colOf",
+      "justification": "The divisor is 3. Arbitrary functions can wrap, but each lowF branch returns 0, 1 or 2, fixed by remainder. The calibration 4 % 3 = 1 exercises actual wrapping.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.dirBase",
+      "justification": "The prefix has length i − 1 with i in 1…3 for [4,7,u]. Each earlier block uses signed (↑k − 1)N. No call takes a negative prefix or uses the last u as an earlier length.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.dirClauses",
+      "justification": "The loop gives 1 ≤ i ≤ ks.length, hence 0 ≤ i − 1 < ks.length. getD reads the correct parameter and never defaults. An empty list generates no lookup.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.dirKR",
+      "justification": "The loop has 1 ≤ y ≤ N, so N − y is exact and y = N admits no positive addend. Depth k − 1 is exact for k ≥ 2. At u = 0 the clamped depth meets N = 0 and emits nothing. At u = 1 the final signed depth 0 still has positive indices.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.encD",
+      "justification": "Only u = 0 clamps 20u − 1. This case is covered by all-natural well-formedness and gives the empty CNF. Direct value and UNSAT uses have u ≥ 7.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.exPairs",
+      "justification": "List.range (M + 1) gives a₁ ≤ M. Thus M + 1 − a₁ ≥ 1 exactly and a₂ ranges through M − a₁ inclusive. Offset bounds and shifts are signed.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.irange",
+      "justification": "Int.toNat implements max(0, hi − lo + 1), the inclusive interval size. An inverted intersection contributes no pairs. Across all 21 symbolic shifts the minimum raw inner length was 0.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.lowF",
+      "justification": "For u ≥ 7 the thresholds 20u − 20, 20u − 19 and 20u − 4 are at least 120, 121 and 136. The strict first comparison ends the middle block at 20u − 21.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.lower_holds",
+      "justification": "The input 7 ≤ u makes 20u − 2 ≥ 138. This is exactly the predecessor of the target, with both endpoints included.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.nrange",
+      "justification": "The length max(0, hi + 1 − lo) is correct even for inverted bounds. Depth 2…k−1 is empty at k = 2 and intentionally stays empty at k = 0,1 in the extra well-formedness cases.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symClauses",
+      "justification": "Every occurrence uses the same left-associated Nat computation in encF. With s = 4 and t = 7, 28 − 7 = 21 and 21 − 1 = 20. Hence the final row and the constant cutoff are both 20.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symKR",
+      "justification": "The fixed calls use k = 4 and 7, yielding upper depths 3 and 6. The transition and exclusion indices subtract after conversion to Int.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symbolic_tail",
+      "justification": "The hypothesis 31 ≤ U gives 20U ≥ 620, so 20U − 1 ≥ 619 and its predecessor is exact.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.dirR",
+      "justification": "Both j − 1 and the final subtraction of 1 use Int. dirBase and x are signed, and N is cast before multiplication. The separate Nat prefix i − 1 in dirBase is exact because dirClauses supplies i ≥ 1.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.exIndex",
+      "justification": "exOff and exLo return Int, and b is Int. The sum exOff B a + b subtracts the signed row minimum directly, even when that minimum is negative.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.exLo",
+      "justification": "The only minus is unary negation of B : Int. The Nat row a selects the branch, so positive B gives the negative lower offset −B for every nonzero row.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.exN",
+      "justification": "exOff B M, top and exLo B M are Int. Subtracting the row minimum and adding 1 both stay signed, including at top = −1 in encF.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.exOff",
+      "justification": "The zero row returns 0 explicitly. On the other branch a is cast to Int before subtracting 1, so the row offset uses signed arithmetic throughout.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symKP",
+      "justification": "The depth j is cast to Int before subtracting 1, and n − 1 is already signed. Negation applies to the cast of c and to five Int literals from symCol and symP. The range helpers compute list lengths separately and never clamp a literal or index.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symP",
+      "justification": "The factor c − 1 uses c : Int. The Nat parameter J is cast before adding 1, and the resulting product and index remain signed.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symPB",
+      "justification": "The factor (t : Int) − 1 casts t before subtraction. Even t = 0 gives a factor of −1, which multiplies n in Int.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symR",
+      "justification": "The depth j is Int, so j − 1 is signed even at j = 0. Both possible bases, the multiplier n and the offset e are Int.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.symR2",
+      "justification": "The factor (s : Int) − 1 subtracts after conversion. It equals −1 at s = 0, and the product with n and sum with symR1 n remain in Int.",
+      "blocking": false
+    }
+  ]
+}

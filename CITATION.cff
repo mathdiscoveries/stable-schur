@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+type: software
+message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+title: "Generalized 3-Color Schur Numbers S(3; 4, 7, u) = 20u - 1: Pure Core Lean 4 Lower Bound and Symbolic-SAT Reduction"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+license: "Apache-2.0"
+url: "https://mathdiscoveries.org/results/stable-schur"
+abstract: "Pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library, zero native_decide, standard axioms only) formalization of Ahmed and Schaal's Conjecture 2 at the pair (4, 7), targeting S(3; 4, 7, u) = 20u - 1 for all u >= 7. Proves 7 of 7 compared theorems (88 audited library theorems): unconditional explicit 3-colourings on [1, 20u - 2] for all u >= 7, direct and symbolic SAT encoding soundness and well-formedness, universal cell reductions, and the master implication from unsatisfiability of the symbolic formula F(4, 7, 30, 3) and the 24 direct formulas D(20u - 1; 4, 7, u) (7 <= u <= 30) to Conjecture 2 at (4, 7). The 25 SAT UNSAT certificates are checked externally by cake_lpr and enter the Lean theorems as explicit unsatisfiability hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

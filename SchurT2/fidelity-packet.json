@@ -1,0 +1,462 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SchurT2.CNF",
+      "type": "Type",
+      "value": "List (List Int)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.CellStatement",
+      "type": "SchurT2.CNF → Nat → Prop",
+      "value": "fun (D : SchurT2.CNF) (u : Nat) =>\n  7 ≤ u ∧ SchurT2.WellFormed D ∧ (¬SchurT2.Satisfiable D → SchurT2.SchurValue 4 7 u (20 * u - 1))"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.ChainStatement",
+      "type": "SchurT2.CNF → (Nat → SchurT2.CNF) → Nat → Prop",
+      "value": "fun (F : SchurT2.CNF) (D : Nat → SchurT2.CNF) (u0 : Nat) =>\n  SchurT2.WellFormed F ∧\n    (∀ (u : Nat), SchurT2.WellFormed (D u)) ∧\n      (¬SchurT2.Satisfiable F → (∀ (u : Nat), 7 ≤ u → u < u0 → ¬SchurT2.Satisfiable (D u)) → SchurT2.Conjecture47)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.Conjecture47",
+      "type": "Prop",
+      "value": "∀ (u : Nat), 7 ≤ u → SchurT2.SchurValue 4 7 u (20 * u - 1)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.Good",
+      "type": "(Fin 3 → Nat) → Nat → (Nat → Fin 3) → Prop",
+      "value": "fun (k : Fin 3 → Nat) (N : Nat) (χ : Nat → Fin 3) => ∀ (i : Fin 3), ¬SchurT2.HasSolution χ N i (k i)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.HasSolution",
+      "type": "(Nat → Fin 3) → Nat → Fin 3 → Nat → Prop",
+      "value": "fun (χ : Nat → Fin 3) (N : Nat) (i : Fin 3) (k : Nat) =>\n  ∃ (xs : List Nat),\n    xs.length = k - 1 ∧\n      (∀ (x : Nat), x ∈ xs → 1 ≤ x ∧ x ≤ N ∧ χ x = i) ∧\n        1 ≤ SchurT2.total xs ∧ SchurT2.total xs ≤ N ∧ χ (SchurT2.total xs) = i"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.Restricts",
+      "type": "Prop",
+      "value": "∀ (k : Fin 3 → Nat) (N N' : Nat) (χ : Nat → Fin 3), N ≤ N' → SchurT2.Good k N' χ → SchurT2.Good k N χ"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.Satisfiable",
+      "type": "SchurT2.CNF → Prop",
+      "value": "fun (φ : SchurT2.CNF) => ∃ (a : Nat → Bool), ∀ (c : List Int), c ∈ φ → ∃ (l : Int), l ∈ c ∧ a l.natAbs = decide (0 < l)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.SchurValue",
+      "type": "Nat → Nat → Nat → Nat → Prop",
+      "value": "fun (s t u n : Nat) =>\n  1 ≤ n ∧\n    (∃ (χ : Nat → Fin 3), SchurT2.Good (SchurT2.params s t u) (n - 1) χ) ∧\n      ¬∃ (χ : Nat → Fin 3), SchurT2.Good (SchurT2.params s t u) n χ"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.SmallValue",
+      "type": "Prop",
+      "value": "SchurT2.SchurValue 3 3 2 5"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.WellFormed",
+      "type": "SchurT2.CNF → Prop",
+      "value": "fun (φ : SchurT2.CNF) => ∀ (c : List Int), c ∈ φ → ∀ (l : Int), l ∈ c → l ≠ 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "SchurT2.colOf.eq_1",
+          "statement": "∀ (f : Nat → Nat) (x : Nat), SchurT2.colOf f x = ⟨f x % 3, ⋯⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "SchurT2.colOf",
+      "type": "(Nat → Nat) → Nat → Fin 3",
+      "value": "fun (f : Nat → Nat) (x : Nat) => ⟨f x % 3, ⋯⟩"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.dirBase",
+      "type": "Nat → List Nat → Nat → Int",
+      "value": "fun (N : Nat) (ks : List Nat) (i : Nat) =>\n  3 * ↑N + 1 +\n    List.foldl (fun (x1 x2 : Int) => x1 + x2) 0 (List.map (fun (k : Nat) => (↑k - 1) * ↑N) (List.take (i - 1) ks))",
+      "value_typed": "fun (N : Nat) (ks : List Nat) (i : Nat) =>\n  3 * (↑N : Int) + 1 +\n    List.foldl (fun (x1 x2 : Int) => x1 + x2) 0\n      (List.map (fun (k : Nat) => ((↑k : Int) - 1) * (↑N : Int)) (List.take (i - 1) ks))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.dirClauses",
+      "type": "Nat → List Nat → SchurT2.CNF",
+      "value": "fun (N : Nat) (ks : List Nat) =>\n  List.flatMap\n      (fun (x : Nat) =>\n        [[SchurT2.dirCol (↑x) 1, SchurT2.dirCol (↑x) 2, SchurT2.dirCol (↑x) 3],\n          [-SchurT2.dirCol (↑x) 1, -SchurT2.dirCol (↑x) 2], [-SchurT2.dirCol (↑x) 1, -SchurT2.dirCol (↑x) 3],\n          [-SchurT2.dirCol (↑x) 2, -SchurT2.dirCol (↑x) 3]])\n      (SchurT2.nrange 1 N) ++\n    List.flatMap (fun (i : Nat) => SchurT2.dirKR N ks i (ks.getD (i - 1) 0)) (SchurT2.nrange 1 ks.length)",
+      "value_typed": "fun (N : Nat) (ks : List Nat) =>\n  List.flatMap\n      (fun (x : Nat) =>\n        [[SchurT2.dirCol (↑x : Int) 1, SchurT2.dirCol (↑x : Int) 2, SchurT2.dirCol (↑x : Int) 3],\n          [-SchurT2.dirCol (↑x : Int) 1, -SchurT2.dirCol (↑x : Int) 2],\n          [-SchurT2.dirCol (↑x : Int) 1, -SchurT2.dirCol (↑x : Int) 3],\n          [-SchurT2.dirCol (↑x : Int) 2, -SchurT2.dirCol (↑x : Int) 3]])\n      (SchurT2.nrange 1 N) ++\n    List.flatMap (fun (i : Nat) => SchurT2.dirKR N ks i (ks.getD (i - 1) 0)) (SchurT2.nrange 1 ks.length)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.dirCol",
+      "type": "Int → Int → Int",
+      "value": "fun (x i : Int) => 3 * (x - 1) + i"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.dirKR",
+      "type": "Nat → List Nat → Nat → Nat → SchurT2.CNF",
+      "value": "fun (N : Nat) (ks : List Nat) (i k : Nat) =>\n  List.map (fun (x : Nat) => [-SchurT2.dirCol ↑x ↑i, SchurT2.dirR N ks i 1 ↑x]) (SchurT2.nrange 1 N) ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.flatMap\n            (fun (y : Nat) =>\n              List.map\n                (fun (a : Nat) =>\n                  [-SchurT2.dirR N ks i (↑j - 1) ↑y, -SchurT2.dirCol ↑a ↑i, SchurT2.dirR N ks i (↑j) (↑y + ↑a)])\n                (SchurT2.nrange 1 (N - y)))\n            (SchurT2.nrange 1 N))\n        (SchurT2.nrange 2 (k - 1)) ++\n    List.map (fun (x : Nat) => [-SchurT2.dirR N ks i (↑k - 1) ↑x, -SchurT2.dirCol ↑x ↑i]) (SchurT2.nrange 1 N)",
+      "value_typed": "fun (N : Nat) (ks : List Nat) (i k : Nat) =>\n  List.map (fun (x : Nat) => [-SchurT2.dirCol (↑x : Int) (↑i : Int), SchurT2.dirR N ks i 1 (↑x : Int)])\n        (SchurT2.nrange 1 N) ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.flatMap\n            (fun (y : Nat) =>\n              List.map\n                (fun (a : Nat) =>\n                  [-SchurT2.dirR N ks i ((↑j : Int) - 1) (↑y : Int), -SchurT2.dirCol (↑a : Int) (↑i : Int),\n                    SchurT2.dirR N ks i (↑j : Int) ((↑y : Int) + (↑a : Int))])\n                (SchurT2.nrange 1 (N - y)))\n            (SchurT2.nrange 1 N))\n        (SchurT2.nrange 2 (k - 1)) ++\n    List.map\n      (fun (x : Nat) => [-SchurT2.dirR N ks i ((↑k : Int) - 1) (↑x : Int), -SchurT2.dirCol (↑x : Int) (↑i : Int)])\n      (SchurT2.nrange 1 N)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.dirR",
+      "type": "Nat → List Nat → Nat → Int → Int → Int",
+      "value": "fun (N : Nat) (ks : List Nat) (i : Nat) (j x : Int) => SchurT2.dirBase N ks i + (j - 1) * ↑N + x - 1",
+      "value_typed": "fun (N : Nat) (ks : List Nat) (i : Nat) (j x : Int) => SchurT2.dirBase N ks i + (j - 1) * (↑N : Int) + x - 1"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.encD",
+      "type": "Nat → SchurT2.CNF",
+      "value": "fun (u : Nat) => SchurT2.dirClauses (20 * u - 1) [4, 7, u]"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.encF",
+      "type": "Unit → SchurT2.CNF",
+      "value": "fun (x : Unit) => SchurT2.symClauses 4 7 30 3 (-1)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.exHi",
+      "type": "Nat → Int → Int → Nat → Int",
+      "value": "fun (M : Nat) (B top : Int) (a : Nat) => if a = M then top else B"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.exIndex",
+      "type": "Int → Nat → Int → Int",
+      "value": "fun (B : Int) (a : Nat) (b : Int) => SchurT2.exOff B a + b - SchurT2.exLo B a"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.exLo",
+      "type": "Int → Nat → Int",
+      "value": "fun (B : Int) (a : Nat) => if a = 0 then 1 else -B"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.exN",
+      "type": "Nat → Int → Int → Int",
+      "value": "fun (M : Nat) (B top : Int) => SchurT2.exOff B M + top - SchurT2.exLo B M + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.exOff",
+      "type": "Int → Nat → Int",
+      "value": "fun (B : Int) (a : Nat) => if a = 0 then 0 else B + (↑a - 1) * (2 * B + 1)",
+      "value_typed": "fun (B : Int) (a : Nat) => if a = 0 then 0 else B + ((↑a : Int) - 1) * (2 * B + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.exPairs",
+      "type": "Nat → Int → Int → Int → List (Int × Int × Int)",
+      "value": "fun (M : Nat) (B top shift : Int) =>\n  List.flatMap\n    (fun (a1 : Nat) =>\n      List.flatMap\n        (fun (a2 : Nat) =>\n          List.flatMap\n            (fun (b1 : Int) =>\n              List.map\n                (fun (b2 : Int) =>\n                  (SchurT2.exOff B a1 + b1 - SchurT2.exLo B a1, SchurT2.exOff B a2 + b2 - SchurT2.exLo B a2,\n                    SchurT2.exOff B (a1 + a2) + b1 + b2 - shift - SchurT2.exLo B (a1 + a2)))\n                (SchurT2.irange (max (SchurT2.exLo B a2) (SchurT2.exLo B (a1 + a2) + shift - b1))\n                  (min (SchurT2.exHi M B top a2) (SchurT2.exHi M B top (a1 + a2) + shift - b1))))\n            (SchurT2.irange (SchurT2.exLo B a1) (SchurT2.exHi M B top a1)))\n        (List.range (M + 1 - a1)))\n    (List.range (M + 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.irange",
+      "type": "Int → Int → List Int",
+      "value": "fun (lo hi : Int) => List.map (fun (k : Nat) => lo + ↑k) (List.range (hi - lo + 1).toNat)",
+      "value_typed": "fun (lo hi : Int) => List.map (fun (k : Nat) => lo + (↑k : Int)) (List.range (hi - lo + 1).toNat)"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.lowF",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (u x : Nat) =>\n  if x ≤ 2 then 0\n  else\n    if x ≤ 17 then 1\n    else\n      if x ≤ 19 then 0\n      else if x < 20 * u - 20 then 2 else if x ≤ 20 * u - 19 then 0 else if x ≤ 20 * u - 4 then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.nrange",
+      "type": "Nat → Nat → List Nat",
+      "value": "fun (lo hi : Nat) => List.map (fun (k : Nat) => lo + k) (List.range (hi + 1 - lo))"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.params",
+      "type": "Nat → Nat → Nat → Fin 3 → Nat",
+      "value": "fun (s t u : Nat) (i : Fin 3) => if ↑i = 0 then s else if ↑i = 1 then t else u",
+      "value_typed": "fun (s t u : Nat) (i : Fin 3) => if (↑i : Nat) = 0 then s else if (↑i : Nat) = 1 then t else u"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symClauses",
+      "type": "Nat → Nat → Nat → Nat → Int → SchurT2.CNF",
+      "value": "fun (s t B J : Nat) (top : Int) =>\n  SchurT2.symK1 (SchurT2.exN (s * t - t - 1) (↑B) top) ++\n        SchurT2.symKR s (SchurT2.exN (s * t - t - 1) (↑B) top) (SchurT2.exPairs (s * t - t - 1) (↑B) top 0) 1 s ++\n      SchurT2.symKR s (SchurT2.exN (s * t - t - 1) (↑B) top) (SchurT2.exPairs (s * t - t - 1) (↑B) top 0) 2 t ++\n    List.flatMap\n      (fun (c : Nat) => SchurT2.symKP s t J (s * t - t - 1) (↑B) top (SchurT2.exN (s * t - t - 1) (↑B) top) c)\n      (SchurT2.nrange 1 (min B (s * t - t - 1)))",
+      "value_typed": "fun (s t B J : Nat) (top : Int) =>\n  SchurT2.symK1 (SchurT2.exN (s * t - t - 1) (↑B : Int) top) ++\n        SchurT2.symKR s (SchurT2.exN (s * t - t - 1) (↑B : Int) top) (SchurT2.exPairs (s * t - t - 1) (↑B : Int) top 0)\n          1 s ++\n      SchurT2.symKR s (SchurT2.exN (s * t - t - 1) (↑B : Int) top) (SchurT2.exPairs (s * t - t - 1) (↑B : Int) top 0) 2\n        t ++\n    List.flatMap\n      (fun (c : Nat) =>\n        SchurT2.symKP s t J (s * t - t - 1) (↑B : Int) top (SchurT2.exN (s * t - t - 1) (↑B : Int) top) c)\n      (SchurT2.nrange 1 (min B (s * t - t - 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.symCol",
+      "type": "Int → Int → Int",
+      "value": "fun (e i : Int) => 3 * e + i"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.symK1",
+      "type": "Int → SchurT2.CNF",
+      "value": "fun (n : Int) =>\n  List.flatMap\n    (fun (e : Int) =>\n      [[SchurT2.symCol e 1, SchurT2.symCol e 2, SchurT2.symCol e 3], [-SchurT2.symCol e 1, -SchurT2.symCol e 2],\n        [-SchurT2.symCol e 1, -SchurT2.symCol e 3], [-SchurT2.symCol e 2, -SchurT2.symCol e 3]])\n    (SchurT2.irange 0 (n - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symKP",
+      "type": "Nat → Nat → Nat → Nat → Int → Int → Int → Nat → SchurT2.CNF",
+      "value": "fun (s t J M : Nat) (B top n : Int) (c : Nat) =>\n  [[-SchurT2.symCol (SchurT2.exIndex B 0 ↑c) 3, SchurT2.symP s t J n (↑c) 0 (SchurT2.exIndex B c (-↑c))]] ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.map\n            (fun (x : Int × Int × Int) =>\n              match x with\n              | (x, y, z) =>\n                [-SchurT2.symP s t J n (↑c) (↑j - 1) x, -SchurT2.symCol y 3, SchurT2.symP s t J n (↑c) (↑j) z])\n            (SchurT2.exPairs M B top ↑c))\n        (SchurT2.nrange 1 J) ++\n    List.flatMap\n      (fun (j : Nat) =>\n        List.map (fun (x : Int) => [-SchurT2.symP s t J n (↑c) (↑j) x, -SchurT2.symCol x 3]) (SchurT2.irange 0 (n - 1)))\n      (SchurT2.nrange 0 J)",
+      "value_typed": "fun (s t J M : Nat) (B top n : Int) (c : Nat) =>\n  [[-SchurT2.symCol (SchurT2.exIndex B 0 (↑c : Int)) 3,\n          SchurT2.symP s t J n (↑c : Int) 0 (SchurT2.exIndex B c (-(↑c : Int)))]] ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.map\n            (fun (x : Int × Int × Int) =>\n              match x with\n              | (x, y, z) =>\n                [-SchurT2.symP s t J n (↑c : Int) ((↑j : Int) - 1) x, -SchurT2.symCol y 3,\n                  SchurT2.symP s t J n (↑c : Int) (↑j : Int) z])\n            (SchurT2.exPairs M B top (↑c : Int)))\n        (SchurT2.nrange 1 J) ++\n    List.flatMap\n      (fun (j : Nat) =>\n        List.map (fun (x : Int) => [-SchurT2.symP s t J n (↑c : Int) (↑j : Int) x, -SchurT2.symCol x 3])\n          (SchurT2.irange 0 (n - 1)))\n      (SchurT2.nrange 0 J)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symKR",
+      "type": "Nat → Int → List (Int × Int × Int) → Int → Nat → SchurT2.CNF",
+      "value": "fun (s : Nat) (n : Int) (pr : List (Int × Int × Int)) (i : Int) (k : Nat) =>\n  List.map (fun (e : Int) => [-SchurT2.symCol e i, SchurT2.symR s n i 1 e]) (SchurT2.irange 0 (n - 1)) ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.map\n            (fun (x : Int × Int × Int) =>\n              match x with\n              | (e, f, g) => [-SchurT2.symR s n i (↑j - 1) e, -SchurT2.symCol f i, SchurT2.symR s n i (↑j) g])\n            pr)\n        (SchurT2.nrange 2 (k - 1)) ++\n    List.map (fun (e : Int) => [-SchurT2.symR s n i (↑k - 1) e, -SchurT2.symCol e i]) (SchurT2.irange 0 (n - 1))",
+      "value_typed": "fun (s : Nat) (n : Int) (pr : List (Int × Int × Int)) (i : Int) (k : Nat) =>\n  List.map (fun (e : Int) => [-SchurT2.symCol e i, SchurT2.symR s n i 1 e]) (SchurT2.irange 0 (n - 1)) ++\n      List.flatMap\n        (fun (j : Nat) =>\n          List.map\n            (fun (x : Int × Int × Int) =>\n              match x with\n              | (e, f, g) =>\n                [-SchurT2.symR s n i ((↑j : Int) - 1) e, -SchurT2.symCol f i, SchurT2.symR s n i (↑j : Int) g])\n            pr)\n        (SchurT2.nrange 2 (k - 1)) ++\n    List.map (fun (e : Int) => [-SchurT2.symR s n i ((↑k : Int) - 1) e, -SchurT2.symCol e i]) (SchurT2.irange 0 (n - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symP",
+      "type": "Nat → Nat → Nat → Int → Int → Int → Int → Int",
+      "value": "fun (s t J : Nat) (n c j e : Int) => SchurT2.symPB s t n + ((c - 1) * (↑J + 1) + j) * n + e",
+      "value_typed": "fun (s t J : Nat) (n c j e : Int) => SchurT2.symPB s t n + ((c - 1) * ((↑J : Int) + 1) + j) * n + e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symPB",
+      "type": "Nat → Nat → Int → Int",
+      "value": "fun (s t : Nat) (n : Int) => SchurT2.symR2 s n + (↑t - 1) * n",
+      "value_typed": "fun (s t : Nat) (n : Int) => SchurT2.symR2 s n + ((↑t : Int) - 1) * n"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.symR",
+      "type": "Nat → Int → Int → Int → Int → Int",
+      "value": "fun (s : Nat) (n i j e : Int) => (if i = 1 then SchurT2.symR1 n else SchurT2.symR2 s n) + (j - 1) * n + e"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.symR1",
+      "type": "Int → Int",
+      "value": "fun (n : Int) => 3 * n + 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "SchurT2.symR2",
+      "type": "Nat → Int → Int",
+      "value": "fun (s : Nat) (n : Int) => SchurT2.symR1 n + (↑s - 1) * n",
+      "value_typed": "fun (s : Nat) (n : Int) => SchurT2.symR1 n + ((↑s : Int) - 1) * n"
+    },
+    {
+      "kind": "def",
+      "name": "SchurT2.total",
+      "type": "List Nat → Nat",
+      "value": "fun (xs : List Nat) => List.foldl (fun (x1 x2 : Nat) => x1 + x2) 0 xs"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SchurT2.CellStatement",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.Conjecture47",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.HasSolution",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.SchurValue",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.colOf",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "SchurT2.dirBase",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.dirClauses",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.dirKR",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.encD",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.exPairs",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.irange",
+      "details": [
+        "Int.toNat",
+        "Int.toNat at HAdd.hAdd"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.lowF",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.lower_holds",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.nrange",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.symClauses",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.symKR",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchurT2.symbolic_tail",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SchurT2.cell_D",
+      "statement": "∀ (u : Nat), 7 ≤ u → SchurT2.CellStatement (SchurT2.encD u) u",
+      "statement_sha256": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1"
+    },
+    {
+      "name": "SchurT2.dir_model",
+      "statement": "∀ (N u : Nat), 2 ≤ u → ∀ (χ : Nat → Fin 3), SchurT2.Good (SchurT2.params 4 7 u) N χ → SchurT2.Satisfiable (SchurT2.dirClauses N [4, 7, u])",
+      "statement_sha256": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331"
+    },
+    {
+      "name": "SchurT2.lower_holds",
+      "statement": "∀ (u : Nat), 7 ≤ u → SchurT2.Good (SchurT2.params 4 7 u) (20 * u - 2) (SchurT2.colOf (SchurT2.lowF u))",
+      "statement_sha256": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b"
+    },
+    {
+      "name": "SchurT2.main",
+      "statement": "SchurT2.ChainStatement (SchurT2.encF ()) SchurT2.encD 31",
+      "statement_sha256": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae"
+    },
+    {
+      "name": "SchurT2.restricts",
+      "statement": "SchurT2.Restricts",
+      "statement_sha256": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc"
+    },
+    {
+      "name": "SchurT2.smallValue",
+      "statement": "SchurT2.SmallValue",
+      "statement_sha256": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e"
+    },
+    {
+      "name": "SchurT2.symbolic_tail",
+      "statement": "∀ (U : Nat), 31 ≤ U → SchurT2.WellFormed (SchurT2.encF ()) ∧ (¬SchurT2.Satisfiable (SchurT2.encF ()) → SchurT2.SchurValue 4 7 U (20 * U - 1))",
+      "statement_sha256": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0"
+    }
+  ]
+}

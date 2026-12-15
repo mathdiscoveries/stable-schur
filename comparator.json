@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SchurT2.main",
+    "SchurT2.symbolic_tail",
+    "SchurT2.cell_D",
+    "SchurT2.lower_holds",
+    "SchurT2.dir_model",
+    "SchurT2.restricts",
+    "SchurT2.smallValue"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

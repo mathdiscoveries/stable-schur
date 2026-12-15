@@ -1,0 +1,70 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "https://orcid.org/0000-0001-6221-9014"
+    }
+  ],
+  "title": "Generalized 3-Color Schur Numbers S(3; 4, 7, u) = 20u - 1: Pure Core Lean 4 Lower Bound and Symbolic-SAT Reduction",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization targeting Ahmed and Schaal's Conjecture 2 at the pair (4, 7): S(3; 4, 7, u) = 20u - 1 for every integer u >= 7. Proves 7 of 7 compared theorems (88 audited declarations in SchurT2/Verify.lean) with zero sorry in Solution.lean and the proved library, zero native_decide, and standard axioms only: unconditional explicit lower-bound 3-colourings on [1, 20u - 2] for all u >= 7, direct and symbolic SAT encoding soundness and well-formedness, universal cell reductions, and the master implication from unsatisfiability of the symbolic formula F(4, 7, 30, 3) and the 24 direct formulas D(20u - 1; 4, 7, u) (7 <= u <= 30) to S(3; 4, 7, u) = 20u - 1 for all u >= 7. The 25 SAT UNSAT proofs are checked externally by cake_lpr and are not checked inside the Lean kernel. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/stable-schur",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "combinatorics",
+    "Ramsey theory",
+    "generalized Schur numbers",
+    "symbolic SAT encoding"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/stable-schur",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/10586458.2015.1070776",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.23519512",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2018.06.030",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3476446.3535494",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/aama.2000.0718",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1609/aaai.v32i1.12209",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7282/T3GH9KTT",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-72013-1_12",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
