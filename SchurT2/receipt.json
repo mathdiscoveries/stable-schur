@@ -1,13 +1,12 @@
 {
   "status": "PASS",
   "verify_file": "SchurT2/Verify.lean",
-  "declarations_verified": 88,
-  "axioms_stdout_sha256": "1ce6f90b84e1562f4ae377837d18efc6d890842008a2c0488eef9e5ff4c78175",
+  "print_axioms_statements": 135,
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 117,
+      "line": 125,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.CellStatement",
       "snippet": "7 ≤ u ∧ WellFormed D ∧ (¬ Satisfiable D → SchurValue 4 7 u (20 * u - 1))",
@@ -21,7 +20,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 69,
+      "line": 77,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.Conjecture47",
       "snippet": "∀ u : Nat, 7 ≤ u → SchurValue 4 7 u (20 * u - 1)",
@@ -35,7 +34,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 46,
+      "line": 53,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.HasSolution",
       "snippet": "∃ xs : List Nat, xs.length = k - 1 ∧",
@@ -49,10 +48,24 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 63,
+      "line": 70,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.SchurValue",
       "snippet": "1 ≤ n ∧ (∃ χ, Good (params s t u) (n - 1) χ) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 315,
+      "kind": "nat_truncating_sub",
+      "declaration": "SchurT2.block_sat",
+      "snippet": "(hr : (B : Int) ≤ ((s * t - t - 1 : Nat) : Int) - 1 ∨",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -77,7 +90,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 223,
+      "line": 231,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirBase",
       "snippet": "((ks.take (i - 1)).map",
@@ -91,7 +104,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 247,
+      "line": 255,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirClauses",
       "snippet": "dirKR N ks i (ks.getD (i - 1) 0))",
@@ -105,7 +118,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 233,
+      "line": 241,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirKR",
       "snippet": "(nrange 2 (k - 1)).flatMap (fun (j : Nat) =>",
@@ -119,7 +132,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 228,
+      "line": 236,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirR",
       "snippet": "dirBase N ks i + (j - 1) * (N : Int) + x - 1",
@@ -130,7 +143,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 253,
+      "line": 261,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.encD",
       "snippet": "def encD (u : Nat) : CNF := dirClauses (20 * u - 1) [4, 7, u]",
@@ -144,7 +157,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 143,
+      "line": 151,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exIndex",
       "snippet": "exOff B a + b - exLo B a",
@@ -155,18 +168,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 131,
-      "kind": "nat_truncating_sub",
-      "declaration": "SchurT2.exLo",
-      "snippet": "if a = 0 then 1 else -B",
-      "details": [],
-      "sources": [
-        "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 147,
+      "line": 155,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exN",
       "snippet": "exOff B M + top - exLo B M + 1",
@@ -177,7 +179,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 139,
+      "line": 147,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exOff",
       "snippet": "if a = 0 then 0 else B + ((a : Int) - 1) * (2 * B + 1)",
@@ -188,7 +190,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 152,
+      "line": 160,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exPairs",
       "snippet": "(List.range (M + 1 - a1)).flatMap fun a2 =>",
@@ -202,7 +204,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 123,
+      "line": 131,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.irange",
       "snippet": "(List.range (hi - lo + 1).toNat).map (fun (k : Nat) => lo + (k : Int))",
@@ -217,7 +219,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 90,
+      "line": 98,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.lowF",
       "snippet": "else if x < 20 * u - 20 then 2 else if x ≤ 20 * u - 19 then 0",
@@ -231,7 +233,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 277,
+      "line": 285,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.lower_holds",
       "snippet": "Good (params 4 7 u) (20 * u - 2) (colOf (lowF u))",
@@ -245,7 +247,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 127,
+      "line": 135,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.nrange",
       "snippet": "(List.range (hi + 1 - lo)).map (fun (k : Nat) => lo + k)",
@@ -259,7 +261,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 209,
+      "line": 217,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symClauses",
       "snippet": "symK1 (exN (s * t - t - 1) B top) ++",
@@ -273,7 +275,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 202,
+      "line": 210,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symKP",
       "snippet": "[-symP s t J n c ((j : Int) - 1) x, -symCol y 3,",
@@ -284,7 +286,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 189,
+      "line": 197,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symKR",
       "snippet": "(irange 0 (n - 1)).map (fun e => [-symCol e i, symR s n i 1 e]) ++",
@@ -298,7 +300,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 178,
+      "line": 186,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symP",
       "snippet": "symPB s t n + ((c - 1) * ((J : Int) + 1) + j) * n + e",
@@ -309,7 +311,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 170,
+      "line": 178,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symPB",
       "snippet": "def symPB (s t : Nat) (n : Int) : Int := symR2 s n + ((t : Int) - 1) * n",
@@ -320,7 +322,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 174,
+      "line": 182,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symR",
       "snippet": "(if i = 1 then symR1 n else symR2 s n) + (j - 1) * n + e",
@@ -331,7 +333,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 167,
+      "line": 175,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symR2",
       "snippet": "def symR2 (s : Nat) (n : Int) : Int := symR1 n + ((s : Int) - 1) * n",
@@ -342,7 +344,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 266,
+      "line": 274,
       "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symbolic_tail",
       "snippet": "WellFormed (encF ()) ∧ (¬ Satisfiable (encF ()) → SchurValue 4 7 U (20 * U - 1))",
@@ -361,1505 +363,50 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 7,
-    "exact_lean_claims": 7,
+    "total_claims": 9,
+    "exact_lean_claims": 9,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 7,
+      "exact": 9,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
     "errors": []
   },
-  "kernel_audit": {
-    "ok": true,
-    "theorem_types": {
-      "SchurT2.total_nil": "Eq (SchurT2.total List.nil) 0",
-      "SchurT2.restricts_holds": "SchurT2.Restricts",
-      "SchurT2.five_values": "∀ (v1 v2 v3 v4 v5 : Nat),   Or (Eq v1 0) (Eq v1 1) →     Or (Eq v2 0) (Eq v2 1) →       Or (Eq v3 0) (Eq v3 1) →         Or (Eq v4 0) (Eq v4 1) →           Or (Eq v5 0) (Eq v5 1) →             Not (And (Eq v1 0) (And (Eq v1 0) (Eq v2 0))) →               Not (And (Eq v2 0) (And (Eq v2 0) (Eq v4 0))) →                 Not (And (Eq v1 0) (And (Eq v4 0) (Eq v5 0))) →                   Not (And (Eq v1 0) (And (Eq v3 0) (Eq v4 0))) →                     Not (And (Eq v2 0) (And (Eq v3 0) (Eq v5 0))) →                       Not (And (Eq v1 1) (And (Eq v1 1) (Eq v2 1))) →                         Not (And (Eq v2 1) (And (Eq v2 1) (Eq v4 1))) →                           Not (And (Eq v1 1) (And (Eq v4 1) (Eq v5 1))) →                             Not (And (Eq v1 1) (And (Eq v3 1) (Eq v4 1))) →                               Not (And (Eq v2 1) (And (Eq v3 1) (Eq v5 1))) → False",
-      "SchurT2.sumOf_good": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat),   SchurT2.Good k N χ →     ∀ (c : Fin 3) (x : Nat),       SchurT2.SumOf χ N c.val (instHSub.hSub (k c) 1) x →         instLENat.le 1 x → instLENat.le x N → Eq (χ x).val c.val → False",
-      "SchurT2.holds_tail": "∀ (T : Nat → Prop) (l : Int) (rest : List Int), SchurT2.Holds T rest → SchurT2.Holds T (List.cons l rest)",
-      "SchurT2.encF_eq": "Eq (SchurT2.encF Unit.unit)   (instHAppendOfAppend.hAppend     (instHAppendOfAppend.hAppend       (instHAppendOfAppend.hAppend (SchurT2.symK1 1219) (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) 1 4))       (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) 2 7))     (List.flatMap (fun c => SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) (SchurT2.nrange 1 20)))",
-      "SchurT2.restricts": "SchurT2.Restricts",
-      "SchurT2.foldl_add": "∀ (xs : List Nat) (acc : Nat),   Eq (List.foldl (fun x1 x2 => instHAdd.hAdd x1 x2) acc xs)     (instHAdd.hAdd acc (List.foldl (fun x1 x2 => instHAdd.hAdd x1 x2) 0 xs))",
-      "SchurT2.total_cons": "∀ (x : Nat) (xs : List Nat), Eq (SchurT2.total (List.cons x xs)) (instHAdd.hAdd x (SchurT2.total xs))",
-      "SchurT2.total_ge": "∀ (m : Nat) (xs : List Nat),   (∀ (x : Nat), List.instMembership.mem xs x → instLENat.le m x) →     instLENat.le (instHMul.hMul m xs.length) (SchurT2.total xs)",
-      "SchurT2.list_succ": "∀ (xs : List Nat) (n : Nat),   Eq xs.length (instHAdd.hAdd n 1) → Exists fun a => Exists fun t => And (Eq xs (List.cons a t)) (Eq t.length n)",
-      "SchurT2.colOf_eq": "∀ (f : Nat → Nat) (x : Nat) (i : Fin 3), instLTNat.lt (f x) 3 → Iff (Eq (SchurT2.colOf f x) i) (Eq (f x) i.val)",
-      "SchurT2.no_single": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat) (i : Fin 3),   Eq (k i) 2 → SchurT2.Good k N χ → ∀ (a : Nat), instLENat.le 1 a → instLENat.le a N → Ne (χ a) i",
-      "SchurT2.no_pair": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat) (i : Fin 3),   Eq (k i) 3 →     SchurT2.Good k N χ →       ∀ (a b : Nat),         instLENat.le 1 a →           instLENat.le 1 b →             instLENat.le (instHAdd.hAdd a b) N →               Not (And (Eq (χ a) i) (And (Eq (χ b) i) (Eq (χ (instHAdd.hAdd a b)) i)))",
-      "SchurT2.smF_lt": "∀ (x : Nat), instLTNat.lt (SchurT2.smF x) 2",
-      "SchurT2.smF_zero": "∀ (x : Nat), Iff (Eq (SchurT2.smF x) 0) (Or (Eq x 1) (Eq x 4))",
-      "SchurT2.smF_one": "∀ (x : Nat), Iff (Eq (SchurT2.smF x) 1) (Not (Or (Eq x 1) (Eq x 4)))",
-      "SchurT2.small_good": "SchurT2.Good (SchurT2.params 3 3 2) (instHSub.hSub 5 1) (SchurT2.colOf SchurT2.smF)",
-      "SchurT2.zero_or_one": "∀ (n : Nat), instLTNat.lt n 3 → Ne n 2 → Or (Eq n 0) (Eq n 1)",
-      "SchurT2.smallValue_holds": "SchurT2.SmallValue",
-      "SchurT2.lowF_lt": "∀ (u x : Nat), instLTNat.lt (SchurT2.lowF u x) 3",
-      "SchurT2.lowF_zero": "∀ (u x : Nat),   instLENat.le 7 u →     Iff (Eq (SchurT2.lowF u x) 0)       (Or (instLENat.le x 2)         (Or (And (instLENat.le 18 x) (instLENat.le x 19))           (Or             (And (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 20) x)               (instLENat.le x (instHSub.hSub (instHMul.hMul 20 u) 19)))             (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 3) x))))",
-      "SchurT2.lowF_one": "∀ (u x : Nat),   instLENat.le 7 u →     Iff (Eq (SchurT2.lowF u x) 1)       (Or (And (instLENat.le 3 x) (instLENat.le x 17))         (And (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 18) x)           (instLENat.le x (instHSub.hSub (instHMul.hMul 20 u) 4))))",
-      "SchurT2.lowF_two": "∀ (u x : Nat),   Iff (Eq (SchurT2.lowF u x) 2) (And (instLENat.le 20 x) (instLTNat.lt x (instHSub.hSub (instHMul.hMul 20 u) 20)))",
-      "SchurT2.lower_holds": "∀ (u : Nat),   instLENat.le 7 u →     SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 2) (SchurT2.colOf (SchurT2.lowF u))",
-      "SchurT2.schurValue_of_none": "∀ (u : Nat),   instLENat.le 7 u →     Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ) →       SchurT2.SchurValue 4 7 u (instHSub.hSub (instHMul.hMul 20 u) 1)",
-      "SchurT2.conjecture_of_none": "(∀ (u : Nat),     instLENat.le 7 u →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ)) →   SchurT2.Conjecture47",
-      "SchurT2.sumOf_one": "∀ (χ : Nat → Fin 3) (N c x : Nat), instLENat.le 1 x → instLENat.le x N → Eq (χ x).val c → SchurT2.SumOf χ N c 1 x",
-      "SchurT2.sumOf_step": "∀ (χ : Nat → Fin 3) (N c j y a : Nat),   SchurT2.SumOf χ N c j y →     instLENat.le 1 a → instLENat.le a N → Eq (χ a).val c → SchurT2.SumOf χ N c (instHAdd.hAdd j 1) (instHAdd.hAdd y a)",
-      "SchurT2.holds_pos": "∀ (T : Nat → Prop) (z : Int) (rest : List Int), Int.instLTInt.lt 0 z → T z.natAbs → SchurT2.Holds T (List.cons z rest)",
-      "SchurT2.holds_neg": "∀ (T : Nat → Prop) (z : Int) (rest : List Int),   Int.instLTInt.lt 0 z → Not (T z.natAbs) → SchurT2.Holds T (List.cons (Int.instNegInt.neg z) rest)",
-      "SchurT2.sat_of_holds": "∀ (φ : SchurT2.CNF) (T : Nat → Prop),   (∀ (c : List Int), List.instMembership.mem φ c → SchurT2.Holds T c) → SchurT2.Satisfiable φ",
-      "SchurT2.mem_nrange": "∀ (lo hi x : Nat), Iff (List.instMembership.mem (SchurT2.nrange lo hi) x) (And (instLENat.le lo x) (instLENat.le x hi))",
-      "SchurT2.k1_holds": "∀ (T : Nat → Prop) (χ : Nat → Fin 3) (N : Nat),   (∀ (x : Nat),       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 1))             (Iff (T (SchurT2.dirCol x.cast 1).natAbs) (Eq (χ x).val 0))) →     (∀ (x : Nat),         instLENat.le 1 x →           instLENat.le x N →             And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 2))               (Iff (T (SchurT2.dirCol x.cast 2).natAbs) (Eq (χ x).val 1))) →       (∀ (x : Nat),           instLENat.le 1 x →             instLENat.le x N →               And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 3))                 (Iff (T (SchurT2.dirCol x.cast 3).natAbs) (Eq (χ x).val 2))) →         ∀ (c : List Int),           List.instMembership.mem               (List.flatMap                 (fun x =>                   List.cons                     (List.cons (SchurT2.dirCol x.cast 1)                       (List.cons (SchurT2.dirCol x.cast 2) (List.cons (SchurT2.dirCol x.cast 3) List.nil)))                     (List.cons                       (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                         (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2)) List.nil))                       (List.cons                         (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                           (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                         (List.cons                           (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2))                             (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                           List.nil))))                 (SchurT2.nrange 1 N))               c →             SchurT2.Holds T c",
-      "SchurT2.kr_holds": "∀ (T : Nat → Prop) (χ : Nat → Fin 3) (N : Nat) (ks : List Nat) (i k cn : Nat),   instLENat.le 2 k →     (∀ (x : Nat),         instLENat.le 1 x →           instLENat.le x N →             And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast))               (Iff (T (SchurT2.dirCol x.cast i.cast).natAbs) (Eq (χ x).val cn))) →       (∀ (j x : Nat),           instLENat.le 1 j →             instLENat.le j (instHSub.hSub k 1) →               instLENat.le 1 x →                 instLENat.le x N →                   And (Int.instLTInt.lt 0 (SchurT2.dirR N ks i j.cast x.cast))                     (Iff (T (SchurT2.dirR N ks i j.cast x.cast).natAbs) (SchurT2.SumOf χ N cn j x))) →         (∀ (x : Nat),             instLENat.le 1 x →               instLENat.le x N → SchurT2.SumOf χ N cn (instHSub.hSub k 1) x → Eq (χ x).val cn → False) →           ∀ (c : List Int), List.instMembership.mem (SchurT2.dirKR N ks i k) c → SchurT2.Holds T c",
-      "SchurT2.col_true": "∀ (χ : Nat → Fin 3) (N x i : Nat),   instLENat.le 1 x →     instLENat.le x N →       instLENat.le 1 i →         instLENat.le i 3 →           And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast))             (Iff (SchurT2.dirTrue χ N (SchurT2.dirCol x.cast i.cast).natAbs) (Eq (χ x).val (instHSub.hSub i 1)))",
-      "SchurT2.row_div": "∀ (N r x : Nat),   instLENat.le 1 x →     instLENat.le x N →       And (Eq (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul r N) (instHSub.hSub x 1)) N) r)         (Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul r N) (instHSub.hSub x 1)) N) (instHSub.hSub x 1))",
-      "SchurT2.fam_row": "∀ (N base v r x : Nat),   instLENat.le 1 x →     instLENat.le x N →       Eq v (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd base 1) (instHMul.hMul r N)) (instHSub.hSub x 1)) →         And (Eq (instHAdd.hAdd (instHDiv.hDiv (instHSub.hSub (instHSub.hSub v base) 1) N) 1) (instHAdd.hAdd r 1))           (Eq (instHAdd.hAdd (instHMod.hMod (instHSub.hSub (instHSub.hSub v base) 1) N) 1) x)",
-      "SchurT2.cast_row": "∀ (j N : Nat),   instLENat.le 1 j → Eq (instHMul.hMul (instHSub.hSub j.cast 1) N.cast) (instHMul.hMul (instHSub.hSub j 1) N).cast",
-      "SchurT2.dirR_one": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 3 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
-      "SchurT2.dirR_two": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 6 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
-      "SchurT2.dirR_three": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 12 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
-      "SchurT2.r_one_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le j 3 →       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast))             (Iff               (SchurT2.dirTrue χ N                 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast).natAbs)               (SchurT2.SumOf χ N 0 j x))",
-      "SchurT2.r_two_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le j 6 →       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast))             (Iff               (SchurT2.dirTrue χ N                 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast).natAbs)               (SchurT2.SumOf χ N 1 j x))",
-      "SchurT2.r_three_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       instLENat.le x N →         And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast))           (Iff             (SchurT2.dirTrue χ N               (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast).natAbs)             (SchurT2.SumOf χ N 2 j x))",
-      "SchurT2.dir_model": "∀ (N u : Nat),   instLENat.le 2 u →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 u) N χ →         SchurT2.Satisfiable (SchurT2.dirClauses N (List.cons 4 (List.cons 7 (List.cons u List.nil))))",
-      "SchurT2.model_of_good_D": "∀ (u : Nat),   instLENat.le 2 u →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ →         SchurT2.Satisfiable (SchurT2.encD u)",
-      "SchurT2.none_of_unsat_D": "∀ (u : Nat),   instLENat.le 2 u →     Not (SchurT2.Satisfiable (SchurT2.encD u)) →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ)",
-      "SchurT2.value_of_unsat_D": "∀ (u : Nat),   instLENat.le 7 u →     Not (SchurT2.Satisfiable (SchurT2.encD u)) → SchurT2.SchurValue 4 7 u (instHSub.hSub (instHMul.hMul 20 u) 1)",
-      "SchurT2.dirCol_pos": "∀ (x i : Nat), instLENat.le 1 x → instLENat.le 1 i → Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast)",
-      "SchurT2.dirR_pos": "∀ (N : Nat) (ks : List Nat) (i : Nat) (J x : Int),   Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul 3 N.cast) 1) (SchurT2.dirBase N ks i) →     Int.instLEInt.le 0 J → Int.instLEInt.le 1 x → Int.instLTInt.lt 0 (SchurT2.dirR N ks i J x)",
-      "SchurT2.k1_wf": "∀ (N : Nat) (c : List Int),   List.instMembership.mem       (List.flatMap         (fun x =>           List.cons             (List.cons (SchurT2.dirCol x.cast 1)               (List.cons (SchurT2.dirCol x.cast 2) (List.cons (SchurT2.dirCol x.cast 3) List.nil)))             (List.cons               (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                 (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2)) List.nil))               (List.cons                 (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                   (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                 (List.cons                   (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2))                     (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                   List.nil))))         (SchurT2.nrange 1 N))       c →     ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
-      "SchurT2.kr_wf": "∀ (N : Nat) (ks : List Nat) (i k : Nat),   instLENat.le 1 i →     Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul 3 N.cast) 1) (SchurT2.dirBase N ks i) →       Or (instLENat.le 1 k) (Eq N 0) →         ∀ (c : List Int),           List.instMembership.mem (SchurT2.dirKR N ks i k) c → ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
-      "SchurT2.dir_wf": "∀ (N u : Nat),   Or (instLENat.le 1 u) (Eq N 0) →     SchurT2.WellFormed (SchurT2.dirClauses N (List.cons 4 (List.cons 7 (List.cons u List.nil))))",
-      "SchurT2.wf_D": "∀ (u : Nat), SchurT2.WellFormed (SchurT2.encD u)",
-      "SchurT2.cell_D": "∀ (u : Nat), instLENat.le 7 u → SchurT2.CellStatement (SchurT2.encD u) u",
-      "SchurT2.mem_irange": "∀ (lo hi x : Int),   Iff (List.instMembership.mem (SchurT2.irange lo hi) x) (And (Int.instLEInt.le lo x) (Int.instLEInt.le x hi))",
-      "SchurT2.mem_index": "∀ (a : Nat) (b : Int),   SchurT2.SymMem a b →     Exists fun e =>       And (Eq (SchurT2.exIndex 30 a b) e.cast)         (And (instLENat.le e 1218) (And (Eq (SchurT2.memA e) a) (Eq (SchurT2.memB e) b)))",
-      "SchurT2.memA_le": "∀ (e : Nat), instLENat.le e 1218 → instLENat.le (SchurT2.memA e) 20",
-      "SchurT2.memVal_range": "∀ (U e : Nat),   instLENat.le 31 U →     instLENat.le e 1218 →       And (Int.instLEInt.le 1 (SchurT2.memVal U e))         (Int.instLEInt.le (SchurT2.memVal U e) (instHSub.hSub (instHMul.hMul 20 U.cast) 1))",
-      "SchurT2.ev_spec": "∀ (U : Nat) (e : Int),   instLENat.le 31 U →     Int.instLEInt.le 0 e →       Int.instLEInt.le e 1218 →         And (instLENat.le 1 (SchurT2.ev U e))           (And (instLENat.le (SchurT2.ev U e) (instHSub.hSub (instHMul.hMul 20 U) 1))             (Eq (SchurT2.ev U e).cast (SchurT2.memVal U e.toNat)))",
-      "SchurT2.memVal_add": "∀ (U e1 e2 e3 a1 a2 : Nat) (b1 b2 sh : Int),   Eq (SchurT2.memA e1) a1 →     Eq (SchurT2.memB e1) b1 →       Eq (SchurT2.memA e2) a2 →         Eq (SchurT2.memB e2) b2 →           Eq (SchurT2.memA e3) (instHAdd.hAdd a1 a2) →             Eq (SchurT2.memB e3) (instHSub.hSub (instHAdd.hAdd b1 b2) sh) →               Eq (SchurT2.memVal U e3) (instHSub.hSub (instHAdd.hAdd (SchurT2.memVal U e1) (SchurT2.memVal U e2)) sh)",
-      "SchurT2.mem_exPairs": "∀ (sh : Int) (p : Prod Int (Prod Int Int)),   List.instMembership.mem (SchurT2.exPairs 20 30 (-1) sh) p →     Exists fun a1 =>       Exists fun a2 =>         Exists fun b1 =>           Exists fun b2 =>             And (SchurT2.SymMem a1 b1)               (And (SchurT2.SymMem a2 b2)                 (And (SchurT2.SymMem (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh))                   (Eq p                     { fst := SchurT2.exIndex 30 a1 b1,                       snd :=                         { fst := SchurT2.exIndex 30 a2 b2,                           snd :=                             SchurT2.exIndex 30 (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh) } })))",
-      "SchurT2.pair_sym": "∀ (U : Nat),   instLENat.le 31 U →     ∀ (sh x y z : Int),       List.instMembership.mem (SchurT2.exPairs 20 30 (-1) sh) { fst := x, snd := { fst := y, snd := z } } →         And (Int.instLEInt.le 0 x)           (And (Int.instLEInt.le x 1218)             (And (Int.instLEInt.le 0 y)               (And (Int.instLEInt.le y 1218)                 (And (Int.instLEInt.le 0 z)                   (And (Int.instLEInt.le z 1218)                     (Eq (SchurT2.ev U z).cast                       (instHSub.hSub (instHAdd.hAdd (SchurT2.ev U x).cast (SchurT2.ev U y).cast) sh)))))))",
-      "SchurT2.col_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (e i : Int),   Int.instLEInt.le 0 e →     Int.instLEInt.le e 1218 →       Int.instLEInt.le 1 i →         Int.instLEInt.le i 3 →           And (Int.instLTInt.lt 0 (SchurT2.symCol e i))             (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs)               (Eq (instHAdd.hAdd (χ (SchurT2.ev U e)).val.cast 1) i))",
-      "SchurT2.symR_one": "∀ (j e : Int),   Eq (SchurT2.symR 4 1219 1 j e) (instHAdd.hAdd (instHAdd.hAdd 3658 (instHMul.hMul (instHSub.hSub j 1) 1219)) e)",
-      "SchurT2.symR_two": "∀ (j e : Int),   Eq (SchurT2.symR 4 1219 2 j e) (instHAdd.hAdd (instHAdd.hAdd 7315 (instHMul.hMul (instHSub.hSub j 1) 1219)) e)",
-      "SchurT2.r_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (i j e : Int) (cn : Nat),   Or (And (Eq i 1) (And (Eq cn 0) (Int.instLEInt.le j 3))) (And (Eq i 2) (And (Eq cn 1) (Int.instLEInt.le j 6))) →     Int.instLEInt.le 1 j →       Int.instLEInt.le 0 e →         Int.instLEInt.le e 1218 →           And (Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e))             (Iff (SchurT2.symTrue χ U (SchurT2.symR 4 1219 i j e).natAbs)               (SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn j.toNat (SchurT2.ev U e)))",
-      "SchurT2.symP_eq": "∀ (c : Nat) (j e : Int),   Eq (SchurT2.symP 4 7 3 1219 c.cast j e)     (instHAdd.hAdd       (instHAdd.hAdd 14629 (instHMul.hMul (instHAdd.hAdd (instHMul.hMul (instHSub.hSub c.cast 1) 4) j) 1219)) e)",
-      "SchurT2.p_sym": "∀ (χ : Nat → Fin 3) (U c : Nat) (j e : Int),   instLENat.le 1 c →     instLENat.le c 20 →       Int.instLEInt.le 0 j →         Int.instLEInt.le j 3 →           Int.instLEInt.le 0 e →             Int.instLEInt.le e 1218 →               And (Int.instLTInt.lt 0 (SchurT2.symP 4 7 3 1219 c.cast j e))                 (Iff (SchurT2.symTrue χ U (SchurT2.symP 4 7 3 1219 c.cast j e).natAbs)                   (SchurT2.PTrue χ U c j.toNat e.toNat))",
-      "SchurT2.sumOf_rep": "∀ (χ : Nat → Fin 3) (N c j σ a : Nat),   SchurT2.SumOf χ N c j σ →     instLENat.le 1 a →       instLENat.le a N →         Eq (χ a).val c → ∀ (m : Nat), SchurT2.SumOf χ N c (instHAdd.hAdd j m) (instHAdd.hAdd σ (instHMul.hMul m a))",
-      "SchurT2.colv": "∀ (χ : Nat → Fin 3) (U : Nat) (e i : Int) (cn : Nat),   Int.instLEInt.le 0 e →     Int.instLEInt.le e 1218 →       Eq i (instHAdd.hAdd cn.cast 1) →         instLENat.le cn 2 →           And (Int.instLTInt.lt 0 (SchurT2.symCol e i))             (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs) (Eq (χ (SchurT2.ev U e)).val cn))",
-      "SchurT2.k1_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (c : List Int),   List.instMembership.mem (SchurT2.symK1 1219) c → SchurT2.Holds (SchurT2.symTrue χ U) c",
-      "SchurT2.kr_sym": "∀ (χ : Nat → Fin 3) (U : Nat),   instLENat.le 31 U →     ∀ (i : Int) (k cn : Nat),       instLENat.le 2 k →         (∀ (e : Int),             Int.instLEInt.le 0 e →               Int.instLEInt.le e 1218 →                 And (Int.instLTInt.lt 0 (SchurT2.symCol e i))                   (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs) (Eq (χ (SchurT2.ev U e)).val cn))) →           (∀ (j e : Int),               Int.instLEInt.le 1 j →                 Int.instLEInt.le j (instHSub.hSub k.cast 1) →                   Int.instLEInt.le 0 e →                     Int.instLEInt.le e 1218 →                       And (Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e))                         (Iff (SchurT2.symTrue χ U (SchurT2.symR 4 1219 i j e).natAbs)                           (SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn j.toNat (SchurT2.ev U e)))) →             (∀ (x : Nat),                 instLENat.le 1 x →                   instLENat.le x (instHSub.hSub (instHMul.hMul 20 U) 1) →                     SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn (instHSub.hSub k 1) x →                       Eq (χ x).val cn → False) →               ∀ (c : List Int),                 List.instMembership.mem (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) i k) c →                   SchurT2.Holds (SchurT2.symTrue χ U) c",
-      "SchurT2.kp_sym": "∀ (χ : Nat → Fin 3) (U : Nat),   instLENat.le 31 U →     SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ →       ∀ (c : Nat),         instLENat.le 1 c →           instLENat.le c 20 →             ∀ (cl : List Int),               List.instMembership.mem (SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) cl →                 SchurT2.Holds (SchurT2.symTrue χ U) cl",
-      "SchurT2.model_of_good_F": "∀ (U : Nat),   instLENat.le 31 U →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ →         SchurT2.Satisfiable (SchurT2.encF Unit.unit)",
-      "SchurT2.none_of_unsat_F": "∀ (U : Nat),   instLENat.le 31 U →     Not (SchurT2.Satisfiable (SchurT2.encF Unit.unit)) →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ)",
-      "SchurT2.symCol_pos": "∀ (e i : Int), Int.instLEInt.le 0 e → Int.instLEInt.le 1 i → Int.instLTInt.lt 0 (SchurT2.symCol e i)",
-      "SchurT2.symR_pos": "∀ (i j e : Int),   Or (Eq i 1) (Eq i 2) → Int.instLEInt.le 1 j → Int.instLEInt.le 0 e → Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e)",
-      "SchurT2.symP_pos": "∀ (c : Nat) (j e : Int),   instLENat.le 1 c →     Int.instLEInt.le 0 j → Int.instLEInt.le 0 e → Int.instLTInt.lt 0 (SchurT2.symP 4 7 3 1219 c.cast j e)",
-      "SchurT2.symK1_wf": "∀ (c : List Int), List.instMembership.mem (SchurT2.symK1 1219) c → ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
-      "SchurT2.symKR_wf": "∀ (i : Int) (k : Nat),   Or (Eq i 1) (Eq i 2) →     instLENat.le 2 k →       ∀ (c : List Int),         List.instMembership.mem (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) i k) c →           ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
-      "SchurT2.symKP_wf": "∀ (c : Nat),   instLENat.le 1 c →     instLENat.le c 20 →       ∀ (cl : List Int),         List.instMembership.mem (SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) cl →           ∀ (l : Int), List.instMembership.mem cl l → Ne l 0",
-      "SchurT2.wf_F": "SchurT2.WellFormed (SchurT2.encF Unit.unit)",
-      "SchurT2.main_holds": "SchurT2.ChainStatement (SchurT2.encF Unit.unit) SchurT2.encD 31",
-      "SchurT2.main": "SchurT2.ChainStatement (SchurT2.encF Unit.unit) SchurT2.encD 31",
-      "SchurT2.symbolic_tail": "∀ (U : Nat),   instLENat.le 31 U →     And (SchurT2.WellFormed (SchurT2.encF Unit.unit))       (Not (SchurT2.Satisfiable (SchurT2.encF Unit.unit)) →         SchurT2.SchurValue 4 7 U (instHSub.hSub (instHMul.hMul 20 U) 1))",
-      "SchurT2.smallValue": "SchurT2.SmallValue"
-    },
-    "verify_axiom_queries_count": 88,
-    "trusted_definition_surface": [
-      "SchurT2.CNF (SchurT2.Statement)",
-      "SchurT2.CellStatement (SchurT2.Statement)",
-      "SchurT2.ChainStatement (SchurT2.Statement)",
-      "SchurT2.Conjecture47 (SchurT2.Statement)",
-      "SchurT2.Good (SchurT2.Statement)",
-      "SchurT2.HasSolution (SchurT2.Statement)",
-      "SchurT2.Holds (SchurT2.Direct)",
-      "SchurT2.PTrue (SchurT2.Symbolic)",
-      "SchurT2.Restricts (SchurT2.Statement)",
-      "SchurT2.Satisfiable (SchurT2.Statement)",
-      "SchurT2.SchurValue (SchurT2.Statement)",
-      "SchurT2.SmallValue (SchurT2.Statement)",
-      "SchurT2.SumOf (SchurT2.Direct)",
-      "SchurT2.SymMem (SchurT2.Symbolic)",
-      "SchurT2.WellFormed (SchurT2.Statement)",
-      "SchurT2.colOf (SchurT2.Statement)",
-      "SchurT2.colOf._proof_1 (SchurT2.Statement)",
-      "SchurT2.dirBase (SchurT2.Enc)",
-      "SchurT2.dirClauses (SchurT2.Enc)",
-      "SchurT2.dirCol (SchurT2.Enc)",
-      "SchurT2.dirKR (SchurT2.Enc)",
-      "SchurT2.dirR (SchurT2.Enc)",
-      "SchurT2.dirTrue (SchurT2.Direct)",
-      "SchurT2.encD (SchurT2.Enc)",
-      "SchurT2.encF (SchurT2.Enc)",
-      "SchurT2.ev (SchurT2.Symbolic)",
-      "SchurT2.exHi (SchurT2.Enc)",
-      "SchurT2.exIndex (SchurT2.Enc)",
-      "SchurT2.exLo (SchurT2.Enc)",
-      "SchurT2.exN (SchurT2.Enc)",
-      "SchurT2.exOff (SchurT2.Enc)",
-      "SchurT2.exPairs (SchurT2.Enc)",
-      "SchurT2.irange (SchurT2.Enc)",
-      "SchurT2.lowF (SchurT2.Statement)",
-      "SchurT2.memA (SchurT2.Symbolic)",
-      "SchurT2.memB (SchurT2.Symbolic)",
-      "SchurT2.memVal (SchurT2.Symbolic)",
-      "SchurT2.nrange (SchurT2.Enc)",
-      "SchurT2.params (SchurT2.Statement)",
-      "SchurT2.smF (SchurT2.Lower)",
-      "SchurT2.symClauses (SchurT2.Enc)",
-      "SchurT2.symCol (SchurT2.Enc)",
-      "SchurT2.symK1 (SchurT2.Enc)",
-      "SchurT2.symKP (SchurT2.Enc)",
-      "SchurT2.symKR (SchurT2.Enc)",
-      "SchurT2.symKR.match_1 (SchurT2.Enc)",
-      "SchurT2.symP (SchurT2.Enc)",
-      "SchurT2.symPB (SchurT2.Enc)",
-      "SchurT2.symR (SchurT2.Enc)",
-      "SchurT2.symR1 (SchurT2.Enc)",
-      "SchurT2.symR2 (SchurT2.Enc)",
-      "SchurT2.symTrue (SchurT2.Symbolic)",
-      "SchurT2.total (SchurT2.Statement)"
-    ],
-    "custom_definition_count": 53,
-    "spec_comparator_checked": 48,
-    "spec_comparator_theorems_checked": 7,
-    "spec_comparator_definitions_checked": 41,
-    "spec_mismatches": []
-  },
-  "kernel_fidelity": {
-    "ok": true,
-    "errors": [],
-    "spec_module": "Challenge",
-    "statements": {
-      "SchurT2.main": "SchurT2.ChainStatement (SchurT2.encF ()) SchurT2.encD 31",
-      "SchurT2.symbolic_tail": "∀ (U : Nat), 31 ≤ U → SchurT2.WellFormed (SchurT2.encF ()) ∧ (¬SchurT2.Satisfiable (SchurT2.encF ()) → SchurT2.SchurValue 4 7 U (20 * U - 1))",
-      "SchurT2.cell_D": "∀ (u : Nat), 7 ≤ u → SchurT2.CellStatement (SchurT2.encD u) u",
-      "SchurT2.lower_holds": "∀ (u : Nat), 7 ≤ u → SchurT2.Good (SchurT2.params 4 7 u) (20 * u - 2) (SchurT2.colOf (SchurT2.lowF u))",
-      "SchurT2.dir_model": "∀ (N u : Nat), 2 ≤ u → ∀ (χ : Nat → Fin 3), SchurT2.Good (SchurT2.params 4 7 u) N χ → SchurT2.Satisfiable (SchurT2.dirClauses N [4, 7, u])",
-      "SchurT2.restricts": "SchurT2.Restricts",
-      "SchurT2.smallValue": "SchurT2.SmallValue"
-    },
-    "statement_sha256": {
-      "SchurT2.main": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae",
-      "SchurT2.symbolic_tail": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0",
-      "SchurT2.cell_D": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1",
-      "SchurT2.lower_holds": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b",
-      "SchurT2.dir_model": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331",
-      "SchurT2.restricts": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc",
-      "SchurT2.smallValue": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e"
-    },
-    "binders": {
-      "SchurT2.main": 0,
-      "SchurT2.symbolic_tail": 2,
-      "SchurT2.cell_D": 2,
-      "SchurT2.lower_holds": 3,
-      "SchurT2.dir_model": 5,
-      "SchurT2.restricts": 7,
-      "SchurT2.smallValue": 0
-    },
-    "witness_coverage": {
-      "SchurT2.main": "inapplicable",
-      "SchurT2.symbolic_tail": "required",
-      "SchurT2.cell_D": "required",
-      "SchurT2.lower_holds": "required",
-      "SchurT2.dir_model": "required",
-      "SchurT2.restricts": "required",
-      "SchurT2.smallValue": "inapplicable"
-    },
-    "nonvacuity": {
-      "SchurT2.main": "True",
-      "SchurT2.symbolic_tail": "∃ (U : Nat), ∃ (hU : 31 ≤ U), True",
-      "SchurT2.cell_D": "∃ (u : Nat), ∃ (hu : 7 ≤ u), True",
-      "SchurT2.lower_holds": "∃ (u : Nat), ∃ (hu : 7 ≤ u), ∃ (i : Fin 3), True",
-      "SchurT2.dir_model": "∃ (N : Nat), ∃ (u : Nat), ∃ (hu : 2 ≤ u), ∃ (χ : Nat → Fin 3), ∃ (hg : SchurT2.Good (SchurT2.params 4 7 u) N χ), True",
-      "SchurT2.restricts": "∃ (k : Fin 3 → Nat), ∃ (N : Nat), ∃ (N' : Nat), ∃ (χ : Nat → Fin 3), ∃ (a : N ≤ N'), ∃ (a : SchurT2.Good k N' χ), ∃ (i : Fin 3), True",
-      "SchurT2.smallValue": "True"
-    },
-    "witnesses": {
-      "SchurT2.cell_D": [
-        "SchurT2Sanity.cell_D_nonvacuous"
-      ],
-      "SchurT2.dir_model": [
-        "SchurT2Sanity.dir_model_nonvacuous"
-      ],
-      "SchurT2.lower_holds": [
-        "SchurT2Sanity.lower_holds_nonvacuous"
-      ],
-      "SchurT2.main": [],
-      "SchurT2.restricts": [
-        "SchurT2Sanity.restricts_nonvacuous"
-      ],
-      "SchurT2.smallValue": [],
-      "SchurT2.symbolic_tail": [
-        "SchurT2Sanity.symbolic_tail_nonvacuous"
-      ]
-    },
-    "surface": [
-      "SchurT2.encD",
-      "SchurT2.dirClauses",
-      "SchurT2.dirKR",
-      "SchurT2.nrange",
-      "SchurT2.dirR",
-      "SchurT2.dirBase",
-      "SchurT2.dirCol",
-      "SchurT2.CNF",
-      "SchurT2.encF",
-      "SchurT2.symClauses",
-      "SchurT2.symKP",
-      "SchurT2.irange",
-      "SchurT2.exPairs",
-      "SchurT2.exHi",
-      "SchurT2.exLo",
-      "SchurT2.exOff",
-      "SchurT2.symP",
-      "SchurT2.symPB",
-      "SchurT2.symR2",
-      "SchurT2.symR1",
-      "SchurT2.exIndex",
-      "SchurT2.symCol",
-      "SchurT2.symKR",
-      "SchurT2.symR",
-      "SchurT2.exN",
-      "SchurT2.symK1",
-      "SchurT2.ChainStatement",
-      "SchurT2.Conjecture47",
-      "SchurT2.SchurValue",
-      "SchurT2.params",
-      "SchurT2.Good",
-      "SchurT2.HasSolution",
-      "SchurT2.total",
-      "SchurT2.Satisfiable",
-      "SchurT2.WellFormed",
-      "SchurT2.CellStatement",
-      "SchurT2.lowF",
-      "SchurT2.colOf",
-      "SchurT2.Restricts",
-      "SchurT2.SmallValue"
-    ],
-    "domain_model_surface": [
-      "SchurT2.encD",
-      "SchurT2.dirClauses",
-      "SchurT2.dirKR",
-      "SchurT2.nrange",
-      "SchurT2.dirR",
-      "SchurT2.dirBase",
-      "SchurT2.dirCol",
-      "SchurT2.CNF",
-      "SchurT2.encF",
-      "SchurT2.symClauses",
-      "SchurT2.symKP",
-      "SchurT2.irange",
-      "SchurT2.exPairs",
-      "SchurT2.exHi",
-      "SchurT2.exLo",
-      "SchurT2.exOff",
-      "SchurT2.symP",
-      "SchurT2.symPB",
-      "SchurT2.symR2",
-      "SchurT2.symR1",
-      "SchurT2.exIndex",
-      "SchurT2.symCol",
-      "SchurT2.symKR",
-      "SchurT2.symR",
-      "SchurT2.exN",
-      "SchurT2.symK1",
-      "SchurT2.ChainStatement",
-      "SchurT2.Conjecture47",
-      "SchurT2.SchurValue",
-      "SchurT2.params",
-      "SchurT2.Good",
-      "SchurT2.HasSolution",
-      "SchurT2.total",
-      "SchurT2.Satisfiable",
-      "SchurT2.WellFormed",
-      "SchurT2.CellStatement",
-      "SchurT2.lowF",
-      "SchurT2.colOf",
-      "SchurT2.Restricts",
-      "SchurT2.SmallValue"
-    ],
-    "footguns": [
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.CellStatement",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.Conjecture47",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.HasSolution",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.SchurValue",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "modulo_operator",
-        "declaration": "SchurT2.colOf",
-        "details": [
-          "HMod.hMod",
-          "HMod.hMod at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.dirBase",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.dirClauses",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.dirKR",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.encD",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.exPairs",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.irange",
-        "details": [
-          "Int.toNat",
-          "Int.toNat at HAdd.hAdd"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.lowF",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.lower_holds",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.nrange",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.symClauses",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.symKR",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "SchurT2.symbolic_tail",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      }
-    ],
-    "orphan_instances": [],
-    "sanity_theorems": [
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.dirCol"
-        ],
-        "name": "SchurT2Sanity.dirCol_aff",
-        "statement": "SchurT2.dirCol 1 1 = 1"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symR1"
-        ],
-        "name": "SchurT2Sanity.symR1_neg",
-        "statement": "SchurT2.symR1 10 ≠ 30"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symKP"
-        ],
-        "name": "SchurT2Sanity.symKP_neg",
-        "statement": "SchurT2.symKP 2 2 0 1 1 (-1) 1 1 ≠ []"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "SchurT2Sanity.symbolic_tail_nonvacuous",
-        "statement": "∃ (U : Nat), ∃ (x : 31 ≤ U), True"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symCol"
-        ],
-        "name": "SchurT2Sanity.symCol_neg",
-        "statement": "SchurT2.symCol 0 1 ≠ 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symK1"
-        ],
-        "name": "SchurT2Sanity.symK1_neg",
-        "statement": "¬[1, 2, 3] ∈ SchurT2.symK1 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exPairs"
-        ],
-        "name": "SchurT2Sanity.exPairs_aff",
-        "statement": "(0, 0, 1) ∈ SchurT2.exPairs 1 2 (-1) 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.nrange"
-        ],
-        "name": "SchurT2Sanity.nrange_neg",
-        "statement": "SchurT2.nrange 4 2 ≠ [4]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exN"
-        ],
-        "name": "SchurT2Sanity.exN_aff",
-        "statement": "SchurT2.exN 20 30 (-1) = 1219"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.HasSolution"
-        ],
-        "name": "SchurT2Sanity.hasSolution_neg",
-        "statement": "¬SchurT2.HasSolution (fun (x : Nat) => 0) 2 1 3"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.irange"
-        ],
-        "name": "SchurT2Sanity.irange_aff",
-        "statement": "SchurT2.irange (-1) 1 = [-1, 0, 1]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.nrange"
-        ],
-        "name": "SchurT2Sanity.nrange_aff",
-        "statement": "SchurT2.nrange 2 4 = [2, 3, 4]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.lowF"
-        ],
-        "name": "SchurT2Sanity.lowF_neg",
-        "statement": "SchurT2.lowF 7 3 ≠ 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symR"
-        ],
-        "name": "SchurT2Sanity.symR_aff",
-        "statement": "SchurT2.symR 4 10 1 1 0 = 31"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symR"
-        ],
-        "name": "SchurT2Sanity.symR_neg",
-        "statement": "SchurT2.symR 4 10 1 1 0 ≠ 61"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CellStatement"
-        ],
-        "name": "SchurT2Sanity.cellStatement_neg",
-        "statement": "¬SchurT2.CellStatement [[1]] 6"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.colOf"
-        ],
-        "name": "SchurT2Sanity.colOf_neg",
-        "statement": "SchurT2.colOf (fun (n : Nat) => n) 4 ≠ 0"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symKP",
-          "SchurT2.symCol",
-          "SchurT2.exIndex",
-          "SchurT2.symP"
-        ],
-        "name": "SchurT2Sanity.symKP_aff",
-        "statement": "[-SchurT2.symCol (SchurT2.exIndex 1 0 1) 3, SchurT2.symP 2 2 0 1 1 0 (SchurT2.exIndex 1 1 (-1))] ∈ SchurT2.symKP 2 2 0 1 1 (-1) 1 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.encF"
-        ],
-        "name": "SchurT2Sanity.encF_aff",
-        "statement": "[1, 2, 3] ∈ SchurT2.encF ()"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symKR"
-        ],
-        "name": "SchurT2Sanity.symKR_aff",
-        "statement": "[-1, 4] ∈ SchurT2.symKR 2 1 [] 1 2"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CellStatement",
-          "SchurT2.encD"
-        ],
-        "name": "SchurT2Sanity.cellStatement_aff",
-        "statement": "SchurT2.CellStatement (SchurT2.encD 7) 7"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.params"
-        ],
-        "name": "SchurT2Sanity.params_aff",
-        "statement": "SchurT2.params 4 7 9 0 = 4 ∧ SchurT2.params 4 7 9 1 = 7 ∧ SchurT2.params 4 7 9 2 = 9"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.dirKR"
-        ],
-        "name": "SchurT2Sanity.dirKR_aff",
-        "statement": "[-1, 4] ∈ SchurT2.dirKR 1 [4, 7, 7] 1 4"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.ChainStatement",
-          "SchurT2.encF",
-          "SchurT2.encD"
-        ],
-        "name": "SchurT2Sanity.chainStatement_aff",
-        "statement": "SchurT2.ChainStatement (SchurT2.encF ()) SchurT2.encD 31"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symK1"
-        ],
-        "name": "SchurT2Sanity.symK1_aff",
-        "statement": "[1, 2, 3] ∈ SchurT2.symK1 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.encD"
-        ],
-        "name": "SchurT2Sanity.encD_aff",
-        "statement": "[1, 2, 3] ∈ SchurT2.encD 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symClauses"
-        ],
-        "name": "SchurT2Sanity.symClauses_aff",
-        "statement": "[1, 2, 3] ∈ SchurT2.symClauses 2 2 1 0 (-1)"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exIndex"
-        ],
-        "name": "SchurT2Sanity.exIndex_aff",
-        "statement": "SchurT2.exIndex 30 0 1 = 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symCol"
-        ],
-        "name": "SchurT2Sanity.symCol_aff",
-        "statement": "SchurT2.symCol 0 1 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.Good"
-        ],
-        "name": "SchurT2Sanity.restricts_nonvacuous",
-        "statement": "∃ (k : Fin 3 → Nat), ∃ (N : Nat), ∃ (N' : Nat), ∃ (χ : Nat → Fin 3), ∃ (x : N ≤ N'), ∃ (x : SchurT2.Good k N' χ), ∃ (x : Fin 3), True"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.dirCol"
-        ],
-        "name": "SchurT2Sanity.dirCol_neg",
-        "statement": "SchurT2.dirCol 1 1 ≠ 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symClauses"
-        ],
-        "name": "SchurT2Sanity.symClauses_neg",
-        "statement": "SchurT2.symClauses 2 2 1 0 (-1) ≠ []"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "SchurT2Sanity.lower_holds_nonvacuous",
-        "statement": "∃ (u : Nat), ∃ (x : 7 ≤ u), ∃ (x : Fin 3), True"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "SchurT2Sanity.cell_D_nonvacuous",
-        "statement": "∃ (u : Nat), ∃ (x : 7 ≤ u), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.Good",
-          "SchurT2.params"
-        ],
-        "name": "SchurT2Sanity.good_aff",
-        "statement": "SchurT2.Good (SchurT2.params 4 7 7) 1 fun (x : Nat) => 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.SchurValue"
-        ],
-        "name": "SchurT2Sanity.schurValue_neg",
-        "statement": "¬SchurT2.SchurValue 3 3 2 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.symKR"
-        ],
-        "name": "SchurT2Sanity.symKR_neg",
-        "statement": "SchurT2.symKR 2 1 [] 1 2 ≠ []"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exOff"
-        ],
-        "name": "SchurT2Sanity.exOff_neg",
-        "statement": "SchurT2.exOff 30 1 ≠ 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exHi"
-        ],
-        "name": "SchurT2Sanity.exHi_neg",
-        "statement": "SchurT2.exHi 20 30 (-1) 20 ≠ 30"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.Satisfiable"
-        ],
-        "name": "SchurT2Sanity.satisfiable_aff",
-        "statement": "SchurT2.Satisfiable [[1]]"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.Satisfiable"
-        ],
-        "name": "SchurT2Sanity.satisfiable_neg",
-        "statement": "¬SchurT2.Satisfiable [[1], [-1]]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symPB"
-        ],
-        "name": "SchurT2Sanity.symPB_neg",
-        "statement": "SchurT2.symPB 4 7 10 ≠ 61"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.dirBase"
-        ],
-        "name": "SchurT2Sanity.dirBase_aff",
-        "statement": "SchurT2.dirBase 1 [4, 7, 7] 1 = 4"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.Good",
-          "SchurT2.params"
-        ],
-        "name": "SchurT2Sanity.good_neg",
-        "statement": "¬SchurT2.Good (SchurT2.params 3 3 2) 2 fun (x : Nat) => 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exLo"
-        ],
-        "name": "SchurT2Sanity.exLo_aff",
-        "statement": "SchurT2.exLo 30 0 = 1 ∧ SchurT2.exLo 30 1 = -30"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.total"
-        ],
-        "name": "SchurT2Sanity.total_neg",
-        "statement": "SchurT2.total [2, 3] ≠ 6"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.dirBase"
-        ],
-        "name": "SchurT2Sanity.dirBase_neg",
-        "statement": "SchurT2.dirBase 1 [4, 7, 7] 1 ≠ 3"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.dirR"
-        ],
-        "name": "SchurT2Sanity.dirR_neg",
-        "statement": "SchurT2.dirR 1 [4, 7, 7] 1 1 1 ≠ 3"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.total"
-        ],
-        "name": "SchurT2Sanity.total_aff",
-        "statement": "SchurT2.total [2, 3, 5] = 10"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symR1"
-        ],
-        "name": "SchurT2Sanity.symR1_aff",
-        "statement": "SchurT2.symR1 10 = 31"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.WellFormed"
-        ],
-        "name": "SchurT2Sanity.wellFormed_aff",
-        "statement": "SchurT2.WellFormed [[1, -2]]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exPairs"
-        ],
-        "name": "SchurT2Sanity.exPairs_neg",
-        "statement": "¬(0, 0, 0) ∈ SchurT2.exPairs 1 2 (-1) 0"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symR2"
-        ],
-        "name": "SchurT2Sanity.symR2_aff",
-        "statement": "SchurT2.symR2 4 10 = 61"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.lowF"
-        ],
-        "name": "SchurT2Sanity.lowF_aff",
-        "statement": "SchurT2.lowF 7 1 = 0 ∧ SchurT2.lowF 7 3 = 1 ∧ SchurT2.lowF 7 20 = 2"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symPB"
-        ],
-        "name": "SchurT2Sanity.symPB_aff",
-        "statement": "SchurT2.symPB 4 7 10 = 121"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.dirKR"
-        ],
-        "name": "SchurT2Sanity.dirKR_neg",
-        "statement": "SchurT2.dirKR 1 [4, 7, 7] 1 4 ≠ []"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.encD"
-        ],
-        "name": "SchurT2Sanity.encD_neg",
-        "statement": "SchurT2.encD 1 ≠ []"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.WellFormed"
-        ],
-        "name": "SchurT2Sanity.wellFormed_neg",
-        "statement": "¬SchurT2.WellFormed [[0]]"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.HasSolution"
-        ],
-        "name": "SchurT2Sanity.hasSolution_aff",
-        "statement": "SchurT2.HasSolution (fun (x : Nat) => 0) 2 0 3"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.colOf"
-        ],
-        "name": "SchurT2Sanity.colOf_aff",
-        "statement": "SchurT2.colOf (fun (n : Nat) => n) 4 = 1"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exN"
-        ],
-        "name": "SchurT2Sanity.exN_neg",
-        "statement": "SchurT2.exN 20 30 (-1) ≠ 1220"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symP"
-        ],
-        "name": "SchurT2Sanity.symP_neg",
-        "statement": "SchurT2.symP 4 7 3 10 1 0 0 ≠ 120"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.symP"
-        ],
-        "name": "SchurT2Sanity.symP_aff",
-        "statement": "SchurT2.symP 4 7 3 10 1 0 0 = 121"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.Good",
-          "SchurT2.params"
-        ],
-        "name": "SchurT2Sanity.dir_model_nonvacuous",
-        "statement": "∃ (N : Nat), ∃ (u : Nat), ∃ (x : 2 ≤ u), ∃ (χ : Nat → Fin 3), ∃ (x : SchurT2.Good (SchurT2.params 4 7 u) N χ), True"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exIndex"
-        ],
-        "name": "SchurT2Sanity.exIndex_neg",
-        "statement": "SchurT2.exIndex 30 0 1 ≠ 1"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.ChainStatement",
-          "SchurT2.encD"
-        ],
-        "name": "SchurT2Sanity.chainStatement_neg",
-        "statement": "¬SchurT2.ChainStatement [[0]] SchurT2.encD 31"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exOff"
-        ],
-        "name": "SchurT2Sanity.exOff_aff",
-        "statement": "SchurT2.exOff 30 0 = 0 ∧ SchurT2.exOff 30 1 = 30"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.SchurValue"
-        ],
-        "name": "SchurT2Sanity.schurValue_aff",
-        "statement": "SchurT2.SchurValue 3 3 2 5"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.symR2"
-        ],
-        "name": "SchurT2Sanity.symR2_neg",
-        "statement": "SchurT2.symR2 4 10 ≠ 31"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.dirR"
-        ],
-        "name": "SchurT2Sanity.dirR_aff",
-        "statement": "SchurT2.dirR 1 [4, 7, 7] 1 1 1 = 4"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.dirClauses"
-        ],
-        "name": "SchurT2Sanity.dirClauses_neg",
-        "statement": "¬[1, 2, 3] ∈ SchurT2.dirClauses 0 [4, 7, 7]"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.encF"
-        ],
-        "name": "SchurT2Sanity.encF_neg",
-        "statement": "SchurT2.encF () ≠ []"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.irange"
-        ],
-        "name": "SchurT2Sanity.irange_neg",
-        "statement": "SchurT2.irange 2 1 ≠ [2]"
-      },
-      {
-        "axioms": [
-          "propext"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.params"
-        ],
-        "name": "SchurT2Sanity.params_neg",
-        "statement": "SchurT2.params 4 7 9 1 ≠ 4"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.CNF",
-          "SchurT2.dirClauses"
-        ],
-        "name": "SchurT2Sanity.dirClauses_aff",
-        "statement": "[1, 2, 3] ∈ SchurT2.dirClauses 1 [4, 7, 7]"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "SchurT2.exLo"
-        ],
-        "name": "SchurT2Sanity.exLo_neg",
-        "statement": "SchurT2.exLo 30 0 ≠ -30"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "SchurT2.exHi"
-        ],
-        "name": "SchurT2Sanity.exHi_aff",
-        "statement": "SchurT2.exHi 20 30 (-1) 20 = -1 ∧ SchurT2.exHi 20 30 (-1) 0 = 30"
-      }
-    ],
-    "definition_tests": {
-      "affirmative": [
-        "SchurT2Sanity.cellStatement_aff",
-        "SchurT2Sanity.chainStatement_aff",
-        "SchurT2Sanity.colOf_aff",
-        "SchurT2Sanity.dirBase_aff",
-        "SchurT2Sanity.dirClauses_aff",
-        "SchurT2Sanity.dirCol_aff",
-        "SchurT2Sanity.dirKR_aff",
-        "SchurT2Sanity.dirR_aff",
-        "SchurT2Sanity.encD_aff",
-        "SchurT2Sanity.encF_aff",
-        "SchurT2Sanity.exHi_aff",
-        "SchurT2Sanity.exIndex_aff",
-        "SchurT2Sanity.exLo_aff",
-        "SchurT2Sanity.exN_aff",
-        "SchurT2Sanity.exOff_aff",
-        "SchurT2Sanity.exPairs_aff",
-        "SchurT2Sanity.good_aff",
-        "SchurT2Sanity.hasSolution_aff",
-        "SchurT2Sanity.irange_aff",
-        "SchurT2Sanity.lowF_aff",
-        "SchurT2Sanity.nrange_aff",
-        "SchurT2Sanity.params_aff",
-        "SchurT2Sanity.satisfiable_aff",
-        "SchurT2Sanity.schurValue_aff",
-        "SchurT2Sanity.symClauses_aff",
-        "SchurT2Sanity.symCol_aff",
-        "SchurT2Sanity.symK1_aff",
-        "SchurT2Sanity.symKP_aff",
-        "SchurT2Sanity.symKR_aff",
-        "SchurT2Sanity.symPB_aff",
-        "SchurT2Sanity.symP_aff",
-        "SchurT2Sanity.symR1_aff",
-        "SchurT2Sanity.symR2_aff",
-        "SchurT2Sanity.symR_aff",
-        "SchurT2Sanity.total_aff",
-        "SchurT2Sanity.wellFormed_aff"
-      ],
-      "negative": [
-        "SchurT2Sanity.cellStatement_neg",
-        "SchurT2Sanity.chainStatement_neg",
-        "SchurT2Sanity.colOf_neg",
-        "SchurT2Sanity.dirBase_neg",
-        "SchurT2Sanity.dirClauses_neg",
-        "SchurT2Sanity.dirCol_neg",
-        "SchurT2Sanity.dirKR_neg",
-        "SchurT2Sanity.dirR_neg",
-        "SchurT2Sanity.encD_neg",
-        "SchurT2Sanity.encF_neg",
-        "SchurT2Sanity.exHi_neg",
-        "SchurT2Sanity.exIndex_neg",
-        "SchurT2Sanity.exLo_neg",
-        "SchurT2Sanity.exN_neg",
-        "SchurT2Sanity.exOff_neg",
-        "SchurT2Sanity.exPairs_neg",
-        "SchurT2Sanity.good_neg",
-        "SchurT2Sanity.hasSolution_neg",
-        "SchurT2Sanity.irange_neg",
-        "SchurT2Sanity.lowF_neg",
-        "SchurT2Sanity.nrange_neg",
-        "SchurT2Sanity.params_neg",
-        "SchurT2Sanity.satisfiable_neg",
-        "SchurT2Sanity.schurValue_neg",
-        "SchurT2Sanity.symClauses_neg",
-        "SchurT2Sanity.symCol_neg",
-        "SchurT2Sanity.symK1_neg",
-        "SchurT2Sanity.symKP_neg",
-        "SchurT2Sanity.symKR_neg",
-        "SchurT2Sanity.symPB_neg",
-        "SchurT2Sanity.symP_neg",
-        "SchurT2Sanity.symR1_neg",
-        "SchurT2Sanity.symR2_neg",
-        "SchurT2Sanity.symR_neg",
-        "SchurT2Sanity.total_neg",
-        "SchurT2Sanity.wellFormed_neg"
-      ]
-    }
-  },
   "target": "SchurT2",
   "spec_file": "Challenge.lean",
   "sanity_file": "SchurT2/Sanity.lean",
-  "source_files": 11,
-  "sources_sha256": "17799f09969be13b3e00325c187517192b9eddb3812f594f48d2a031c212fd70",
+  "source_files": 14,
+  "sources_sha256": "597c50355bf9acc98f36a370196b720a7b317dc87f6ee1e5b2b10782f95336ad",
   "per_file_sha256": {
-    "SchurT2.lean": "a46e855e03ae47ec5101af0c8cfede174f8fecdc0e4eb3a1d77d8114e38b5cae",
+    "SchurT2.lean": "a3c8f7111abc0d21df78f7e4d3903cd52c2508705a395f22b1a4d3663cde7390",
+    "SchurT2/Block.lean": "895119470b046ff6311f9b613762bafbc395cbbac7aabd0f1be224c2cc95edbd",
+    "SchurT2/Control.lean": "9772c95e3ef4bc499d4eeb9bb813a82f0fdbaf5dde91c8ca04f8b07f10d98bb9",
     "SchurT2/Direct.lean": "fe5d6815b7c06b880323bb5ff9c33d5b637630c583cf741ab23d8355f7f2bfa1",
     "SchurT2/DirectWf.lean": "fe94c1a010030dd3b6c252535e5d4b2d6f8ee3e6dca7cd67330de11cbba6efe6",
-    "SchurT2/Enc.lean": "41eefd40ee69ce80bbe2ce44eea2b601558ef1bd5ad5de589788982580d75329",
-    "SchurT2/Lower.lean": "1af009bbd6f4c2bbc3b9fd0ebcb470fb028cc9f97a5315b7d7623d4f30e51b45",
+    "SchurT2/Enc.lean": "76566e7857b866b973b0c84d71101099f667b5071129fcc9da9922fd8c91d5f4",
+    "SchurT2/Lower.lean": "3841c252cb7380f89dd7d133c580636b6a643a4d3f5440e8d767836c4dbeca5a",
     "SchurT2/Results.lean": "4ab4e2fe68e12832b343ba644fa2c3efdb03c899a35efc9ed09dbda8a8c9a9f6",
-    "SchurT2/Sanity.lean": "9abc06cbd771ad5483608e2f6e2857b5c86df1c0a75bb856042d6adfb6f7abca",
-    "SchurT2/Statement.lean": "500df35897a41de65f4ec975ed492763420de21bace7a7e1421feb238d8c83bb",
+    "SchurT2/Sanity.lean": "2f7f5019161622c69684ea4c8eb3b65ee834285bdf0960140a6c939809e9d562",
+    "SchurT2/Statement.lean": "c4f6178d53130799662ea1da1d2f6e07be691c0f5c31c6553b525f5c89c107f3",
+    "SchurT2/SymGen.lean": "98ebbf6f5d5d1f28ba7d9a87538bb0594c6df88305d38fc2d6fbfb72bc3fc3b7",
     "SchurT2/Symbolic.lean": "38837af765004839630f803fc99b55e04d792957a6195df49747d527c4ad750e",
     "SchurT2/SymbolicWf.lean": "ec583d49e4e76a7927e15032a7aa5777aac1e205ab520639f470097d8c60b782",
-    "SchurT2/Verify.lean": "d02cb62956ca4fd19357e348d7902a66e4f57057959924c1a2749aa77d744368"
+    "SchurT2/Verify.lean": "b9ada6a7494841e458b9a51161b7617b904504f3d411ab2af77bfe8a27392572"
   },
   "inputs_sha256": {
-    "SchurT2/Verify.lean": "d02cb62956ca4fd19357e348d7902a66e4f57057959924c1a2749aa77d744368",
-    "SchurT2.lean": "a46e855e03ae47ec5101af0c8cfede174f8fecdc0e4eb3a1d77d8114e38b5cae",
+    "SchurT2/Verify.lean": "b9ada6a7494841e458b9a51161b7617b904504f3d411ab2af77bfe8a27392572",
+    "SchurT2.lean": "a3c8f7111abc0d21df78f7e4d3903cd52c2508705a395f22b1a4d3663cde7390",
+    "SchurT2/Block.lean": "895119470b046ff6311f9b613762bafbc395cbbac7aabd0f1be224c2cc95edbd",
+    "SchurT2/Control.lean": "9772c95e3ef4bc499d4eeb9bb813a82f0fdbaf5dde91c8ca04f8b07f10d98bb9",
     "SchurT2/Direct.lean": "fe5d6815b7c06b880323bb5ff9c33d5b637630c583cf741ab23d8355f7f2bfa1",
     "SchurT2/DirectWf.lean": "fe94c1a010030dd3b6c252535e5d4b2d6f8ee3e6dca7cd67330de11cbba6efe6",
-    "SchurT2/Enc.lean": "41eefd40ee69ce80bbe2ce44eea2b601558ef1bd5ad5de589788982580d75329",
-    "SchurT2/Lower.lean": "1af009bbd6f4c2bbc3b9fd0ebcb470fb028cc9f97a5315b7d7623d4f30e51b45",
+    "SchurT2/Enc.lean": "76566e7857b866b973b0c84d71101099f667b5071129fcc9da9922fd8c91d5f4",
+    "SchurT2/Lower.lean": "3841c252cb7380f89dd7d133c580636b6a643a4d3f5440e8d767836c4dbeca5a",
     "SchurT2/Results.lean": "4ab4e2fe68e12832b343ba644fa2c3efdb03c899a35efc9ed09dbda8a8c9a9f6",
-    "SchurT2/Statement.lean": "500df35897a41de65f4ec975ed492763420de21bace7a7e1421feb238d8c83bb",
+    "SchurT2/Statement.lean": "c4f6178d53130799662ea1da1d2f6e07be691c0f5c31c6553b525f5c89c107f3",
+    "SchurT2/SymGen.lean": "98ebbf6f5d5d1f28ba7d9a87538bb0594c6df88305d38fc2d6fbfb72bc3fc3b7",
     "SchurT2/Symbolic.lean": "38837af765004839630f803fc99b55e04d792957a6195df49747d527c4ad750e",
     "SchurT2/SymbolicWf.lean": "ec583d49e4e76a7927e15032a7aa5777aac1e205ab520639f470097d8c60b782",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -1867,9 +414,92 @@
   },
   "per_file_code_signatures": {
     "SchurT2.lean": {
-      "code_sha256": "687ac19ace77220de39674533627534414cb35536027639604c1b8f3ecfa9170",
-      "code_lines": 9,
+      "code_sha256": "0017a3ec4efe22a21e49f631881cf4e09a4cec4f64f5700b923e83a9d51c2bbc",
+      "code_lines": 12,
       "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SchurT2/Block.lean": {
+      "code_sha256": "1d5f370e81e3d0acdb051a0b447232bc7d3e2c44ac3eaa38c8faa120c01d7b05",
+      "code_lines": 223,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SchurT2/Control.lean": {
+      "code_sha256": "1bf36547053769315e3d21164498392055c0c480644c1cb60d92008247d31edf",
+      "code_lines": 139,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ]
+      ],
       "has_guard_msgs": false,
       "unclosed_comment": false,
       "unclosed_string": false
@@ -2270,8 +900,8 @@
       "unclosed_string": false
     },
     "SchurT2/Sanity.lean": {
-      "code_sha256": "769f0a250a88e570af67d10d73c1d7376586b8715a97fa216e14822680a140ac",
-      "code_lines": 180,
+      "code_sha256": "1628f8fd6cc2ad70f99b78ed390594aea7a41402d0650d402af9c48fe99b58bb",
+      "code_lines": 220,
       "doc_slots": [
         [
           2,
@@ -2289,7 +919,37 @@
           "mod_doc"
         ],
         [
-          33,
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
           false,
           "mod_doc"
         ]
@@ -2379,6 +1039,90 @@
         ],
         [
           36,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "SchurT2/SymGen.lean": {
+      "code_sha256": "8c3adcd71ddf7271e73cf1d97be27ad491e14a55f9d0a2efa0d73a09cb6fcf98",
+      "code_lines": 685,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "mod_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "mod_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
           false,
           "decl_doc"
         ]
@@ -2531,8 +1275,8 @@
       "unclosed_string": false
     },
     "SchurT2/Verify.lean": {
-      "code_sha256": "843791a0b4b47f7813d660caaf7dda47e3cb81f7dd873145845c7bd9a61dd3c6",
-      "code_lines": 90,
+      "code_sha256": "1ac2023931da87654bc6a2eaed9eac5a37bdb2f47ae1e8856889c445bd610c45",
+      "code_lines": 137,
       "doc_slots": [
         [
           2,
@@ -2566,7 +1310,9 @@
       "SchurT2Sanity.symCol_neg",
       "SchurT2Sanity.symK1_neg",
       "SchurT2Sanity.exPairs_aff",
+      "SchurT2Sanity.control_sat_nonvacuous",
       "SchurT2Sanity.nrange_neg",
+      "SchurT2Sanity.lower_holds_witness",
       "SchurT2Sanity.exN_aff",
       "SchurT2Sanity.hasSolution_neg",
       "SchurT2Sanity.irange_aff",
@@ -2575,8 +1321,9 @@
       "SchurT2Sanity.symR_aff",
       "SchurT2Sanity.symR_neg",
       "SchurT2Sanity.cellStatement_neg",
-      "SchurT2Sanity.colOf_neg",
       "SchurT2Sanity.symKP_aff",
+      "SchurT2Sanity.restricts_witness",
+      "SchurT2Sanity.colOf_neg",
       "SchurT2Sanity.encF_aff",
       "SchurT2Sanity.symKR_aff",
       "SchurT2Sanity.cellStatement_aff",
@@ -2596,6 +1343,7 @@
       "SchurT2Sanity.good_aff",
       "SchurT2Sanity.schurValue_neg",
       "SchurT2Sanity.symKR_neg",
+      "SchurT2Sanity.control_sat_witness",
       "SchurT2Sanity.exOff_neg",
       "SchurT2Sanity.exHi_neg",
       "SchurT2Sanity.satisfiable_aff",
@@ -2604,7 +1352,9 @@
       "SchurT2Sanity.dirBase_aff",
       "SchurT2Sanity.good_neg",
       "SchurT2Sanity.exLo_aff",
+      "SchurT2Sanity.block_sat_nonvacuous_live",
       "SchurT2Sanity.total_neg",
+      "SchurT2Sanity.block_sat_nonvacuous_small",
       "SchurT2Sanity.dirBase_neg",
       "SchurT2Sanity.dirR_neg",
       "SchurT2Sanity.total_aff",
@@ -2633,13 +1383,1657 @@
       "SchurT2Sanity.encF_neg",
       "SchurT2Sanity.irange_neg",
       "SchurT2Sanity.params_neg",
+      "SchurT2Sanity.block_sat_nonvacuous",
       "SchurT2Sanity.dirClauses_aff",
       "SchurT2Sanity.exLo_neg",
       "SchurT2Sanity.exHi_aff"
     ],
-    "nonvacuous_witnesses": 5,
-    "positive_tests": 36,
+    "nonvacuous_witnesses": 7,
+    "positive_tests": 41,
     "negative_tests": 36,
     "errors": []
+  },
+  "declarations_verified": 135,
+  "axioms_stdout_sha256": "4d37dc59460f36014fa9ed7ff0abc6015da662b4435a6be5c80abde334857ed5",
+  "axioms_out": "SchurT2/axioms.out",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "SchurT2.total_nil": "Eq (SchurT2.total List.nil) 0",
+      "SchurT2.restricts_holds": "SchurT2.Restricts",
+      "SchurT2.five_values": "∀ (v1 v2 v3 v4 v5 : Nat),   Or (Eq v1 0) (Eq v1 1) →     Or (Eq v2 0) (Eq v2 1) →       Or (Eq v3 0) (Eq v3 1) →         Or (Eq v4 0) (Eq v4 1) →           Or (Eq v5 0) (Eq v5 1) →             Not (And (Eq v1 0) (And (Eq v1 0) (Eq v2 0))) →               Not (And (Eq v2 0) (And (Eq v2 0) (Eq v4 0))) →                 Not (And (Eq v1 0) (And (Eq v4 0) (Eq v5 0))) →                   Not (And (Eq v1 0) (And (Eq v3 0) (Eq v4 0))) →                     Not (And (Eq v2 0) (And (Eq v3 0) (Eq v5 0))) →                       Not (And (Eq v1 1) (And (Eq v1 1) (Eq v2 1))) →                         Not (And (Eq v2 1) (And (Eq v2 1) (Eq v4 1))) →                           Not (And (Eq v1 1) (And (Eq v4 1) (Eq v5 1))) →                             Not (And (Eq v1 1) (And (Eq v3 1) (Eq v4 1))) →                               Not (And (Eq v2 1) (And (Eq v3 1) (Eq v5 1))) → False",
+      "SchurT2.sumOf_good": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat),   SchurT2.Good k N χ →     ∀ (c : Fin 3) (x : Nat),       SchurT2.SumOf χ N c.val (instHSub.hSub (k c) 1) x →         instLENat.le 1 x → instLENat.le x N → Eq (χ x).val c.val → False",
+      "SchurT2.holds_tail": "∀ (T : Nat → Prop) (l : Int) (rest : List Int), SchurT2.Holds T rest → SchurT2.Holds T (List.cons l rest)",
+      "SchurT2.encF_eq": "Eq (SchurT2.encF Unit.unit)   (instHAppendOfAppend.hAppend     (instHAppendOfAppend.hAppend       (instHAppendOfAppend.hAppend (SchurT2.symK1 1219) (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) 1 4))       (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) 2 7))     (List.flatMap (fun c => SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) (SchurT2.nrange 1 20)))",
+      "SchurT2.restricts": "SchurT2.Restricts",
+      "SchurT2.hit_true": "∀ (M : Nat) (B top : Int) (Q : Nat → Int → Prop) (e : Int),   SchurT2.Hit M B top Q e → SchurT2.Hit M B top (fun x x_1 => True) e",
+      "SchurT2.gr_k2": "∀ (M : Nat) (B top : Int) (col : Nat → Int → Nat) (R : Nat → Nat → Nat → Int → Prop) (i : Nat),   (∀ (a : Nat) (b : Int), SchurT2.GMem M B top a b → Eq (col a b) i → R i 1 a b) →     ∀ (e : Int), SchurT2.gC M B top col i e → SchurT2.gR M B top R i 1 e",
+      "SchurT2.bw_zero": "∀ (M : Nat) (b : Int), Eq (SchurT2.bw M 0 b) b",
+      "SchurT2.foldl_add": "∀ (xs : List Nat) (acc : Nat),   Eq (List.foldl (fun x1 x2 => instHAdd.hAdd x1 x2) acc xs)     (instHAdd.hAdd acc (List.foldl (fun x1 x2 => instHAdd.hAdd x1 x2) 0 xs))",
+      "SchurT2.total_cons": "∀ (x : Nat) (xs : List Nat), Eq (SchurT2.total (List.cons x xs)) (instHAdd.hAdd x (SchurT2.total xs))",
+      "SchurT2.total_ge": "∀ (m : Nat) (xs : List Nat),   (∀ (x : Nat), List.instMembership.mem xs x → instLENat.le m x) →     instLENat.le (instHMul.hMul m xs.length) (SchurT2.total xs)",
+      "SchurT2.list_succ": "∀ (xs : List Nat) (n : Nat),   Eq xs.length (instHAdd.hAdd n 1) → Exists fun a => Exists fun t => And (Eq xs (List.cons a t)) (Eq t.length n)",
+      "SchurT2.colOf_eq": "∀ (f : Nat → Nat) (x : Nat) (i : Fin 3), instLTNat.lt (f x) 3 → Iff (Eq (SchurT2.colOf f x) i) (Eq (f x) i.val)",
+      "SchurT2.no_single": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat) (i : Fin 3),   Eq (k i) 2 → SchurT2.Good k N χ → ∀ (a : Nat), instLENat.le 1 a → instLENat.le a N → Ne (χ a) i",
+      "SchurT2.no_pair": "∀ (χ : Nat → Fin 3) (N : Nat) (k : Fin 3 → Nat) (i : Fin 3),   Eq (k i) 3 →     SchurT2.Good k N χ →       ∀ (a b : Nat),         instLENat.le 1 a →           instLENat.le 1 b →             instLENat.le (instHAdd.hAdd a b) N →               Not (And (Eq (χ a) i) (And (Eq (χ b) i) (Eq (χ (instHAdd.hAdd a b)) i)))",
+      "SchurT2.smF_lt": "∀ (x : Nat), instLTNat.lt (SchurT2.smF x) 2",
+      "SchurT2.smF_zero": "∀ (x : Nat), Iff (Eq (SchurT2.smF x) 0) (Or (Eq x 1) (Eq x 4))",
+      "SchurT2.smF_one": "∀ (x : Nat), Iff (Eq (SchurT2.smF x) 1) (Not (Or (Eq x 1) (Eq x 4)))",
+      "SchurT2.small_good": "SchurT2.Good (SchurT2.params 3 3 2) (instHSub.hSub 5 1) (SchurT2.colOf SchurT2.smF)",
+      "SchurT2.zero_or_one": "∀ (n : Nat), instLTNat.lt n 3 → Ne n 2 → Or (Eq n 0) (Eq n 1)",
+      "SchurT2.smallValue_holds": "SchurT2.SmallValue",
+      "SchurT2.lowF_lt": "∀ (u x : Nat), instLTNat.lt (SchurT2.lowF u x) 3",
+      "SchurT2.lowF_zero": "∀ (u x : Nat),   instLENat.le 7 u →     Iff (Eq (SchurT2.lowF u x) 0)       (Or (instLENat.le x 2)         (Or (And (instLENat.le 18 x) (instLENat.le x 19))           (Or             (And (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 20) x)               (instLENat.le x (instHSub.hSub (instHMul.hMul 20 u) 19)))             (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 3) x))))",
+      "SchurT2.lowF_one": "∀ (u x : Nat),   instLENat.le 7 u →     Iff (Eq (SchurT2.lowF u x) 1)       (Or (And (instLENat.le 3 x) (instLENat.le x 17))         (And (instLENat.le (instHSub.hSub (instHMul.hMul 20 u) 18) x)           (instLENat.le x (instHSub.hSub (instHMul.hMul 20 u) 4))))",
+      "SchurT2.lowF_two": "∀ (u x : Nat),   Iff (Eq (SchurT2.lowF u x) 2) (And (instLENat.le 20 x) (instLTNat.lt x (instHSub.hSub (instHMul.hMul 20 u) 20)))",
+      "SchurT2.lower_holds": "∀ (u : Nat),   instLENat.le 7 u →     SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 2) (SchurT2.colOf (SchurT2.lowF u))",
+      "SchurT2.schurValue_of_none": "∀ (u : Nat),   instLENat.le 7 u →     Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ) →       SchurT2.SchurValue 4 7 u (instHSub.hSub (instHMul.hMul 20 u) 1)",
+      "SchurT2.conjecture_of_none": "(∀ (u : Nat),     instLENat.le 7 u →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ)) →   SchurT2.Conjecture47",
+      "SchurT2.sumOf_one": "∀ (χ : Nat → Fin 3) (N c x : Nat), instLENat.le 1 x → instLENat.le x N → Eq (χ x).val c → SchurT2.SumOf χ N c 1 x",
+      "SchurT2.sumOf_step": "∀ (χ : Nat → Fin 3) (N c j y a : Nat),   SchurT2.SumOf χ N c j y →     instLENat.le 1 a → instLENat.le a N → Eq (χ a).val c → SchurT2.SumOf χ N c (instHAdd.hAdd j 1) (instHAdd.hAdd y a)",
+      "SchurT2.holds_pos": "∀ (T : Nat → Prop) (z : Int) (rest : List Int), Int.instLTInt.lt 0 z → T z.natAbs → SchurT2.Holds T (List.cons z rest)",
+      "SchurT2.holds_neg": "∀ (T : Nat → Prop) (z : Int) (rest : List Int),   Int.instLTInt.lt 0 z → Not (T z.natAbs) → SchurT2.Holds T (List.cons (Int.instNegInt.neg z) rest)",
+      "SchurT2.sat_of_holds": "∀ (φ : SchurT2.CNF) (T : Nat → Prop),   (∀ (c : List Int), List.instMembership.mem φ c → SchurT2.Holds T c) → SchurT2.Satisfiable φ",
+      "SchurT2.mem_nrange": "∀ (lo hi x : Nat), Iff (List.instMembership.mem (SchurT2.nrange lo hi) x) (And (instLENat.le lo x) (instLENat.le x hi))",
+      "SchurT2.k1_holds": "∀ (T : Nat → Prop) (χ : Nat → Fin 3) (N : Nat),   (∀ (x : Nat),       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 1))             (Iff (T (SchurT2.dirCol x.cast 1).natAbs) (Eq (χ x).val 0))) →     (∀ (x : Nat),         instLENat.le 1 x →           instLENat.le x N →             And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 2))               (Iff (T (SchurT2.dirCol x.cast 2).natAbs) (Eq (χ x).val 1))) →       (∀ (x : Nat),           instLENat.le 1 x →             instLENat.le x N →               And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast 3))                 (Iff (T (SchurT2.dirCol x.cast 3).natAbs) (Eq (χ x).val 2))) →         ∀ (c : List Int),           List.instMembership.mem               (List.flatMap                 (fun x =>                   List.cons                     (List.cons (SchurT2.dirCol x.cast 1)                       (List.cons (SchurT2.dirCol x.cast 2) (List.cons (SchurT2.dirCol x.cast 3) List.nil)))                     (List.cons                       (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                         (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2)) List.nil))                       (List.cons                         (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                           (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                         (List.cons                           (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2))                             (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                           List.nil))))                 (SchurT2.nrange 1 N))               c →             SchurT2.Holds T c",
+      "SchurT2.kr_holds": "∀ (T : Nat → Prop) (χ : Nat → Fin 3) (N : Nat) (ks : List Nat) (i k cn : Nat),   instLENat.le 2 k →     (∀ (x : Nat),         instLENat.le 1 x →           instLENat.le x N →             And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast))               (Iff (T (SchurT2.dirCol x.cast i.cast).natAbs) (Eq (χ x).val cn))) →       (∀ (j x : Nat),           instLENat.le 1 j →             instLENat.le j (instHSub.hSub k 1) →               instLENat.le 1 x →                 instLENat.le x N →                   And (Int.instLTInt.lt 0 (SchurT2.dirR N ks i j.cast x.cast))                     (Iff (T (SchurT2.dirR N ks i j.cast x.cast).natAbs) (SchurT2.SumOf χ N cn j x))) →         (∀ (x : Nat),             instLENat.le 1 x →               instLENat.le x N → SchurT2.SumOf χ N cn (instHSub.hSub k 1) x → Eq (χ x).val cn → False) →           ∀ (c : List Int), List.instMembership.mem (SchurT2.dirKR N ks i k) c → SchurT2.Holds T c",
+      "SchurT2.col_true": "∀ (χ : Nat → Fin 3) (N x i : Nat),   instLENat.le 1 x →     instLENat.le x N →       instLENat.le 1 i →         instLENat.le i 3 →           And (Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast))             (Iff (SchurT2.dirTrue χ N (SchurT2.dirCol x.cast i.cast).natAbs) (Eq (χ x).val (instHSub.hSub i 1)))",
+      "SchurT2.row_div": "∀ (N r x : Nat),   instLENat.le 1 x →     instLENat.le x N →       And (Eq (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul r N) (instHSub.hSub x 1)) N) r)         (Eq (instHMod.hMod (instHAdd.hAdd (instHMul.hMul r N) (instHSub.hSub x 1)) N) (instHSub.hSub x 1))",
+      "SchurT2.fam_row": "∀ (N base v r x : Nat),   instLENat.le 1 x →     instLENat.le x N →       Eq v (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd base 1) (instHMul.hMul r N)) (instHSub.hSub x 1)) →         And (Eq (instHAdd.hAdd (instHDiv.hDiv (instHSub.hSub (instHSub.hSub v base) 1) N) 1) (instHAdd.hAdd r 1))           (Eq (instHAdd.hAdd (instHMod.hMod (instHSub.hSub (instHSub.hSub v base) 1) N) 1) x)",
+      "SchurT2.cast_row": "∀ (j N : Nat),   instLENat.le 1 j → Eq (instHMul.hMul (instHSub.hSub j.cast 1) N.cast) (instHMul.hMul (instHSub.hSub j 1) N).cast",
+      "SchurT2.dirR_one": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 3 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
+      "SchurT2.dirR_two": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 6 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
+      "SchurT2.dirR_three": "∀ (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       Eq (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast)         (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 12 N) 1) (instHMul.hMul (instHSub.hSub j 1) N))             (instHSub.hSub x 1)).cast",
+      "SchurT2.r_one_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le j 3 →       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast))             (Iff               (SchurT2.dirTrue χ N                 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 1 j.cast x.cast).natAbs)               (SchurT2.SumOf χ N 0 j x))",
+      "SchurT2.r_two_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le j 6 →       instLENat.le 1 x →         instLENat.le x N →           And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast))             (Iff               (SchurT2.dirTrue χ N                 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 2 j.cast x.cast).natAbs)               (SchurT2.SumOf χ N 1 j x))",
+      "SchurT2.r_three_true": "∀ (χ : Nat → Fin 3) (N u j x : Nat),   instLENat.le 1 j →     instLENat.le 1 x →       instLENat.le x N →         And (Int.instLTInt.lt 0 (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast))           (Iff             (SchurT2.dirTrue χ N               (SchurT2.dirR N (List.cons 4 (List.cons 7 (List.cons u List.nil))) 3 j.cast x.cast).natAbs)             (SchurT2.SumOf χ N 2 j x))",
+      "SchurT2.dir_model": "∀ (N u : Nat),   instLENat.le 2 u →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 u) N χ →         SchurT2.Satisfiable (SchurT2.dirClauses N (List.cons 4 (List.cons 7 (List.cons u List.nil))))",
+      "SchurT2.model_of_good_D": "∀ (u : Nat),   instLENat.le 2 u →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ →         SchurT2.Satisfiable (SchurT2.encD u)",
+      "SchurT2.none_of_unsat_D": "∀ (u : Nat),   instLENat.le 2 u →     Not (SchurT2.Satisfiable (SchurT2.encD u)) →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 u) (instHSub.hSub (instHMul.hMul 20 u) 1) χ)",
+      "SchurT2.value_of_unsat_D": "∀ (u : Nat),   instLENat.le 7 u →     Not (SchurT2.Satisfiable (SchurT2.encD u)) → SchurT2.SchurValue 4 7 u (instHSub.hSub (instHMul.hMul 20 u) 1)",
+      "SchurT2.dirCol_pos": "∀ (x i : Nat), instLENat.le 1 x → instLENat.le 1 i → Int.instLTInt.lt 0 (SchurT2.dirCol x.cast i.cast)",
+      "SchurT2.dirR_pos": "∀ (N : Nat) (ks : List Nat) (i : Nat) (J x : Int),   Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul 3 N.cast) 1) (SchurT2.dirBase N ks i) →     Int.instLEInt.le 0 J → Int.instLEInt.le 1 x → Int.instLTInt.lt 0 (SchurT2.dirR N ks i J x)",
+      "SchurT2.k1_wf": "∀ (N : Nat) (c : List Int),   List.instMembership.mem       (List.flatMap         (fun x =>           List.cons             (List.cons (SchurT2.dirCol x.cast 1)               (List.cons (SchurT2.dirCol x.cast 2) (List.cons (SchurT2.dirCol x.cast 3) List.nil)))             (List.cons               (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                 (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2)) List.nil))               (List.cons                 (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 1))                   (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                 (List.cons                   (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 2))                     (List.cons (Int.instNegInt.neg (SchurT2.dirCol x.cast 3)) List.nil))                   List.nil))))         (SchurT2.nrange 1 N))       c →     ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
+      "SchurT2.kr_wf": "∀ (N : Nat) (ks : List Nat) (i k : Nat),   instLENat.le 1 i →     Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul 3 N.cast) 1) (SchurT2.dirBase N ks i) →       Or (instLENat.le 1 k) (Eq N 0) →         ∀ (c : List Int),           List.instMembership.mem (SchurT2.dirKR N ks i k) c → ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
+      "SchurT2.dir_wf": "∀ (N u : Nat),   Or (instLENat.le 1 u) (Eq N 0) →     SchurT2.WellFormed (SchurT2.dirClauses N (List.cons 4 (List.cons 7 (List.cons u List.nil))))",
+      "SchurT2.wf_D": "∀ (u : Nat), SchurT2.WellFormed (SchurT2.encD u)",
+      "SchurT2.cell_D": "∀ (u : Nat), instLENat.le 7 u → SchurT2.CellStatement (SchurT2.encD u) u",
+      "SchurT2.mem_irange": "∀ (lo hi x : Int),   Iff (List.instMembership.mem (SchurT2.irange lo hi) x) (And (Int.instLEInt.le lo x) (Int.instLEInt.le x hi))",
+      "SchurT2.mem_index": "∀ (a : Nat) (b : Int),   SchurT2.SymMem a b →     Exists fun e =>       And (Eq (SchurT2.exIndex 30 a b) e.cast)         (And (instLENat.le e 1218) (And (Eq (SchurT2.memA e) a) (Eq (SchurT2.memB e) b)))",
+      "SchurT2.memA_le": "∀ (e : Nat), instLENat.le e 1218 → instLENat.le (SchurT2.memA e) 20",
+      "SchurT2.memVal_range": "∀ (U e : Nat),   instLENat.le 31 U →     instLENat.le e 1218 →       And (Int.instLEInt.le 1 (SchurT2.memVal U e))         (Int.instLEInt.le (SchurT2.memVal U e) (instHSub.hSub (instHMul.hMul 20 U.cast) 1))",
+      "SchurT2.ev_spec": "∀ (U : Nat) (e : Int),   instLENat.le 31 U →     Int.instLEInt.le 0 e →       Int.instLEInt.le e 1218 →         And (instLENat.le 1 (SchurT2.ev U e))           (And (instLENat.le (SchurT2.ev U e) (instHSub.hSub (instHMul.hMul 20 U) 1))             (Eq (SchurT2.ev U e).cast (SchurT2.memVal U e.toNat)))",
+      "SchurT2.memVal_add": "∀ (U e1 e2 e3 a1 a2 : Nat) (b1 b2 sh : Int),   Eq (SchurT2.memA e1) a1 →     Eq (SchurT2.memB e1) b1 →       Eq (SchurT2.memA e2) a2 →         Eq (SchurT2.memB e2) b2 →           Eq (SchurT2.memA e3) (instHAdd.hAdd a1 a2) →             Eq (SchurT2.memB e3) (instHSub.hSub (instHAdd.hAdd b1 b2) sh) →               Eq (SchurT2.memVal U e3) (instHSub.hSub (instHAdd.hAdd (SchurT2.memVal U e1) (SchurT2.memVal U e2)) sh)",
+      "SchurT2.mem_exPairs": "∀ (sh : Int) (p : Prod Int (Prod Int Int)),   List.instMembership.mem (SchurT2.exPairs 20 30 (-1) sh) p →     Exists fun a1 =>       Exists fun a2 =>         Exists fun b1 =>           Exists fun b2 =>             And (SchurT2.SymMem a1 b1)               (And (SchurT2.SymMem a2 b2)                 (And (SchurT2.SymMem (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh))                   (Eq p                     { fst := SchurT2.exIndex 30 a1 b1,                       snd :=                         { fst := SchurT2.exIndex 30 a2 b2,                           snd :=                             SchurT2.exIndex 30 (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh) } })))",
+      "SchurT2.pair_sym": "∀ (U : Nat),   instLENat.le 31 U →     ∀ (sh x y z : Int),       List.instMembership.mem (SchurT2.exPairs 20 30 (-1) sh) { fst := x, snd := { fst := y, snd := z } } →         And (Int.instLEInt.le 0 x)           (And (Int.instLEInt.le x 1218)             (And (Int.instLEInt.le 0 y)               (And (Int.instLEInt.le y 1218)                 (And (Int.instLEInt.le 0 z)                   (And (Int.instLEInt.le z 1218)                     (Eq (SchurT2.ev U z).cast                       (instHSub.hSub (instHAdd.hAdd (SchurT2.ev U x).cast (SchurT2.ev U y).cast) sh)))))))",
+      "SchurT2.col_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (e i : Int),   Int.instLEInt.le 0 e →     Int.instLEInt.le e 1218 →       Int.instLEInt.le 1 i →         Int.instLEInt.le i 3 →           And (Int.instLTInt.lt 0 (SchurT2.symCol e i))             (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs)               (Eq (instHAdd.hAdd (χ (SchurT2.ev U e)).val.cast 1) i))",
+      "SchurT2.symR_one": "∀ (j e : Int),   Eq (SchurT2.symR 4 1219 1 j e) (instHAdd.hAdd (instHAdd.hAdd 3658 (instHMul.hMul (instHSub.hSub j 1) 1219)) e)",
+      "SchurT2.symR_two": "∀ (j e : Int),   Eq (SchurT2.symR 4 1219 2 j e) (instHAdd.hAdd (instHAdd.hAdd 7315 (instHMul.hMul (instHSub.hSub j 1) 1219)) e)",
+      "SchurT2.r_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (i j e : Int) (cn : Nat),   Or (And (Eq i 1) (And (Eq cn 0) (Int.instLEInt.le j 3))) (And (Eq i 2) (And (Eq cn 1) (Int.instLEInt.le j 6))) →     Int.instLEInt.le 1 j →       Int.instLEInt.le 0 e →         Int.instLEInt.le e 1218 →           And (Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e))             (Iff (SchurT2.symTrue χ U (SchurT2.symR 4 1219 i j e).natAbs)               (SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn j.toNat (SchurT2.ev U e)))",
+      "SchurT2.symP_eq": "∀ (c : Nat) (j e : Int),   Eq (SchurT2.symP 4 7 3 1219 c.cast j e)     (instHAdd.hAdd       (instHAdd.hAdd 14629 (instHMul.hMul (instHAdd.hAdd (instHMul.hMul (instHSub.hSub c.cast 1) 4) j) 1219)) e)",
+      "SchurT2.p_sym": "∀ (χ : Nat → Fin 3) (U c : Nat) (j e : Int),   instLENat.le 1 c →     instLENat.le c 20 →       Int.instLEInt.le 0 j →         Int.instLEInt.le j 3 →           Int.instLEInt.le 0 e →             Int.instLEInt.le e 1218 →               And (Int.instLTInt.lt 0 (SchurT2.symP 4 7 3 1219 c.cast j e))                 (Iff (SchurT2.symTrue χ U (SchurT2.symP 4 7 3 1219 c.cast j e).natAbs)                   (SchurT2.PTrue χ U c j.toNat e.toNat))",
+      "SchurT2.sumOf_rep": "∀ (χ : Nat → Fin 3) (N c j σ a : Nat),   SchurT2.SumOf χ N c j σ →     instLENat.le 1 a →       instLENat.le a N →         Eq (χ a).val c → ∀ (m : Nat), SchurT2.SumOf χ N c (instHAdd.hAdd j m) (instHAdd.hAdd σ (instHMul.hMul m a))",
+      "SchurT2.colv": "∀ (χ : Nat → Fin 3) (U : Nat) (e i : Int) (cn : Nat),   Int.instLEInt.le 0 e →     Int.instLEInt.le e 1218 →       Eq i (instHAdd.hAdd cn.cast 1) →         instLENat.le cn 2 →           And (Int.instLTInt.lt 0 (SchurT2.symCol e i))             (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs) (Eq (χ (SchurT2.ev U e)).val cn))",
+      "SchurT2.k1_sym": "∀ (χ : Nat → Fin 3) (U : Nat) (c : List Int),   List.instMembership.mem (SchurT2.symK1 1219) c → SchurT2.Holds (SchurT2.symTrue χ U) c",
+      "SchurT2.kr_sym": "∀ (χ : Nat → Fin 3) (U : Nat),   instLENat.le 31 U →     ∀ (i : Int) (k cn : Nat),       instLENat.le 2 k →         (∀ (e : Int),             Int.instLEInt.le 0 e →               Int.instLEInt.le e 1218 →                 And (Int.instLTInt.lt 0 (SchurT2.symCol e i))                   (Iff (SchurT2.symTrue χ U (SchurT2.symCol e i).natAbs) (Eq (χ (SchurT2.ev U e)).val cn))) →           (∀ (j e : Int),               Int.instLEInt.le 1 j →                 Int.instLEInt.le j (instHSub.hSub k.cast 1) →                   Int.instLEInt.le 0 e →                     Int.instLEInt.le e 1218 →                       And (Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e))                         (Iff (SchurT2.symTrue χ U (SchurT2.symR 4 1219 i j e).natAbs)                           (SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn j.toNat (SchurT2.ev U e)))) →             (∀ (x : Nat),                 instLENat.le 1 x →                   instLENat.le x (instHSub.hSub (instHMul.hMul 20 U) 1) →                     SchurT2.SumOf χ (instHSub.hSub (instHMul.hMul 20 U) 1) cn (instHSub.hSub k 1) x →                       Eq (χ x).val cn → False) →               ∀ (c : List Int),                 List.instMembership.mem (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) i k) c →                   SchurT2.Holds (SchurT2.symTrue χ U) c",
+      "SchurT2.kp_sym": "∀ (χ : Nat → Fin 3) (U : Nat),   instLENat.le 31 U →     SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ →       ∀ (c : Nat),         instLENat.le 1 c →           instLENat.le c 20 →             ∀ (cl : List Int),               List.instMembership.mem (SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) cl →                 SchurT2.Holds (SchurT2.symTrue χ U) cl",
+      "SchurT2.model_of_good_F": "∀ (U : Nat),   instLENat.le 31 U →     ∀ (χ : Nat → Fin 3),       SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ →         SchurT2.Satisfiable (SchurT2.encF Unit.unit)",
+      "SchurT2.none_of_unsat_F": "∀ (U : Nat),   instLENat.le 31 U →     Not (SchurT2.Satisfiable (SchurT2.encF Unit.unit)) →       Not (Exists fun χ => SchurT2.Good (SchurT2.params 4 7 U) (instHSub.hSub (instHMul.hMul 20 U) 1) χ)",
+      "SchurT2.symCol_pos": "∀ (e i : Int), Int.instLEInt.le 0 e → Int.instLEInt.le 1 i → Int.instLTInt.lt 0 (SchurT2.symCol e i)",
+      "SchurT2.symR_pos": "∀ (i j e : Int),   Or (Eq i 1) (Eq i 2) → Int.instLEInt.le 1 j → Int.instLEInt.le 0 e → Int.instLTInt.lt 0 (SchurT2.symR 4 1219 i j e)",
+      "SchurT2.symP_pos": "∀ (c : Nat) (j e : Int),   instLENat.le 1 c →     Int.instLEInt.le 0 j → Int.instLEInt.le 0 e → Int.instLTInt.lt 0 (SchurT2.symP 4 7 3 1219 c.cast j e)",
+      "SchurT2.symK1_wf": "∀ (c : List Int), List.instMembership.mem (SchurT2.symK1 1219) c → ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
+      "SchurT2.symKR_wf": "∀ (i : Int) (k : Nat),   Or (Eq i 1) (Eq i 2) →     instLENat.le 2 k →       ∀ (c : List Int),         List.instMembership.mem (SchurT2.symKR 4 1219 (SchurT2.exPairs 20 30 (-1) 0) i k) c →           ∀ (l : Int), List.instMembership.mem c l → Ne l 0",
+      "SchurT2.symKP_wf": "∀ (c : Nat),   instLENat.le 1 c →     instLENat.le c 20 →       ∀ (cl : List Int),         List.instMembership.mem (SchurT2.symKP 4 7 3 20 30 (-1) 1219 c) cl →           ∀ (l : Int), List.instMembership.mem cl l → Ne l 0",
+      "SchurT2.wf_F": "SchurT2.WellFormed (SchurT2.encF Unit.unit)",
+      "SchurT2.main_holds": "SchurT2.ChainStatement (SchurT2.encF Unit.unit) SchurT2.encD 31",
+      "SchurT2.main": "SchurT2.ChainStatement (SchurT2.encF Unit.unit) SchurT2.encD 31",
+      "SchurT2.symbolic_tail": "∀ (U : Nat),   instLENat.le 31 U →     And (SchurT2.WellFormed (SchurT2.encF Unit.unit))       (Not (SchurT2.Satisfiable (SchurT2.encF Unit.unit)) →         SchurT2.SchurValue 4 7 U (instHSub.hSub (instHMul.hMul 20 U) 1))",
+      "SchurT2.smallValue": "SchurT2.SmallValue",
+      "SchurT2.k1_shape": "∀ (T : Nat → Prop) (n : Int) (C1 C2 C3 : Int → Prop),   (∀ (e : Int),       Int.instLEInt.le 0 e →         Int.instLEInt.le e (instHSub.hSub n 1) →           And (Int.instLTInt.lt 0 (SchurT2.symCol e 1)) (Iff (T (SchurT2.symCol e 1).natAbs) (C1 e))) →     (∀ (e : Int),         Int.instLEInt.le 0 e →           Int.instLEInt.le e (instHSub.hSub n 1) →             And (Int.instLTInt.lt 0 (SchurT2.symCol e 2)) (Iff (T (SchurT2.symCol e 2).natAbs) (C2 e))) →       (∀ (e : Int),           Int.instLEInt.le 0 e →             Int.instLEInt.le e (instHSub.hSub n 1) →               And (Int.instLTInt.lt 0 (SchurT2.symCol e 3)) (Iff (T (SchurT2.symCol e 3).natAbs) (C3 e))) →         (∀ (e : Int), Or (C1 e) (Or (C2 e) (C3 e))) →           (∀ (e : Int), C1 e → C2 e → False) →             (∀ (e : Int), C1 e → C3 e → False) →               (∀ (e : Int), C2 e → C3 e → False) →                 ∀ (c : List Int), List.instMembership.mem (SchurT2.symK1 n) c → SchurT2.Holds T c",
+      "SchurT2.kr_shape": "∀ (T : Nat → Prop) (s : Nat) (n : Int) (pr : List (Prod Int (Prod Int Int))) (i : Int) (k : Nat),   instLENat.le 2 k →     ∀ (C : Int → Prop) (R : Int → Int → Prop),       (∀ (e : Int),           Int.instLEInt.le 0 e →             Int.instLEInt.le e (instHSub.hSub n 1) →               And (Int.instLTInt.lt 0 (SchurT2.symCol e i)) (Iff (T (SchurT2.symCol e i).natAbs) (C e))) →         (∀ (j e : Int),             Int.instLEInt.le 1 j →               Int.instLEInt.le j (instHSub.hSub k.cast 1) →                 Int.instLEInt.le 0 e →                   Int.instLEInt.le e (instHSub.hSub n 1) →                     And (Int.instLTInt.lt 0 (SchurT2.symR s n i j e))                       (Iff (T (SchurT2.symR s n i j e).natAbs) (R j e))) →           (∀ (e f g : Int),               List.instMembership.mem pr { fst := e, snd := { fst := f, snd := g } } →                 And (Int.instLEInt.le 0 e)                   (And (Int.instLEInt.le e (instHSub.hSub n 1))                     (And (Int.instLEInt.le 0 f)                       (And (Int.instLEInt.le f (instHSub.hSub n 1))                         (And (Int.instLEInt.le 0 g) (Int.instLEInt.le g (instHSub.hSub n 1))))))) →             (∀ (e : Int), C e → R 1 e) →               (∀ (j : Int),                   Int.instLEInt.le 2 j →                     Int.instLEInt.le j (instHSub.hSub k.cast 1) →                       ∀ (e f g : Int),                         List.instMembership.mem pr { fst := e, snd := { fst := f, snd := g } } →                           R (instHSub.hSub j 1) e → C f → R j g) →                 (∀ (e : Int), R (instHSub.hSub k.cast 1) e → C e → False) →                   ∀ (c : List Int), List.instMembership.mem (SchurT2.symKR s n pr i k) c → SchurT2.Holds T c",
+      "SchurT2.kp_shape": "∀ (T : Nat → Prop) (s t J M : Nat) (B top n : Int) (c : Nat) (C : Int → Prop) (P : Int → Int → Prop),   (∀ (e : Int),       Int.instLEInt.le 0 e →         Int.instLEInt.le e (instHSub.hSub n 1) →           And (Int.instLTInt.lt 0 (SchurT2.symCol e 3)) (Iff (T (SchurT2.symCol e 3).natAbs) (C e))) →     (∀ (j e : Int),         Int.instLEInt.le 0 j →           Int.instLEInt.le j J.cast →             Int.instLEInt.le 0 e →               Int.instLEInt.le e (instHSub.hSub n 1) →                 And (Int.instLTInt.lt 0 (SchurT2.symP s t J n c.cast j e))                   (Iff (T (SchurT2.symP s t J n c.cast j e).natAbs) (P j e))) →       And (Int.instLEInt.le 0 (SchurT2.exIndex B 0 c.cast))           (Int.instLEInt.le (SchurT2.exIndex B 0 c.cast) (instHSub.hSub n 1)) →         And (Int.instLEInt.le 0 (SchurT2.exIndex B c (Int.instNegInt.neg c.cast)))             (Int.instLEInt.le (SchurT2.exIndex B c (Int.instNegInt.neg c.cast)) (instHSub.hSub n 1)) →           (∀ (x y z : Int),               List.instMembership.mem (SchurT2.exPairs M B top c.cast) { fst := x, snd := { fst := y, snd := z } } →                 And (Int.instLEInt.le 0 x)                   (And (Int.instLEInt.le x (instHSub.hSub n 1))                     (And (Int.instLEInt.le 0 y)                       (And (Int.instLEInt.le y (instHSub.hSub n 1))                         (And (Int.instLEInt.le 0 z) (Int.instLEInt.le z (instHSub.hSub n 1))))))) →             (C (SchurT2.exIndex B 0 c.cast) → P 0 (SchurT2.exIndex B c (Int.instNegInt.neg c.cast))) →               (∀ (j : Int),                   Int.instLEInt.le 1 j →                     Int.instLEInt.le j J.cast →                       ∀ (x y z : Int),                         List.instMembership.mem (SchurT2.exPairs M B top c.cast)                             { fst := x, snd := { fst := y, snd := z } } →                           P (instHSub.hSub j 1) x → C y → P j z) →                 (∀ (j : Int), Int.instLEInt.le 0 j → Int.instLEInt.le j J.cast → ∀ (x : Int), P j x → C x → False) →                   ∀ (cl : List Int), List.instMembership.mem (SchurT2.symKP s t J M B top n c) cl → SchurT2.Holds T cl",
+      "SchurT2.row_mul": "∀ (x y K : Int),   Int.instLEInt.le (instHAdd.hAdd x 1) y →     Int.instLEInt.le 0 K → Int.instLEInt.le (instHAdd.hAdd (instHMul.hMul x K) K) (instHMul.hMul y K)",
+      "SchurT2.idx_row": "∀ (M : Nat) (B top : Int) (a : Nat) (b : Int),   Int.instLEInt.le top B →     SchurT2.GMem M B top a b →       Or         (And (Eq a 0)           (And (Eq (SchurT2.exIndex B a b) (instHSub.hSub b 1)) (And (Int.instLEInt.le 1 b) (Int.instLEInt.le b B))))         (And (instLENat.le 1 a)           (And             (Eq (SchurT2.exIndex B a b)               (instHAdd.hAdd                 (instHAdd.hAdd                   (instHAdd.hAdd B (instHMul.hMul (instHSub.hSub a.cast 1) (instHAdd.hAdd (instHMul.hMul 2 B) 1))) b)                 B))             (And (Int.instLEInt.le (Int.instNegInt.neg B) b) (Int.instLEInt.le b B))))",
+      "SchurT2.idx_inj": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (a a' : Nat) (b b' : Int),         SchurT2.GMem M B top a b →           SchurT2.GMem M B top a' b' → Eq (SchurT2.exIndex B a b) (SchurT2.exIndex B a' b') → And (Eq a a') (Eq b b')",
+      "SchurT2.exN_eq": "∀ (M : Nat) (B top : Int),   instLENat.le 1 M →     Eq (SchurT2.exN M B top)       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (instHAdd.hAdd B (instHMul.hMul (instHSub.hSub M.cast 1) (instHAdd.hAdd (instHMul.hMul 2 B) 1))) top)           B)         1)",
+      "SchurT2.idx_lt": "∀ (M : Nat) (B top : Int) (a : Nat) (b : Int),   instLENat.le 1 M →     Int.instLEInt.le 0 B →       Int.instLEInt.le top B →         Int.instLEInt.le 0 (instHAdd.hAdd (instHAdd.hAdd B top) 1) →           SchurT2.GMem M B top a b →             And (Int.instLEInt.le 0 (SchurT2.exIndex B a b))               (Int.instLEInt.le (SchurT2.exIndex B a b) (instHSub.hSub (SchurT2.exN M B top) 1))",
+      "SchurT2.gmem_pairs": "∀ (M : Nat) (B top sh : Int) (p : Prod Int (Prod Int Int)),   List.instMembership.mem (SchurT2.exPairs M B top sh) p →     Exists fun a1 =>       Exists fun a2 =>         Exists fun b1 =>           Exists fun b2 =>             And (SchurT2.GMem M B top a1 b1)               (And (SchurT2.GMem M B top a2 b2)                 (And (SchurT2.GMem M B top (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh))                   (Eq p                     { fst := SchurT2.exIndex B a1 b1,                       snd :=                         { fst := SchurT2.exIndex B a2 b2,                           snd := SchurT2.exIndex B (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh) } })))",
+      "SchurT2.hit_iff": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (Q : Nat → Int → Prop) (a : Nat) (b : Int),         SchurT2.GMem M B top a b → Iff (SchurT2.Hit M B top Q (SchurT2.exIndex B a b)) (Q a b)",
+      "SchurT2.hit_unique": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (Q Q' : Nat → Int → Prop) (e : Int),         SchurT2.Hit M B top Q e →           SchurT2.Hit M B top Q' e →             Exists fun a =>               Exists fun b => And (SchurT2.GMem M B top a b) (And (Eq (SchurT2.exIndex B a b) e) (And (Q a b) (Q' a b)))",
+      "SchurT2.gc_ex": "∀ (M : Nat) (B top : Int) (col : Nat → Int → Nat),   (∀ (a : Nat) (b : Int), SchurT2.GMem M B top a b → And (instLENat.le 1 (col a b)) (instLENat.le (col a b) 3)) →     ∀ (e : Int), Or (SchurT2.gC M B top col 1 e) (Or (SchurT2.gC M B top col 2 e) (SchurT2.gC M B top col 3 e))",
+      "SchurT2.gc_uq": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (i i' : Nat),         Ne i i' → ∀ (e : Int), SchurT2.gC M B top col i e → SchurT2.gC M B top col i' e → False",
+      "SchurT2.gr_k3": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (R : Nat → Nat → Nat → Int → Prop) (i j : Nat),         (∀ (a1 a2 : Nat) (b1 b2 : Int),             SchurT2.GMem M B top a1 b1 →               SchurT2.GMem M B top a2 b2 →                 SchurT2.GMem M B top (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2) →                   R i (instHSub.hSub j 1) a1 b1 →                     Eq (col a2 b2) i → R i j (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2)) →           ∀ (e f g : Int),             List.instMembership.mem (SchurT2.exPairs M B top 0) { fst := e, snd := { fst := f, snd := g } } →               SchurT2.gR M B top R i (instHSub.hSub j 1) e → SchurT2.gC M B top col i f → SchurT2.gR M B top R i j g",
+      "SchurT2.gr_k4": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (R : Nat → Nat → Nat → Int → Prop) (i k : Nat),         (Eq i 1 → instLENat.le 3 k) →           (∀ (a : Nat) (b : Int), SchurT2.GMem M B top a b → R i (instHSub.hSub k 1) a b → Eq (col a b) i → False) →             ∀ (e : Int), SchurT2.gR M B top R i (instHSub.hSub k 1) e → SchurT2.gC M B top col i e → False",
+      "SchurT2.gp_k5": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (P : Nat → Nat → Nat → Int → Prop) (c : Nat),         SchurT2.GMem M B top 0 c.cast →           SchurT2.GMem M B top c (Int.instNegInt.neg c.cast) →             (Eq (col 0 c.cast) 3 → P c 0 c (Int.instNegInt.neg c.cast)) →               SchurT2.gC M B top col 3 (SchurT2.exIndex B 0 c.cast) →                 SchurT2.gP M B top P c 0 (SchurT2.exIndex B c (Int.instNegInt.neg c.cast))",
+      "SchurT2.gp_k6": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (P : Nat → Nat → Nat → Int → Prop) (c j : Nat),         (∀ (a1 a2 : Nat) (b1 b2 : Int),             SchurT2.GMem M B top a1 b1 →               SchurT2.GMem M B top a2 b2 →                 SchurT2.GMem M B top (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) c.cast) →                   P c (instHSub.hSub j 1) a1 b1 →                     Eq (col a2 b2) 3 → P c j (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) c.cast)) →           ∀ (x y z : Int),             List.instMembership.mem (SchurT2.exPairs M B top c.cast) { fst := x, snd := { fst := y, snd := z } } →               SchurT2.gP M B top P c (instHSub.hSub j 1) x → SchurT2.gC M B top col 3 y → SchurT2.gP M B top P c j z",
+      "SchurT2.gp_k7": "∀ (M : Nat) (B top : Int),   Int.instLEInt.le 0 B →     Int.instLEInt.le top B →       ∀ (col : Nat → Int → Nat) (P : Nat → Nat → Nat → Int → Prop) (c j : Nat),         (∀ (a : Nat) (b : Int), SchurT2.GMem M B top a b → P c j a b → Eq (col a b) 3 → False) →           ∀ (x : Int), SchurT2.gP M B top P c j x → SchurT2.gC M B top col 3 x → False",
+      "SchurT2.dm": "∀ (N q r : Nat),   instLTNat.lt r N →     And (Eq (instHDiv.hDiv (instHAdd.hAdd r (instHMul.hMul q N)) N) q)       (Eq (instHMod.hMod (instHAdd.hAdd r (instHMul.hMul q N)) N) r)",
+      "SchurT2.col_dec": "∀ (s t J N : Nat) (CT : Nat → Nat → Prop) (RT PT : Nat → Nat → Nat → Prop) (e i : Nat),   instLTNat.lt e N →     instLENat.le 1 i →       instLENat.le i 3 →         And (Int.instLTInt.lt 0 (SchurT2.symCol e.cast i.cast))           (Iff (SchurT2.genT s t J N CT RT PT (SchurT2.symCol e.cast i.cast).natAbs) (CT e i))",
+      "SchurT2.r1_dec": "∀ (s t J N : Nat) (CT : Nat → Nat → Prop) (RT PT : Nat → Nat → Nat → Prop) (q e : Nat),   instLENat.le (instHAdd.hAdd q 1) (instHSub.hSub s 1) →     instLTNat.lt e N →       And (Int.instLTInt.lt 0 (SchurT2.symR s N.cast 1 (instHAdd.hAdd q.cast 1) e.cast))         (Iff (SchurT2.genT s t J N CT RT PT (SchurT2.symR s N.cast 1 (instHAdd.hAdd q.cast 1) e.cast).natAbs)           (RT 1 (instHAdd.hAdd q 1) e))",
+      "SchurT2.r2_dec": "∀ (s t J N : Nat) (CT : Nat → Nat → Prop) (RT PT : Nat → Nat → Nat → Prop) (q e : Nat),   instLENat.le 1 s →     instLENat.le (instHAdd.hAdd q 1) (instHSub.hSub t 1) →       instLTNat.lt e N →         And (Int.instLTInt.lt 0 (SchurT2.symR s N.cast 2 (instHAdd.hAdd q.cast 1) e.cast))           (Iff (SchurT2.genT s t J N CT RT PT (SchurT2.symR s N.cast 2 (instHAdd.hAdd q.cast 1) e.cast).natAbs)             (RT 2 (instHAdd.hAdd q 1) e))",
+      "SchurT2.p_dec": "∀ (s t J N : Nat) (CT : Nat → Nat → Prop) (RT PT : Nat → Nat → Nat → Prop) (c j e : Nat),   instLENat.le 1 s →     instLENat.le 1 t →       instLENat.le 1 c →         instLENat.le j J →           instLTNat.lt e N →             And (Int.instLTInt.lt 0 (SchurT2.symP s t J N.cast c.cast j.cast e.cast))               (Iff (SchurT2.genT s t J N CT RT PT (SchurT2.symP s t J N.cast c.cast j.cast e.cast).natAbs) (PT c j e))",
+      "SchurT2.pairs_rng": "∀ (M : Nat) (B top sh : Int),   instLENat.le 1 M →     Int.instLEInt.le 0 B →       Int.instLEInt.le top B →         Int.instLEInt.le 0 (instHAdd.hAdd (instHAdd.hAdd B top) 1) →           ∀ (x y z : Int),             List.instMembership.mem (SchurT2.exPairs M B top sh) { fst := x, snd := { fst := y, snd := z } } →               And (Int.instLEInt.le 0 x)                 (And (Int.instLEInt.le x (instHSub.hSub (SchurT2.exN M B top) 1))                   (And (Int.instLEInt.le 0 y)                     (And (Int.instLEInt.le y (instHSub.hSub (SchurT2.exN M B top) 1))                       (And (Int.instLEInt.le 0 z) (Int.instLEInt.le z (instHSub.hSub (SchurT2.exN M B top) 1))))))",
+      "SchurT2.sym_sat": "∀ (s t B J M : Nat) (top : Int),   Eq (instHSub.hSub (instHSub.hSub (instHMul.hMul s t) t) 1) M →     instLENat.le 3 s →       instLENat.le 2 t →         instLENat.le 1 M →           Int.instLEInt.le top B.cast →             Int.instLEInt.le 0 (instHAdd.hAdd (instHAdd.hAdd B.cast top) 1) →               Int.instLEInt.le (Int.instNegInt.neg M.cast) top →                 ∀ (col : Nat → Int → Nat) (R P : Nat → Nat → Nat → Int → Prop),                   (∀ (a : Nat) (b : Int),                       SchurT2.GMem M B.cast top a b → And (instLENat.le 1 (col a b)) (instLENat.le (col a b) 3)) →                     (∀ (i : Nat),                         Or (Eq i 1) (Eq i 2) →                           ∀ (a : Nat) (b : Int), SchurT2.GMem M B.cast top a b → Eq (col a b) i → R i 1 a b) →                       (∀ (i k : Nat),                           Or (And (Eq i 1) (Eq k s)) (And (Eq i 2) (Eq k t)) →                             ∀ (j : Nat),                               instLENat.le 2 j →                                 instLENat.le j (instHSub.hSub k 1) →                                   ∀ (a1 a2 : Nat) (b1 b2 : Int),                                     SchurT2.GMem M B.cast top a1 b1 →                                       SchurT2.GMem M B.cast top a2 b2 →                                         SchurT2.GMem M B.cast top (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2) →                                           R i (instHSub.hSub j 1) a1 b1 →                                             Eq (col a2 b2) i → R i j (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2)) →                         (∀ (i k : Nat),                             Or (And (Eq i 1) (Eq k s)) (And (Eq i 2) (Eq k t)) →                               ∀ (a : Nat) (b : Int),                                 SchurT2.GMem M B.cast top a b → R i (instHSub.hSub k 1) a b → Eq (col a b) i → False) →                           (∀ (c : Nat),                               instLENat.le 1 c →                                 instLENat.le c B →                                   instLENat.le c M → Eq (col 0 c.cast) 3 → P c 0 c (Int.instNegInt.neg c.cast)) →                             (∀ (c : Nat),                                 instLENat.le 1 c →                                   instLENat.le c B →                                     instLENat.le c M →                                       ∀ (j : Nat),                                         instLENat.le 1 j →                                           instLENat.le j J →                                             ∀ (a1 a2 : Nat) (b1 b2 : Int),                                               SchurT2.GMem M B.cast top a1 b1 →                                                 SchurT2.GMem M B.cast top a2 b2 →                                                   SchurT2.GMem M B.cast top (instHAdd.hAdd a1 a2)                                                       (instHSub.hSub (instHAdd.hAdd b1 b2) c.cast) →                                                     P c (instHSub.hSub j 1) a1 b1 →                                                       Eq (col a2 b2) 3 →                                                         P c j (instHAdd.hAdd a1 a2)                                                           (instHSub.hSub (instHAdd.hAdd b1 b2) c.cast)) →                               (∀ (c : Nat),                                   instLENat.le 1 c →                                     instLENat.le c B →                                       instLENat.le c M →                                         ∀ (j : Nat),                                           instLENat.le j J →                                             ∀ (a : Nat) (b : Int),                                               SchurT2.GMem M B.cast top a b → P c j a b → Eq (col a b) 3 → False) →                                 SchurT2.Satisfiable (SchurT2.symClauses s t B J top)",
+      "SchurT2.lv_add": "∀ (U a1 a2 : Nat) (b1 b2 sh : Int),   Eq (SchurT2.lv U (instHAdd.hAdd a1 a2) (instHSub.hSub (instHAdd.hAdd b1 b2) sh))     (instHSub.hSub (instHAdd.hAdd (SchurT2.lv U a1 b1) (SchurT2.lv U a2 b2)) sh)",
+      "SchurT2.lv_add0": "∀ (U a1 a2 : Nat) (b1 b2 : Int),   Eq (SchurT2.lv U (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2))     (instHAdd.hAdd (SchurT2.lv U a1 b1) (SchurT2.lv U a2 b2))",
+      "SchurT2.lv_range": "∀ (M U : Nat) (B top : Int) (a : Nat) (b : Int),   instLENat.le 1 M →     Int.instLEInt.le (instHAdd.hAdd B 1) U.cast →       Int.instLEInt.le (instHSub.hSub B top) U.cast →         SchurT2.GMem M B top a b →           And (Int.instLEInt.le 1 (SchurT2.lv U a b))             (Int.instLEInt.le (SchurT2.lv U a b) (instHAdd.hAdd (instHMul.hMul M.cast U.cast) top))",
+      "SchurT2.control_sat": "∀ (B J : Nat), instLENat.le 1 B → instLENat.le 1 J → SchurT2.Satisfiable (SchurT2.symClauses 4 7 B J (-2))",
+      "SchurT2.bh_range": "∀ (s q : Nat) (x : Int), And (instLENat.le 1 (SchurT2.bh s q x)) (instLENat.le (SchurT2.bh s q x) 2)",
+      "SchurT2.bh_two": "∀ (s q : Nat) (x : Int),   Eq (SchurT2.bh s q x) 2 →     And (Int.instLEInt.le (instHSub.hSub s.cast 1) x) (Int.instLEInt.le x (instHSub.hSub q.cast 1))",
+      "SchurT2.bh_one": "∀ (s q : Nat) (x : Int),   Eq (SchurT2.bh s q x) 1 →     Not (And (Int.instLEInt.le (instHSub.hSub s.cast 1) x) (Int.instLEInt.le x (instHSub.hSub q.cast 1)))",
+      "SchurT2.bcol_range": "∀ (s q M a : Nat) (b : Int), And (instLENat.le 1 (SchurT2.bcol s q M a b)) (instLENat.le (SchurT2.bcol s q M a b) 3)",
+      "SchurT2.bcol_lt": "∀ (s q M a : Nat) (b : Int) (i : Nat),   Eq (SchurT2.bcol s q M a b) i →     instLENat.le i 2 →       And         (And (Or (Eq a 0) (Eq a M))           (And (Int.instLEInt.le 1 (SchurT2.bw M a b)) (Int.instLEInt.le (SchurT2.bw M a b) (instHSub.hSub M.cast 1))))         (Eq (SchurT2.bh s q (SchurT2.bw M a b)) i)",
+      "SchurT2.bcol_three": "∀ (s q M a : Nat) (b : Int),   Eq (SchurT2.bcol s q M a b) 3 →     Not       (And (Or (Eq a 0) (Eq a M))         (And (Int.instLEInt.le 1 (SchurT2.bw M a b)) (Int.instLEInt.le (SchurT2.bw M a b) (instHSub.hSub M.cast 1))))",
+      "SchurT2.bw_add": "∀ (M a1 a2 : Nat) (b1 b2 : Int),   instLENat.le 1 M →     Or (Eq a1 0) (Eq a1 M) →       Or (Eq a2 0) (Eq a2 M) →         instLENat.le (instHAdd.hAdd a1 a2) M →           Eq (SchurT2.bw M (instHAdd.hAdd a1 a2) (instHAdd.hAdd b1 b2))             (instHAdd.hAdd (SchurT2.bw M a1 b1) (SchurT2.bw M a2 b2))",
+      "SchurT2.bw_top": "∀ (M : Nat) (b : Int), instLENat.le 1 M → Eq (SchurT2.bw M M b) (instHAdd.hAdd (instHAdd.hAdd M.cast b) 1)",
+      "SchurT2.gmem_zero": "∀ (M B : Nat) (top b : Int),   instLENat.le 1 M → SchurT2.GMem M B.cast top 0 b → And (Int.instLEInt.le 1 b) (Int.instLEInt.le b B.cast)",
+      "SchurT2.gmem_top": "∀ (M B : Nat) (top b : Int),   instLENat.le 1 M →     SchurT2.GMem M B.cast top M b → And (Int.instLEInt.le (Int.instNegInt.neg B.cast) b) (Int.instLEInt.le b top)",
+      "SchurT2.total_le": "∀ (m : Nat) (xs : List Nat),   (∀ (x : Nat), List.instMembership.mem xs x → instLENat.le x m) →     instLENat.le (SchurT2.total xs) (instHMul.hMul m xs.length)",
+      "SchurT2.total_mem": "∀ (xs : List Nat) (x : Nat),   List.instMembership.mem xs x →     (∀ (y : Nat), List.instMembership.mem xs y → instLENat.le 1 y) →       instLENat.le (instHAdd.hAdd x (instHSub.hSub xs.length 1)) (SchurT2.total xs)",
+      "SchurT2.block_m": "∀ (s t : Nat),   instLENat.le 2 s →     instLENat.le 1 t →       Eq (instHSub.hSub (instHSub.hSub (instHMul.hMul s t) t) 1)         (instHSub.hSub (instHAdd.hAdd (instHMul.hMul (instHSub.hSub s 1) (instHSub.hSub t 1)) s) 2)",
+      "SchurT2.block_sq": "∀ (s t : Nat),   instLENat.le s t →     instLENat.le 2 s →       instLENat.le (instHAdd.hAdd (instHMul.hMul (instHSub.hSub s 2) (instHSub.hSub s 1)) (instHSub.hSub s 1))         (instHMul.hMul (instHSub.hSub s 1) (instHSub.hSub t 1))",
+      "SchurT2.block_sat": "∀ (s t B J : Nat),   instLENat.le 4 s →     instLENat.le s t →       instLENat.le 1 B →         instLENat.le 1 J →           Or (Int.instLEInt.le B.cast (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul s t) t) 1).cast 1))               (Int.instLEInt.le                 (instHMul.hMul J.cast                   (instHSub.hSub B.cast (instHSub.hSub (instHSub.hSub (instHMul.hMul s t) t) 1).cast))                 (instHSub.hSub (instHSub.hSub (instHSub.hSub (instHMul.hMul s t) t) 1).cast 2)) →             SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))"
+    },
+    "verify_axiom_queries_count": 135,
+    "trusted_definition_surface": [
+      "SchurT2.CNF (SchurT2.Statement)",
+      "SchurT2.CellStatement (SchurT2.Statement)",
+      "SchurT2.ChainStatement (SchurT2.Statement)",
+      "SchurT2.Conjecture47 (SchurT2.Statement)",
+      "SchurT2.GMem (SchurT2.SymGen)",
+      "SchurT2.Good (SchurT2.Statement)",
+      "SchurT2.HasSolution (SchurT2.Statement)",
+      "SchurT2.Hit (SchurT2.SymGen)",
+      "SchurT2.Holds (SchurT2.Direct)",
+      "SchurT2.PTrue (SchurT2.Symbolic)",
+      "SchurT2.Restricts (SchurT2.Statement)",
+      "SchurT2.Satisfiable (SchurT2.Statement)",
+      "SchurT2.SchurValue (SchurT2.Statement)",
+      "SchurT2.SmallValue (SchurT2.Statement)",
+      "SchurT2.SumOf (SchurT2.Direct)",
+      "SchurT2.SymMem (SchurT2.Symbolic)",
+      "SchurT2.WellFormed (SchurT2.Statement)",
+      "SchurT2.bcol (SchurT2.Block)",
+      "SchurT2.bh (SchurT2.Block)",
+      "SchurT2.bw (SchurT2.Block)",
+      "SchurT2.colOf (SchurT2.Statement)",
+      "SchurT2.colOf._proof_1 (SchurT2.Statement)",
+      "SchurT2.dirBase (SchurT2.Enc)",
+      "SchurT2.dirClauses (SchurT2.Enc)",
+      "SchurT2.dirCol (SchurT2.Enc)",
+      "SchurT2.dirKR (SchurT2.Enc)",
+      "SchurT2.dirR (SchurT2.Enc)",
+      "SchurT2.dirTrue (SchurT2.Direct)",
+      "SchurT2.encD (SchurT2.Enc)",
+      "SchurT2.encF (SchurT2.Enc)",
+      "SchurT2.ev (SchurT2.Symbolic)",
+      "SchurT2.exHi (SchurT2.Enc)",
+      "SchurT2.exIndex (SchurT2.Enc)",
+      "SchurT2.exLo (SchurT2.Enc)",
+      "SchurT2.exN (SchurT2.Enc)",
+      "SchurT2.exOff (SchurT2.Enc)",
+      "SchurT2.exPairs (SchurT2.Enc)",
+      "SchurT2.gC (SchurT2.SymGen)",
+      "SchurT2.gP (SchurT2.SymGen)",
+      "SchurT2.gR (SchurT2.SymGen)",
+      "SchurT2.genT (SchurT2.SymGen)",
+      "SchurT2.irange (SchurT2.Enc)",
+      "SchurT2.lowF (SchurT2.Statement)",
+      "SchurT2.lv (SchurT2.Control)",
+      "SchurT2.memA (SchurT2.Symbolic)",
+      "SchurT2.memB (SchurT2.Symbolic)",
+      "SchurT2.memVal (SchurT2.Symbolic)",
+      "SchurT2.nrange (SchurT2.Enc)",
+      "SchurT2.params (SchurT2.Statement)",
+      "SchurT2.smF (SchurT2.Lower)",
+      "SchurT2.symClauses (SchurT2.Enc)",
+      "SchurT2.symCol (SchurT2.Enc)",
+      "SchurT2.symK1 (SchurT2.Enc)",
+      "SchurT2.symKP (SchurT2.Enc)",
+      "SchurT2.symKR (SchurT2.Enc)",
+      "SchurT2.symKR.match_1 (SchurT2.Enc)",
+      "SchurT2.symP (SchurT2.Enc)",
+      "SchurT2.symPB (SchurT2.Enc)",
+      "SchurT2.symR (SchurT2.Enc)",
+      "SchurT2.symR1 (SchurT2.Enc)",
+      "SchurT2.symR2 (SchurT2.Enc)",
+      "SchurT2.symTrue (SchurT2.Symbolic)",
+      "SchurT2.total (SchurT2.Statement)"
+    ],
+    "custom_definition_count": 63,
+    "spec_comparator_checked": 50,
+    "spec_comparator_theorems_checked": 9,
+    "spec_comparator_definitions_checked": 41,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "SchurT2.main": "SchurT2.ChainStatement (SchurT2.encF ()) SchurT2.encD 31",
+      "SchurT2.symbolic_tail": "∀ (U : Nat), 31 ≤ U → SchurT2.WellFormed (SchurT2.encF ()) ∧ (¬SchurT2.Satisfiable (SchurT2.encF ()) → SchurT2.SchurValue 4 7 U (20 * U - 1))",
+      "SchurT2.cell_D": "∀ (u : Nat), 7 ≤ u → SchurT2.CellStatement (SchurT2.encD u) u",
+      "SchurT2.lower_holds": "∀ (u : Nat), 7 ≤ u → SchurT2.Good (SchurT2.params 4 7 u) (20 * u - 2) (SchurT2.colOf (SchurT2.lowF u))",
+      "SchurT2.dir_model": "∀ (N u : Nat), 2 ≤ u → ∀ (χ : Nat → Fin 3), SchurT2.Good (SchurT2.params 4 7 u) N χ → SchurT2.Satisfiable (SchurT2.dirClauses N [4, 7, u])",
+      "SchurT2.restricts": "SchurT2.Restricts",
+      "SchurT2.smallValue": "SchurT2.SmallValue",
+      "SchurT2.control_sat": "∀ (B J : Nat), 1 ≤ B → 1 ≤ J → SchurT2.Satisfiable (SchurT2.symClauses 4 7 B J (-2))",
+      "SchurT2.block_sat": "∀ (s t B J : Nat), 4 ≤ s → s ≤ t → 1 ≤ B → 1 ≤ J → ↑B ≤ ↑(s * t - t - 1) - 1 ∨ ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2 → SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))"
+    },
+    "statement_sha256": {
+      "SchurT2.main": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae",
+      "SchurT2.symbolic_tail": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0",
+      "SchurT2.cell_D": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1",
+      "SchurT2.lower_holds": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b",
+      "SchurT2.dir_model": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331",
+      "SchurT2.restricts": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc",
+      "SchurT2.smallValue": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e",
+      "SchurT2.control_sat": "d6cfffb2923853484e36df59819df5adef0c1772ed90bcce81a6ffb724334f40",
+      "SchurT2.block_sat": "f9633b8280e8594af4c78867871623cd367fda5c10c2739ce48ca524137f21fa"
+    },
+    "binders": {
+      "SchurT2.main": 0,
+      "SchurT2.symbolic_tail": 2,
+      "SchurT2.cell_D": 2,
+      "SchurT2.lower_holds": 3,
+      "SchurT2.dir_model": 5,
+      "SchurT2.restricts": 7,
+      "SchurT2.smallValue": 0,
+      "SchurT2.control_sat": 4,
+      "SchurT2.block_sat": 9
+    },
+    "witness_coverage": {
+      "SchurT2.main": "inapplicable",
+      "SchurT2.symbolic_tail": "required",
+      "SchurT2.cell_D": "required",
+      "SchurT2.lower_holds": "required",
+      "SchurT2.dir_model": "required",
+      "SchurT2.restricts": "required",
+      "SchurT2.smallValue": "inapplicable",
+      "SchurT2.control_sat": "required",
+      "SchurT2.block_sat": "required"
+    },
+    "nonvacuity": {
+      "SchurT2.main": "True",
+      "SchurT2.symbolic_tail": "∃ (U : Nat), ∃ (hU : 31 ≤ U), True",
+      "SchurT2.cell_D": "∃ (u : Nat), ∃ (hu : 7 ≤ u), True",
+      "SchurT2.lower_holds": "∃ (u : Nat), ∃ (hu : 7 ≤ u), ∃ (i : Fin 3), True",
+      "SchurT2.dir_model": "∃ (N : Nat), ∃ (u : Nat), ∃ (hu : 2 ≤ u), ∃ (χ : Nat → Fin 3), ∃ (hg : SchurT2.Good (SchurT2.params 4 7 u) N χ), True",
+      "SchurT2.restricts": "∃ (k : Fin 3 → Nat), ∃ (N : Nat), ∃ (N' : Nat), ∃ (χ : Nat → Fin 3), ∃ (a : N ≤ N'), ∃ (a : SchurT2.Good k N' χ), ∃ (i : Fin 3), True",
+      "SchurT2.smallValue": "True",
+      "SchurT2.control_sat": "∃ (B : Nat), ∃ (J : Nat), ∃ (hB : 1 ≤ B), ∃ (hJ : 1 ≤ J), True",
+      "SchurT2.block_sat": "∃ (s : Nat), ∃ (t : Nat), ∃ (B : Nat), ∃ (J : Nat), ∃ (hs : 4 ≤ s), ∃ (hst : s ≤ t), ∃ (hB : 1 ≤ B), ∃ (hJ : 1 ≤ J), ∃ (hr : ↑B ≤ ↑(s * t - t - 1) - 1 ∨ ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2), True"
+    },
+    "witnesses": {
+      "SchurT2.block_sat": [
+        "SchurT2Sanity.block_sat_nonvacuous"
+      ],
+      "SchurT2.cell_D": [
+        "SchurT2Sanity.cell_D_nonvacuous"
+      ],
+      "SchurT2.control_sat": [
+        "SchurT2Sanity.control_sat_nonvacuous"
+      ],
+      "SchurT2.dir_model": [
+        "SchurT2Sanity.dir_model_nonvacuous"
+      ],
+      "SchurT2.lower_holds": [
+        "SchurT2Sanity.lower_holds_nonvacuous"
+      ],
+      "SchurT2.main": [],
+      "SchurT2.restricts": [
+        "SchurT2Sanity.restricts_nonvacuous"
+      ],
+      "SchurT2.smallValue": [],
+      "SchurT2.symbolic_tail": [
+        "SchurT2Sanity.symbolic_tail_nonvacuous"
+      ]
+    },
+    "surface": [
+      "SchurT2.encD",
+      "SchurT2.dirClauses",
+      "SchurT2.dirKR",
+      "SchurT2.nrange",
+      "SchurT2.dirR",
+      "SchurT2.dirBase",
+      "SchurT2.dirCol",
+      "SchurT2.CNF",
+      "SchurT2.encF",
+      "SchurT2.symClauses",
+      "SchurT2.symKP",
+      "SchurT2.irange",
+      "SchurT2.exPairs",
+      "SchurT2.exHi",
+      "SchurT2.exLo",
+      "SchurT2.exOff",
+      "SchurT2.symP",
+      "SchurT2.symPB",
+      "SchurT2.symR2",
+      "SchurT2.symR1",
+      "SchurT2.exIndex",
+      "SchurT2.symCol",
+      "SchurT2.symKR",
+      "SchurT2.symR",
+      "SchurT2.exN",
+      "SchurT2.symK1",
+      "SchurT2.ChainStatement",
+      "SchurT2.Conjecture47",
+      "SchurT2.SchurValue",
+      "SchurT2.params",
+      "SchurT2.Good",
+      "SchurT2.HasSolution",
+      "SchurT2.total",
+      "SchurT2.Satisfiable",
+      "SchurT2.WellFormed",
+      "SchurT2.CellStatement",
+      "SchurT2.lowF",
+      "SchurT2.colOf",
+      "SchurT2.Restricts",
+      "SchurT2.SmallValue"
+    ],
+    "domain_model_surface": [
+      "SchurT2.encD",
+      "SchurT2.dirClauses",
+      "SchurT2.dirKR",
+      "SchurT2.nrange",
+      "SchurT2.dirR",
+      "SchurT2.dirBase",
+      "SchurT2.dirCol",
+      "SchurT2.CNF",
+      "SchurT2.encF",
+      "SchurT2.symClauses",
+      "SchurT2.symKP",
+      "SchurT2.irange",
+      "SchurT2.exPairs",
+      "SchurT2.exHi",
+      "SchurT2.exLo",
+      "SchurT2.exOff",
+      "SchurT2.symP",
+      "SchurT2.symPB",
+      "SchurT2.symR2",
+      "SchurT2.symR1",
+      "SchurT2.exIndex",
+      "SchurT2.symCol",
+      "SchurT2.symKR",
+      "SchurT2.symR",
+      "SchurT2.exN",
+      "SchurT2.symK1",
+      "SchurT2.ChainStatement",
+      "SchurT2.Conjecture47",
+      "SchurT2.SchurValue",
+      "SchurT2.params",
+      "SchurT2.Good",
+      "SchurT2.HasSolution",
+      "SchurT2.total",
+      "SchurT2.Satisfiable",
+      "SchurT2.WellFormed",
+      "SchurT2.CellStatement",
+      "SchurT2.lowF",
+      "SchurT2.colOf",
+      "SchurT2.Restricts",
+      "SchurT2.SmallValue"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.CellStatement",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.Conjecture47",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.HasSolution",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.SchurValue",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.block_sat",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "SchurT2.colOf",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.dirBase",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.dirClauses",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.dirKR",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.encD",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.exPairs",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.irange",
+        "details": [
+          "Int.toNat",
+          "Int.toNat at HAdd.hAdd"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.lowF",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.lower_holds",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.nrange",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.symClauses",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.symKR",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "SchurT2.symbolic_tail",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.dirCol"
+        ],
+        "name": "SchurT2Sanity.dirCol_aff",
+        "statement": "SchurT2.dirCol 1 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symR1"
+        ],
+        "name": "SchurT2Sanity.symR1_neg",
+        "statement": "SchurT2.symR1 10 ≠ 30"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symKP"
+        ],
+        "name": "SchurT2Sanity.symKP_neg",
+        "statement": "SchurT2.symKP 2 2 0 1 1 (-1) 1 1 ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SchurT2Sanity.symbolic_tail_nonvacuous",
+        "statement": "∃ (U : Nat), ∃ (x : 31 ≤ U), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symCol"
+        ],
+        "name": "SchurT2Sanity.symCol_neg",
+        "statement": "SchurT2.symCol 0 1 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symK1"
+        ],
+        "name": "SchurT2Sanity.symK1_neg",
+        "statement": "¬[1, 2, 3] ∈ SchurT2.symK1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exPairs"
+        ],
+        "name": "SchurT2Sanity.exPairs_aff",
+        "statement": "(0, 0, 1) ∈ SchurT2.exPairs 1 2 (-1) 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SchurT2Sanity.control_sat_nonvacuous",
+        "statement": "∃ (B : Nat), ∃ (J : Nat), ∃ (x : 1 ≤ B), ∃ (x : 1 ≤ J), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.nrange"
+        ],
+        "name": "SchurT2Sanity.nrange_neg",
+        "statement": "SchurT2.nrange 4 2 ≠ [4]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Good",
+          "SchurT2.params",
+          "SchurT2.colOf",
+          "SchurT2.lowF"
+        ],
+        "name": "SchurT2Sanity.lower_holds_witness",
+        "statement": "∃ (u : Nat), ∃ (x : 7 ≤ u), SchurT2.Good (SchurT2.params 4 7 u) (20 * u - 2) (SchurT2.colOf (SchurT2.lowF u))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exN"
+        ],
+        "name": "SchurT2Sanity.exN_aff",
+        "statement": "SchurT2.exN 20 30 (-1) = 1219"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.HasSolution"
+        ],
+        "name": "SchurT2Sanity.hasSolution_neg",
+        "statement": "¬SchurT2.HasSolution (fun (x : Nat) => 0) 2 1 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.irange"
+        ],
+        "name": "SchurT2Sanity.irange_aff",
+        "statement": "SchurT2.irange (-1) 1 = [-1, 0, 1]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.nrange"
+        ],
+        "name": "SchurT2Sanity.nrange_aff",
+        "statement": "SchurT2.nrange 2 4 = [2, 3, 4]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.lowF"
+        ],
+        "name": "SchurT2Sanity.lowF_neg",
+        "statement": "SchurT2.lowF 7 3 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symR"
+        ],
+        "name": "SchurT2Sanity.symR_aff",
+        "statement": "SchurT2.symR 4 10 1 1 0 = 31"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symR"
+        ],
+        "name": "SchurT2Sanity.symR_neg",
+        "statement": "SchurT2.symR 4 10 1 1 0 ≠ 61"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CellStatement"
+        ],
+        "name": "SchurT2Sanity.cellStatement_neg",
+        "statement": "¬SchurT2.CellStatement [[1]] 6"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symKP",
+          "SchurT2.symCol",
+          "SchurT2.exIndex",
+          "SchurT2.symP"
+        ],
+        "name": "SchurT2Sanity.symKP_aff",
+        "statement": "[-SchurT2.symCol (SchurT2.exIndex 1 0 1) 3, SchurT2.symP 2 2 0 1 1 0 (SchurT2.exIndex 1 1 (-1))] ∈ SchurT2.symKP 2 2 0 1 1 (-1) 1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Good"
+        ],
+        "name": "SchurT2Sanity.restricts_witness",
+        "statement": "∃ (k : Fin 3 → Nat), ∃ (N : Nat), ∃ (N' : Nat), ∃ (χ : Nat → Fin 3), ∃ (x : N ≤ N'), ∃ (x : SchurT2.Good k N' χ), SchurT2.Good k N χ"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.colOf"
+        ],
+        "name": "SchurT2Sanity.colOf_neg",
+        "statement": "SchurT2.colOf (fun (n : Nat) => n) 4 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.encF"
+        ],
+        "name": "SchurT2Sanity.encF_aff",
+        "statement": "[1, 2, 3] ∈ SchurT2.encF ()"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symKR"
+        ],
+        "name": "SchurT2Sanity.symKR_aff",
+        "statement": "[-1, 4] ∈ SchurT2.symKR 2 1 [] 1 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CellStatement",
+          "SchurT2.encD"
+        ],
+        "name": "SchurT2Sanity.cellStatement_aff",
+        "statement": "SchurT2.CellStatement (SchurT2.encD 7) 7"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.params"
+        ],
+        "name": "SchurT2Sanity.params_aff",
+        "statement": "SchurT2.params 4 7 9 0 = 4 ∧ SchurT2.params 4 7 9 1 = 7 ∧ SchurT2.params 4 7 9 2 = 9"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.dirKR"
+        ],
+        "name": "SchurT2Sanity.dirKR_aff",
+        "statement": "[-1, 4] ∈ SchurT2.dirKR 1 [4, 7, 7] 1 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.ChainStatement",
+          "SchurT2.encF",
+          "SchurT2.encD"
+        ],
+        "name": "SchurT2Sanity.chainStatement_aff",
+        "statement": "SchurT2.ChainStatement (SchurT2.encF ()) SchurT2.encD 31"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symK1"
+        ],
+        "name": "SchurT2Sanity.symK1_aff",
+        "statement": "[1, 2, 3] ∈ SchurT2.symK1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.encD"
+        ],
+        "name": "SchurT2Sanity.encD_aff",
+        "statement": "[1, 2, 3] ∈ SchurT2.encD 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symClauses"
+        ],
+        "name": "SchurT2Sanity.symClauses_aff",
+        "statement": "[1, 2, 3] ∈ SchurT2.symClauses 2 2 1 0 (-1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exIndex"
+        ],
+        "name": "SchurT2Sanity.exIndex_aff",
+        "statement": "SchurT2.exIndex 30 0 1 = 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symCol"
+        ],
+        "name": "SchurT2Sanity.symCol_aff",
+        "statement": "SchurT2.symCol 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Good"
+        ],
+        "name": "SchurT2Sanity.restricts_nonvacuous",
+        "statement": "∃ (k : Fin 3 → Nat), ∃ (N : Nat), ∃ (N' : Nat), ∃ (χ : Nat → Fin 3), ∃ (x : N ≤ N'), ∃ (x : SchurT2.Good k N' χ), ∃ (x : Fin 3), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.dirCol"
+        ],
+        "name": "SchurT2Sanity.dirCol_neg",
+        "statement": "SchurT2.dirCol 1 1 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symClauses"
+        ],
+        "name": "SchurT2Sanity.symClauses_neg",
+        "statement": "SchurT2.symClauses 2 2 1 0 (-1) ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SchurT2Sanity.lower_holds_nonvacuous",
+        "statement": "∃ (u : Nat), ∃ (x : 7 ≤ u), ∃ (x : Fin 3), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SchurT2Sanity.cell_D_nonvacuous",
+        "statement": "∃ (u : Nat), ∃ (x : 7 ≤ u), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Good",
+          "SchurT2.params"
+        ],
+        "name": "SchurT2Sanity.good_aff",
+        "statement": "SchurT2.Good (SchurT2.params 4 7 7) 1 fun (x : Nat) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.SchurValue"
+        ],
+        "name": "SchurT2Sanity.schurValue_neg",
+        "statement": "¬SchurT2.SchurValue 3 3 2 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.symKR"
+        ],
+        "name": "SchurT2Sanity.symKR_neg",
+        "statement": "SchurT2.symKR 2 1 [] 1 2 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Satisfiable",
+          "SchurT2.symClauses"
+        ],
+        "name": "SchurT2Sanity.control_sat_witness",
+        "statement": "∃ (B : Nat), ∃ (J : Nat), ∃ (x : 1 ≤ B), ∃ (x : 1 ≤ J), SchurT2.Satisfiable (SchurT2.symClauses 4 7 B J (-2))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exOff"
+        ],
+        "name": "SchurT2Sanity.exOff_neg",
+        "statement": "SchurT2.exOff 30 1 ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exHi"
+        ],
+        "name": "SchurT2Sanity.exHi_neg",
+        "statement": "SchurT2.exHi 20 30 (-1) 20 ≠ 30"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Satisfiable"
+        ],
+        "name": "SchurT2Sanity.satisfiable_aff",
+        "statement": "SchurT2.Satisfiable [[1]]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.Satisfiable"
+        ],
+        "name": "SchurT2Sanity.satisfiable_neg",
+        "statement": "¬SchurT2.Satisfiable [[1], [-1]]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symPB"
+        ],
+        "name": "SchurT2Sanity.symPB_neg",
+        "statement": "SchurT2.symPB 4 7 10 ≠ 61"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.dirBase"
+        ],
+        "name": "SchurT2Sanity.dirBase_aff",
+        "statement": "SchurT2.dirBase 1 [4, 7, 7] 1 = 4"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.Good",
+          "SchurT2.params"
+        ],
+        "name": "SchurT2Sanity.good_neg",
+        "statement": "¬SchurT2.Good (SchurT2.params 3 3 2) 2 fun (x : Nat) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exLo"
+        ],
+        "name": "SchurT2Sanity.exLo_aff",
+        "statement": "SchurT2.exLo 30 0 = 1 ∧ SchurT2.exLo 30 1 = -30"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Satisfiable",
+          "SchurT2.symClauses"
+        ],
+        "name": "SchurT2Sanity.block_sat_nonvacuous_live",
+        "statement": "∃ (s : Nat), ∃ (t : Nat), ∃ (B : Nat), ∃ (J : Nat), ∃ (x : 4 ≤ s), ∃ (x : s ≤ t), ∃ (x : 1 ≤ B), ∃ (x : 1 ≤ J), ∃ (x : ¬↑B ≤ ↑(s * t - t - 1) - 1), ∃ (x : ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2), SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.total"
+        ],
+        "name": "SchurT2Sanity.total_neg",
+        "statement": "SchurT2.total [2, 3] ≠ 6"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Satisfiable",
+          "SchurT2.symClauses"
+        ],
+        "name": "SchurT2Sanity.block_sat_nonvacuous_small",
+        "statement": "∃ (s : Nat), ∃ (t : Nat), ∃ (B : Nat), ∃ (J : Nat), ∃ (x : 4 ≤ s), ∃ (x : s ≤ t), ∃ (x : 1 ≤ B), ∃ (x : 1 ≤ J), ∃ (x : ↑B ≤ ↑(s * t - t - 1) - 1 ∨ ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2), SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.dirBase"
+        ],
+        "name": "SchurT2Sanity.dirBase_neg",
+        "statement": "SchurT2.dirBase 1 [4, 7, 7] 1 ≠ 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.dirR"
+        ],
+        "name": "SchurT2Sanity.dirR_neg",
+        "statement": "SchurT2.dirR 1 [4, 7, 7] 1 1 1 ≠ 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.total"
+        ],
+        "name": "SchurT2Sanity.total_aff",
+        "statement": "SchurT2.total [2, 3, 5] = 10"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symR1"
+        ],
+        "name": "SchurT2Sanity.symR1_aff",
+        "statement": "SchurT2.symR1 10 = 31"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.WellFormed"
+        ],
+        "name": "SchurT2Sanity.wellFormed_aff",
+        "statement": "SchurT2.WellFormed [[1, -2]]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exPairs"
+        ],
+        "name": "SchurT2Sanity.exPairs_neg",
+        "statement": "¬(0, 0, 0) ∈ SchurT2.exPairs 1 2 (-1) 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symR2"
+        ],
+        "name": "SchurT2Sanity.symR2_aff",
+        "statement": "SchurT2.symR2 4 10 = 61"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.lowF"
+        ],
+        "name": "SchurT2Sanity.lowF_aff",
+        "statement": "SchurT2.lowF 7 1 = 0 ∧ SchurT2.lowF 7 3 = 1 ∧ SchurT2.lowF 7 20 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symPB"
+        ],
+        "name": "SchurT2Sanity.symPB_aff",
+        "statement": "SchurT2.symPB 4 7 10 = 121"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.dirKR"
+        ],
+        "name": "SchurT2Sanity.dirKR_neg",
+        "statement": "SchurT2.dirKR 1 [4, 7, 7] 1 4 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.encD"
+        ],
+        "name": "SchurT2Sanity.encD_neg",
+        "statement": "SchurT2.encD 1 ≠ []"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.WellFormed"
+        ],
+        "name": "SchurT2Sanity.wellFormed_neg",
+        "statement": "¬SchurT2.WellFormed [[0]]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.HasSolution"
+        ],
+        "name": "SchurT2Sanity.hasSolution_aff",
+        "statement": "SchurT2.HasSolution (fun (x : Nat) => 0) 2 0 3"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.colOf"
+        ],
+        "name": "SchurT2Sanity.colOf_aff",
+        "statement": "SchurT2.colOf (fun (n : Nat) => n) 4 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exN"
+        ],
+        "name": "SchurT2Sanity.exN_neg",
+        "statement": "SchurT2.exN 20 30 (-1) ≠ 1220"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symP"
+        ],
+        "name": "SchurT2Sanity.symP_neg",
+        "statement": "SchurT2.symP 4 7 3 10 1 0 0 ≠ 120"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.symP"
+        ],
+        "name": "SchurT2Sanity.symP_aff",
+        "statement": "SchurT2.symP 4 7 3 10 1 0 0 = 121"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.Good",
+          "SchurT2.params"
+        ],
+        "name": "SchurT2Sanity.dir_model_nonvacuous",
+        "statement": "∃ (N : Nat), ∃ (u : Nat), ∃ (x : 2 ≤ u), ∃ (χ : Nat → Fin 3), ∃ (x : SchurT2.Good (SchurT2.params 4 7 u) N χ), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exIndex"
+        ],
+        "name": "SchurT2Sanity.exIndex_neg",
+        "statement": "SchurT2.exIndex 30 0 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.ChainStatement",
+          "SchurT2.encD"
+        ],
+        "name": "SchurT2Sanity.chainStatement_neg",
+        "statement": "¬SchurT2.ChainStatement [[0]] SchurT2.encD 31"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exOff"
+        ],
+        "name": "SchurT2Sanity.exOff_aff",
+        "statement": "SchurT2.exOff 30 0 = 0 ∧ SchurT2.exOff 30 1 = 30"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.SchurValue"
+        ],
+        "name": "SchurT2Sanity.schurValue_aff",
+        "statement": "SchurT2.SchurValue 3 3 2 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.symR2"
+        ],
+        "name": "SchurT2Sanity.symR2_neg",
+        "statement": "SchurT2.symR2 4 10 ≠ 31"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.dirR"
+        ],
+        "name": "SchurT2Sanity.dirR_aff",
+        "statement": "SchurT2.dirR 1 [4, 7, 7] 1 1 1 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.dirClauses"
+        ],
+        "name": "SchurT2Sanity.dirClauses_neg",
+        "statement": "¬[1, 2, 3] ∈ SchurT2.dirClauses 0 [4, 7, 7]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.encF"
+        ],
+        "name": "SchurT2Sanity.encF_neg",
+        "statement": "SchurT2.encF () ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.irange"
+        ],
+        "name": "SchurT2Sanity.irange_neg",
+        "statement": "SchurT2.irange 2 1 ≠ [2]"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.params"
+        ],
+        "name": "SchurT2Sanity.params_neg",
+        "statement": "SchurT2.params 4 7 9 1 ≠ 4"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "SchurT2Sanity.block_sat_nonvacuous",
+        "statement": "∃ (s : Nat), ∃ (t : Nat), ∃ (B : Nat), ∃ (J : Nat), ∃ (x : 4 ≤ s), ∃ (x : s ≤ t), ∃ (x : 1 ≤ B), ∃ (x : 1 ≤ J), ∃ (x : ↑B ≤ ↑(s * t - t - 1) - 1 ∨ ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.CNF",
+          "SchurT2.dirClauses"
+        ],
+        "name": "SchurT2Sanity.dirClauses_aff",
+        "statement": "[1, 2, 3] ∈ SchurT2.dirClauses 1 [4, 7, 7]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "SchurT2.exLo"
+        ],
+        "name": "SchurT2Sanity.exLo_neg",
+        "statement": "SchurT2.exLo 30 0 ≠ -30"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "SchurT2.exHi"
+        ],
+        "name": "SchurT2Sanity.exHi_aff",
+        "statement": "SchurT2.exHi 20 30 (-1) 20 = -1 ∧ SchurT2.exHi 20 30 (-1) 0 = 30"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "SchurT2Sanity.block_sat_nonvacuous_live",
+        "SchurT2Sanity.block_sat_nonvacuous_small",
+        "SchurT2Sanity.cellStatement_aff",
+        "SchurT2Sanity.chainStatement_aff",
+        "SchurT2Sanity.colOf_aff",
+        "SchurT2Sanity.control_sat_witness",
+        "SchurT2Sanity.dirBase_aff",
+        "SchurT2Sanity.dirClauses_aff",
+        "SchurT2Sanity.dirCol_aff",
+        "SchurT2Sanity.dirKR_aff",
+        "SchurT2Sanity.dirR_aff",
+        "SchurT2Sanity.encD_aff",
+        "SchurT2Sanity.encF_aff",
+        "SchurT2Sanity.exHi_aff",
+        "SchurT2Sanity.exIndex_aff",
+        "SchurT2Sanity.exLo_aff",
+        "SchurT2Sanity.exN_aff",
+        "SchurT2Sanity.exOff_aff",
+        "SchurT2Sanity.exPairs_aff",
+        "SchurT2Sanity.good_aff",
+        "SchurT2Sanity.hasSolution_aff",
+        "SchurT2Sanity.irange_aff",
+        "SchurT2Sanity.lowF_aff",
+        "SchurT2Sanity.lower_holds_witness",
+        "SchurT2Sanity.nrange_aff",
+        "SchurT2Sanity.params_aff",
+        "SchurT2Sanity.restricts_witness",
+        "SchurT2Sanity.satisfiable_aff",
+        "SchurT2Sanity.schurValue_aff",
+        "SchurT2Sanity.symClauses_aff",
+        "SchurT2Sanity.symCol_aff",
+        "SchurT2Sanity.symK1_aff",
+        "SchurT2Sanity.symKP_aff",
+        "SchurT2Sanity.symKR_aff",
+        "SchurT2Sanity.symPB_aff",
+        "SchurT2Sanity.symP_aff",
+        "SchurT2Sanity.symR1_aff",
+        "SchurT2Sanity.symR2_aff",
+        "SchurT2Sanity.symR_aff",
+        "SchurT2Sanity.total_aff",
+        "SchurT2Sanity.wellFormed_aff"
+      ],
+      "negative": [
+        "SchurT2Sanity.cellStatement_neg",
+        "SchurT2Sanity.chainStatement_neg",
+        "SchurT2Sanity.colOf_neg",
+        "SchurT2Sanity.dirBase_neg",
+        "SchurT2Sanity.dirClauses_neg",
+        "SchurT2Sanity.dirCol_neg",
+        "SchurT2Sanity.dirKR_neg",
+        "SchurT2Sanity.dirR_neg",
+        "SchurT2Sanity.encD_neg",
+        "SchurT2Sanity.encF_neg",
+        "SchurT2Sanity.exHi_neg",
+        "SchurT2Sanity.exIndex_neg",
+        "SchurT2Sanity.exLo_neg",
+        "SchurT2Sanity.exN_neg",
+        "SchurT2Sanity.exOff_neg",
+        "SchurT2Sanity.exPairs_neg",
+        "SchurT2Sanity.good_neg",
+        "SchurT2Sanity.hasSolution_neg",
+        "SchurT2Sanity.irange_neg",
+        "SchurT2Sanity.lowF_neg",
+        "SchurT2Sanity.nrange_neg",
+        "SchurT2Sanity.params_neg",
+        "SchurT2Sanity.satisfiable_neg",
+        "SchurT2Sanity.schurValue_neg",
+        "SchurT2Sanity.symClauses_neg",
+        "SchurT2Sanity.symCol_neg",
+        "SchurT2Sanity.symK1_neg",
+        "SchurT2Sanity.symKP_neg",
+        "SchurT2Sanity.symKR_neg",
+        "SchurT2Sanity.symPB_neg",
+        "SchurT2Sanity.symP_neg",
+        "SchurT2Sanity.symR1_neg",
+        "SchurT2Sanity.symR2_neg",
+        "SchurT2Sanity.symR_neg",
+        "SchurT2Sanity.total_neg",
+        "SchurT2Sanity.wellFormed_neg"
+      ]
+    }
   }
 }

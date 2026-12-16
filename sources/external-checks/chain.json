@@ -1,0 +1,186 @@
+{
+ "b": 30,
+ "dry": false,
+ "every_link_certified": true,
+ "j": 3,
+ "links": [
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "F-4-7-30-3",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-7",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-8",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-9",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-10",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-11",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-12",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-13",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-14",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-15",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-16",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-17",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-18",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-19",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-20",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-21",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-22",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-23",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-24",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-25",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-26",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-27",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-28",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-29",
+   "parse_equal": true
+  },
+  {
+   "cake_lpr": "s VERIFIED UNSAT",
+   "certified": true,
+   "compare_equal": true,
+   "name": "D-4-7-30",
+   "parse_equal": true
+  }
+ ],
+ "s": 4,
+ "t": 7,
+ "u0": 31
+}

@@ -11,8 +11,8 @@ public import SchurT2.Statement
 # Symbolic and Direct SAT Encoders for `S(3; 4, 7, u)`
 
 Pure core Lean 4 definitions of the symbolic formula `F(4, 7, 30, 3)` (`encF ()`) and the
-direct formulas `D(20u - 1; 4, 7, u)` (`encD u`), matching the DIMACS clause layouts verified
-by external UNSAT checkers.
+direct formulas `D(20u - 1; 4, 7, u)` (`encD u`). Nothing in this file says that any of them is
+unsatisfiable. The records of the checks made outside Lean are in `sources/external-checks/`.
 -/
 
 @[expose] public section

@@ -1,0 +1,35 @@
+import SchurT2.Enc
+
+/-!
+Writes the DIMACS text of the package's own `SchurT2.encF ()` or
+`SchurT2.encD u`. Not a module of the package: the file name ends in
+`.txt` so that `lake build` and the axiom audit never see it.
+
+Usage: `emit F VARS PATH` or `emit D U VARS PATH`. `VARS` is the declared
+number of variables in the header line, read from `pins.tsv`; the clauses
+come from the Lean definitions alone.
+-/
+
+open SchurT2
+
+def clauseLine (c : List Int) : String :=
+  String.intercalate " " (c.map toString) ++ " 0\n"
+
+def dimacs (comment : String) (vars : String) (φ : CNF) : String :=
+  "c " ++ comment ++ "\np cnf " ++ vars ++ " " ++
+    toString φ.length ++ "\n" ++ String.join (φ.map clauseLine)
+
+def main (args : List String) : IO UInt32 :=
+  match args with
+  | ["F", vars, path] => do
+      IO.FS.writeFile path (dimacs "t2sym.py F s=4 t=7 B=30 J=3" vars (encF ()))
+      pure 0
+  | ["D", u, vars, path] =>
+      match u.toNat? with
+      | some v => do
+          IO.FS.writeFile path (dimacs
+            ("t2sym.py D N=" ++ toString (20 * v - 1) ++ " k=4,7," ++ toString v)
+            vars (encD v))
+          pure 0
+      | none => pure 2
+  | _ => pure 2

@@ -12,9 +12,12 @@ public import SchurT2
 
 Provides:
 1. One hypothesis-satisfiability witness (`∃ ..., True`) matching the exact unfolded binder
-   order of each of the five binder-bearing compared theorems in `Challenge.lean`
-   (`symbolic_tail`, `cell_D`, `lower_holds`, `dir_model`, `restricts`; `main` and
-   `smallValue` carry zero top-level binders).
+   order of each of the seven binder-bearing compared theorems in `Challenge.lean`
+   (`symbolic_tail`, `cell_D`, `lower_holds`, `dir_model`, `restricts`, `control_sat`,
+   `block_sat`; `main` and `smallValue` carry zero top-level binders), plus concrete witnesses
+   for `lower_holds`, `restricts`, `control_sat`, and `block_sat` that discharge every
+   top-level hypothesis and conclude the theorem's claim (`block_sat` on both disjuncts of
+   its range guard).
 2. Affirmative (`_aff`) and negative (`_neg`) calibration tests covering all 36 parametric
    public definitions exposed in `Challenge.lean`.
 
@@ -41,7 +44,7 @@ private theorem good_one_color0 (u : Nat) : Good (params 4 7 u) 1 (fun _ => 0) :
   · have hne : (0 : Fin 3) ≠ i := fun e => h0 (congrArg Fin.val e).symm
     exact hne h3
 
-/-! ## 1. Hypothesis-satisfiability witnesses for all 5 binder-bearing compared theorems -/
+/-! ## 1. Hypothesis-satisfiability witnesses for all 7 binder-bearing compared theorems -/
 
 theorem symbolic_tail_nonvacuous :
     ∃ (U : Nat), ∃ (_ : 31 ≤ U), True :=
@@ -64,6 +67,62 @@ theorem restricts_nonvacuous :
     ∃ (k : Fin 3 → Nat), ∃ (N N' : Nat), ∃ (χ : Nat → Fin 3),
       ∃ (_ : N ≤ N'), ∃ (_ : Good k N' χ), ∃ (_ : Fin 3), True :=
   ⟨params 4 7 7, 1, 1, fun _ => 0, Nat.le_refl 1, good_one_color0 7, 0, trivial⟩
+
+theorem control_sat_nonvacuous :
+    ∃ (B : Nat), ∃ (J : Nat), ∃ (_ : 1 ≤ B), ∃ (_ : 1 ≤ J), True :=
+  ⟨1, 1, Nat.le_refl 1, Nat.le_refl 1, trivial⟩
+
+/-- `block_sat` hypotheses hold at `(s, t, B, J) = (4, 4, 1, 1)`, where `M = 11`. -/
+theorem block_sat_nonvacuous :
+    ∃ (s : Nat), ∃ (t : Nat), ∃ (B : Nat), ∃ (J : Nat), ∃ (_ : 4 ≤ s), ∃ (_ : s ≤ t),
+      ∃ (_ : 1 ≤ B), ∃ (_ : 1 ≤ J),
+      ∃ (_ : (B : Int) ≤ ((s * t - t - 1 : Nat) : Int) - 1 ∨
+        (J : Int) * ((B : Int) - ((s * t - t - 1 : Nat) : Int)) ≤
+          ((s * t - t - 1 : Nat) : Int) - 2), True :=
+  ⟨4, 4, 1, 1, Nat.le_refl 4, Nat.le_refl 4, Nat.le_refl 1, Nat.le_refl 1,
+    Or.inl (by decide), trivial⟩
+
+/-- `control_sat` at `(B, J) = (1, 1)`, concluding its satisfiability claim. -/
+theorem control_sat_witness :
+    ∃ (B J : Nat), ∃ (_ : 1 ≤ B), ∃ (_ : 1 ≤ J), Satisfiable (symClauses 4 7 B J (-2)) :=
+  ⟨1, 1, Nat.le_refl 1, Nat.le_refl 1, control_sat 1 1 (Nat.le_refl 1) (Nat.le_refl 1)⟩
+
+/-- `block_sat` at `(s, t, B, J) = (4, 4, 1, 1)`, where `M = 11` and the first disjunct
+`B ≤ M - 1` holds. -/
+theorem block_sat_nonvacuous_small :
+    ∃ (s t B J : Nat), ∃ (_ : 4 ≤ s), ∃ (_ : s ≤ t), ∃ (_ : 1 ≤ B), ∃ (_ : 1 ≤ J),
+      ∃ (_ : (B : Int) ≤ ((s * t - t - 1 : Nat) : Int) - 1 ∨
+        (J : Int) * ((B : Int) - ((s * t - t - 1 : Nat) : Int)) ≤
+          ((s * t - t - 1 : Nat) : Int) - 2),
+      Satisfiable (symClauses s t B J (-1)) :=
+  ⟨4, 4, 1, 1, Nat.le_refl 4, Nat.le_refl 4, Nat.le_refl 1, Nat.le_refl 1, Or.inl (by decide),
+    block_sat 4 4 1 1 (Nat.le_refl 4) (Nat.le_refl 4) (Nat.le_refl 1) (Nat.le_refl 1)
+      (Or.inl (by decide))⟩
+
+/-- `block_sat` at `(s, t, B, J) = (4, 7, 21, 1)`, where `M = 20`, `B ≥ M` and only the
+second disjunct `J(B - M) ≤ M - 2` holds, so the guarded layer at `c = M` is live. -/
+theorem block_sat_nonvacuous_live :
+    ∃ (s t B J : Nat), ∃ (_ : 4 ≤ s), ∃ (_ : s ≤ t), ∃ (_ : 1 ≤ B), ∃ (_ : 1 ≤ J),
+      ∃ (_ : ¬ ((B : Int) ≤ ((s * t - t - 1 : Nat) : Int) - 1)),
+      ∃ (_ : (J : Int) * ((B : Int) - ((s * t - t - 1 : Nat) : Int)) ≤
+          ((s * t - t - 1 : Nat) : Int) - 2),
+      Satisfiable (symClauses s t B J (-1)) :=
+  ⟨4, 7, 21, 1, by decide, by decide, by decide, Nat.le_refl 1, by decide, by decide,
+    block_sat 4 7 21 1 (by decide) (by decide) (by decide) (Nat.le_refl 1)
+      (Or.inr (by decide))⟩
+
+/-- `lower_holds` at `u = 7`, concluding its explicit lower-bound goodness claim. -/
+theorem lower_holds_witness :
+    ∃ (u : Nat), ∃ (_ : 7 ≤ u), Good (params 4 7 u) (20 * u - 2) (colOf (lowF u)) :=
+  ⟨7, Nat.le_refl 7, lower_holds 7 (Nat.le_refl 7)⟩
+
+/-- `restricts` at `(k, N, N', χ) = (params 4 7 7, 1, 1, fun _ => 0)`, concluding its interval
+restriction claim. -/
+theorem restricts_witness :
+    ∃ (k : Fin 3 → Nat), ∃ (N N' : Nat), ∃ (χ : Nat → Fin 3),
+      ∃ (_ : N ≤ N'), ∃ (_ : Good k N' χ), Good k N χ :=
+  ⟨params 4 7 7, 1, 1, fun _ => 0, Nat.le_refl 1, good_one_color0 7,
+    restricts (params 4 7 7) 1 1 (fun _ => 0) (Nat.le_refl 1) (good_one_color0 7)⟩
 
 /-! ## 2. Affirmative and negative calibration tests for all 36 exposed definitions -/
 

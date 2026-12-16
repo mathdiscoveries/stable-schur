@@ -1,0 +1,5 @@
+3.11.2 pytest 7.2.1
+sort (GNU coreutils) 9.1
+*** Zstandard CLI (64-bit) v1.5.4, by Yann Collet ***
+f0fe56f13d2adcce31d27caa01b816b4e4ad7dc348732fe7316bd897847f8cce  /opt/fcheck/bin/cake_lpr
+190a9c0f02c89d46195a0118b24866dcf2d09c225b756aff18e343b73cf58235  /opt/fcheck/cakerun.sh

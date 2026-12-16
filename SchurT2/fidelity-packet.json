@@ -326,6 +326,13 @@
       "kind": "nat_truncating_sub"
     },
     {
+      "declaration": "SchurT2.block_sat",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
       "declaration": "SchurT2.colOf",
       "details": [
         "HMod.hMod",
@@ -424,9 +431,23 @@
   "spec_module": "Challenge",
   "theorems": [
     {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "name": "SchurT2.block_sat",
+      "statement": "∀ (s t B J : Nat), 4 ≤ s → s ≤ t → 1 ≤ B → 1 ≤ J → ↑B ≤ ↑(s * t - t - 1) - 1 ∨ ↑J * (↑B - ↑(s * t - t - 1)) ≤ ↑(s * t - t - 1) - 2 → SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))",
+      "statement_sha256": "f9633b8280e8594af4c78867871623cd367fda5c10c2739ce48ca524137f21fa",
+      "statement_typed": "∀ (s t B J : Nat), 4 ≤ s → s ≤ t → 1 ≤ B → 1 ≤ J → (↑B : Int) ≤ (↑(s * t - t - 1) : Int) - 1 ∨ (↑J : Int) * ((↑B : Int) - (↑(s * t - t - 1) : Int)) ≤ (↑(s * t - t - 1) : Int) - 2 → SchurT2.Satisfiable (SchurT2.symClauses s t B J (-1))"
+    },
+    {
       "name": "SchurT2.cell_D",
       "statement": "∀ (u : Nat), 7 ≤ u → SchurT2.CellStatement (SchurT2.encD u) u",
       "statement_sha256": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1"
+    },
+    {
+      "name": "SchurT2.control_sat",
+      "statement": "∀ (B J : Nat), 1 ≤ B → 1 ≤ J → SchurT2.Satisfiable (SchurT2.symClauses 4 7 B J (-2))",
+      "statement_sha256": "d6cfffb2923853484e36df59819df5adef0c1772ed90bcce81a6ffb724334f40"
     },
     {
       "name": "SchurT2.dir_model",

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Core Lean 4 Symbolic-SAT Reduction for S(3; 4, 7, u) = 20u - 1 (u >= 7) with Provisional External Certificates"
-  description: "Ahmed and Schaal's conjecture S(3;s,t,u) = stu - tu - u - 1 (Conjecture 2.1 in the authors' preprint; Conjecture 2 in Song and Mao) predicts S(3;4,7,u) = 20u - 1 for every integer u >= 7. This standalone pure core Lean 4 library (zero Mathlib imports) formalizes five main reduction and lower-bound theorems plus two calibration propositions: explicit 3-colourings on [1, 20u-2] for u >= 7, well-formedness and soundness of direct CNF encodings D(20u-1;4,7,u) and the fixed symbolic CNF F(4,7,30,3) covering u >= 31, universal cell reductions, interval restriction monotonicity, calibration S(3;3,3,2) = 5, and the master chain implication for all u >= 7. External SAT UNSAT proofs are checked by cake_lpr outside Lean. Main results: 5 of 6 in pure core Lean 4 (plus 1 provisional Lean + external SAT cert; 7 compared theorems total including 2 calibrations). Archive: https://mathdiscoveries.org/results/stable-schur"
+  description: "Ahmed and Schaal's conjecture S(3;s,t,u) = stu - tu - u - 1 (Conjecture 2.1 in the authors' preprint; Conjecture 2 in Song and Mao) predicts S(3;4,7,u) = 20u - 1 for every integer u >= 7. This standalone pure core Lean 4 library (zero Mathlib imports) proves explicit 3-colourings on [1, 20u-2] for u >= 7, well-formedness and soundness of direct CNF encodings D(20u-1;4,7,u) and the symbolic CNF F(4,7,30,3) covering u >= 31, universal cell reductions, satisfiability of two symbolic families, two calibration propositions, and the implication from 25 unsatisfiability hypotheses to the equality for all u >= 7. Those 25 statements are not checked in Lean; cake_lpr run records are in sources/external-checks. Main results: 7 of 8 in pure core Lean 4 (plus 1 provisional, needing the external SAT checks; 9 compared theorems including 2 calibrations). Archive: https://mathdiscoveries.org/results/stable-schur"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/stable-schur"
     relationship: formalizes
     author_endorsement: participated
-    note: "Archive record and claim ledger at https://mathdiscoveries.org/results/stable-schur stating all 7 compared Lean 4 theorems (5 main reduction/lower-bound theorems and 2 calibration theorems, 88 axiom-audited declarations in SchurT2/Verify.lean) in pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 7 sorry specification stubs, zero native_decide, standard axioms only). External SAT UNSAT proofs for F(4, 7, 30, 3) (36,567,039 clauses) and the 24 direct formulas D(20u - 1; 4, 7, u) (7 <= u <= 30) are verified by cake_lpr outside Lean and enter the Lean theorems explicitly as unsatisfiability hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Archive record and claim ledger at https://mathdiscoveries.org/results/stable-schur stating all 9 compared Lean 4 theorems (7 main theorems and 2 calibration theorems, 135 axiom-audited declarations in SchurT2/Verify.lean) in pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 9 sorry specification stubs, zero native_decide, standard axioms only). The unsatisfiability of F(4, 7, 30, 3) (36,567,039 clauses) and of the 24 direct formulas D(20u - 1; 4, 7, u) (7 <= u <= 30) is an explicit hypothesis of the Lean theorems; cake_lpr accepted a proof of each outside Lean, and its 25 run records are in sources/external-checks/links. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "On generalized Schur numbers"
     authors:
       - "Tanbir Ahmed"
@@ -137,7 +137,7 @@ sources:
     type: other
     location: "Ph.D. dissertation, Rutgers University (May 2015)"
     relationship: background
-    note: "Table 4.9 (p. 56) computes 3-colour off-diagonal Rado numbers R3(x+ay=z; x+by=z; x+cy=z) up to 5, giving R3(E2; E5; E5) = 140 > 139 = S(3; 4, 7, 7) and showing that 3-variable Rado upper bounds are strictly non-tight at (4, 7, 7)."
+    note: "Table 4.9 (p. 56) computes 3-colour off-diagonal Rado numbers R3(x+ay=z; x+by=z; x+cy=z) up to 5, giving R3(E2; E5; E5) = 140. The Ahmed-Schaal conjectured value is S(3; 4, 7, 7) = 139; combining SchurT2.cell_D with our external u = 7 UNSAT check for D(139; 4, 7, 7) provisionally gives S(3; 4, 7, 7) = 139, so 140 > 139 and the 3-variable Rado upper bound is strictly non-tight at (4, 7, 7)."
   - title: "cake_lpr: Verified Propagation Redundancy Checking in CakeML"
     authors:
       - "Yong Kiam Tan"
@@ -147,10 +147,10 @@ sources:
     type: paper
     location: "TACAS 2021, LNCS 12652, pp. 223-241"
     relationship: background
-    note: "Formally verified LRAT/LPR checker used externally to verify the 25 UNSAT certificates for F(4, 7, 30, 3) and D(20u - 1; 4, 7, u) (7 <= u <= 30)."
+    note: "The LRAT/LPR checker run outside Lean on the 25 UNSAT proofs for F(4, 7, 30, 3) and D(20u - 1; 4, 7, u) (7 <= u <= 30); its run records are in sources/external-checks/links."
 
 status:
-  scope: "Compared theorems: 7 of 7 in pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 7 sorry specification stubs, zero native_decide, standard axioms only; 88 axiom-audited declarations in SchurT2/Verify.lean) covering 5 main reduction/lower-bound theorems and 2 calibration theorems. The 25 external SAT UNSAT proofs (F(4, 7, 30, 3) with 36,567,039 clauses and D(20u - 1; 4, 7, u) for 7 <= u <= 30) were verified externally by cake_lpr and are NOT checked inside the Lean 4 kernel; they enter the Lean theorems explicitly as ¬ Satisfiable hypotheses. Checking those LRAT/LPR certificates inside the Lean kernel remains outside this formalization."
+  scope: "Compared theorems: 9 of 9 in pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 9 sorry specification stubs, zero native_decide, standard axioms only; 135 axiom-audited declarations in SchurT2/Verify.lean) covering 7 main theorems and 2 calibration theorems. The unsatisfiability of the 25 formulas (F(4, 7, 30, 3) with 36,567,039 clauses and D(20u - 1; 4, 7, u) for 7 <= u <= 30) is NOT checked inside the Lean 4 kernel and enters the Lean theorems as explicit ¬ Satisfiable hypotheses. cake_lpr accepted an LRAT proof of each outside Lean: sources/external-checks/links holds the 25 run records, and sources/external-checks/encoder-match.tsv compares the DIMACS text of encF and encD with the checked files by SHA-256. The proof files are not in the package and have no DOI; files.tsv gives their SHA-256. Checking those certificates inside the Lean kernel remains outside this formalization."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -165,18 +165,18 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM and local machine"
-      prompting_notes: "Statement-first pure core Lean 4 formalization with zero Mathlib dependencies, blind cross-family back-translation, and blind statement-fidelity verification; raw prompt transcripts and session logs are not archived in this repository."
+      prompting_notes: "Statement-first pure core Lean 4 formalization with zero Mathlib dependencies and automated statement-fidelity assessment recorded in SchurT2/fidelity.json; raw prompt transcripts and session logs are not archived in this repository."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled Lean 4 formalization and statement-fidelity checks, while the Lean 4 kernel performed mechanical proof checking. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on all 7 compared Lean theorems (7 of 7 exact under blind cross-family back-translation and statement-fidelity audit, 0 weaker, 0 different, 0 unformalized), with all 36 parametric definitions calibrated by 36 affirmative and 36 negative tests in SchurT2/Sanity.lean plus 5 hypothesis-satisfiability witnesses for the 5 binder-bearing compared theorems (main and smallValue carry zero leading binders). The 25 external SAT UNSAT certificates verified by cake_lpr are outside the Lean kernel and appear explicitly as ¬ Satisfiable hypotheses in main, symbolic_tail, and cell_D."
+  divergences: "None on all 9 compared Lean theorems (9 of 9 exact in the statement-fidelity assessment recorded in SchurT2/fidelity.json, 0 weaker, 0 different, 0 unformalized; 7 main theorems plus 2 calibration propositions), with all 36 parametric definitions calibrated by 36 affirmative and 36 negative tests (72 paired tests plus 5 concrete application witnesses: lower_holds_witness, restricts_witness, and 3 SAT-application tests) in SchurT2/Sanity.lean and 7 hypothesis-satisfiability witnesses for the 7 binder-bearing compared theorems (main and smallValue carry zero leading binders; 84 sanity theorems total). The unsatisfiability of the 25 formulas is not checked in the Lean kernel and appears as explicit ¬ Satisfiable hypotheses in main, symbolic_tail, and cell_D; the cake_lpr run records are in sources/external-checks/links."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI review systems"
-  notes: "Automated cross-family statement-fidelity assessment documented in `SchurT2/fidelity.json` (and archived in full at https://mathdiscoveries.org/results/stable-schur) examined all 7 compared theorem statements, all 40 definitions, the 5 hypothesis-satisfiability witnesses and 72 definition calibration tests in `SchurT2/Sanity.lean`, and all 17 flagged natural-subtraction/modulo footguns by blindly back-translating the Lean kernel packet to mathematical English before consulting the companion claim ledger. Mechanically, all 88 axiom-audited declarations in `SchurT2/Verify.lean` are checked in the pinned Lean 4.35.0 kernel receipt (zero `sorry` in `Solution.lean` and the proved library, zero `native_decide`, standard axioms only). Mechanical Comparator verification and editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
+  notes: "Automated statement-fidelity assessment documented in `SchurT2/fidelity.json` (and archived at https://mathdiscoveries.org/results/stable-schur) examined all 9 compared theorem statements, all 40 definitions, the 7 hypothesis-satisfiability witnesses, 3 SAT-application tests, and 72 paired definition calibration tests (82 sanity theorems; plus 2 concrete application witnesses `lower_holds_witness` and `restricts_witness` added under statement-preserving proof-only rebind, for 84 sanity theorems total) in `SchurT2/Sanity.lean`, and all 27 merged static and kernel footgun warnings (18 kernel-detected and 9 static-only). Mechanically, all 135 axiom-audited declarations in `SchurT2/Verify.lean` and all 84 sanity theorems are checked in the pinned Lean 4.35.0 kernel receipt (zero `sorry` in `Solution.lean` and library modules outside `Challenge.lean`, zero `native_decide`, standard axioms only). Mechanical Comparator verification and editorial review run in the Palomar submission pipeline after submission. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SchurT2"
@@ -188,10 +188,14 @@ alignment:
     - name: "cell_D"
       informal: "Universal direct cell reduction: for every u >= 7, encD u is well-formed and unsatisfiability of encD u implies S(3; 4, 7, u) = 20u - 1."
     - name: "lower_holds"
-      informal: "Unconditional Ahmed-Schaal lower bound: for every u >= 7, the explicit 3-colouring colOf (lowF u) on [1, 20u - 2] avoids monochromatic solutions of L(4), L(7), and L(u)."
+      informal: "Unconditional Ahmed-Schaal lower bound: for every u >= 7, the explicit Ahmed-Schaal colouring colOf (lowF u) of [1, 20u - 2] avoids solutions of L(4), L(7), L(u) in colours 0, 1, 2, respectively."
     - name: "dir_model"
       informal: "Unconditional direct SAT soundness: for every N and u >= 2, any good 3-colouring of [1, N] for (4, 7, u) satisfies dirClauses N [4, 7, u]."
     - name: "restricts"
       informal: "Interval restriction monotonicity: any good 3-colouring on [1, N'] restricts to [1, N] whenever N <= N'."
     - name: "smallValue"
       informal: "Classical 2-colour Schur calibration: S(3; 3, 3, 2) = 5."
+    - name: "control_sat"
+      informal: "Control formula satisfiability: for all natural numbers B >= 1 and J >= 1, the control CNF formula symClauses 4 7 B J (-2) is satisfiable."
+    - name: "block_sat"
+      informal: "Block-colouring satisfiability: for 4 <= s <= t, B >= 1 and J >= 1, with M = st - t - 1, if B <= M - 1 or J(B - M) <= M - 2 then the symbolic CNF formula symClauses s t B J (-1) is satisfiable."

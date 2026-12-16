@@ -9,9 +9,12 @@ module
 # Palomar Challenge Specification for `SchurT2`
 
 Self-contained pure core Lean 4 statements (zero external dependencies, zero Mathlib
-imports, zero `sorry` in `Solution`, zero `native_decide`, standard axioms only) for the
+imports; zero `sorry` in `Solution.lean` and library modules outside `Challenge.lean`,
+zero `native_decide`, standard axioms only; `Challenge.lean` holds 9 Palomar Comparator
+`sorry` specification stubs) for the
 generalized 3-colour Schur number family `S(3; 4, 7, u) = 20u - 1` (`u ≥ 7`), corresponding
-to Ahmed and Schaal's Conjecture 2 at the pair `(4, 7)`.
+to Ahmed and Schaal's conjecture (Conjecture 2.1 in the authors' preprint; Conjecture 2 in
+Song and Mao) at the pair `(4, 7)`.
 
 The proof splits into:
 1. Unconditional explicit Ahmed–Schaal lower-bound 3-colourings of `[1, 20u - 2]` for every
@@ -24,10 +27,14 @@ The proof splits into:
    `7 ≤ u < 31` are unsatisfiable, then `S(3; 4, 7, u) = 20u - 1` for every `u ≥ 7`.
 4. Definition-calibration theorems: interval restriction monotonicity (`restricts`) and the
    classical 2-colour Schur number `S(3; 3, 3, 2) = 5` (`smallValue`).
+5. Unconditional satisfiability of two symbolic families: every control formula
+   `F_ctl(4, 7, B, J)` (`symClauses 4 7 B J (-2)`, `control_sat`) for `B, J ≥ 1`, and the
+   block-colouring range of `F(s, t, B, J)` (`symClauses s t B J (-1)`, `block_sat`) for
+   `4 ≤ s ≤ t`, `B, J ≥ 1`, and `B ≤ M - 1` or `J (B - M) ≤ M - 2`, `M = st - t - 1`.
 
-External SAT UNSAT certificates for `encF ()` and `encD 7` through `encD 30` are checked
-outside the Lean kernel; the Lean theorems formalize the exact mathematical reductions and
-unconditional lower bounds.
+The unsatisfiability of `encF ()` and of `encD 7` through `encD 30` is not proved here. It
+enters `main`, `symbolic_tail` and `cell_D` as a hypothesis. The records of the checks made
+outside Lean are in `sources/external-checks/`.
 -/
 
 @[expose] public section
@@ -63,7 +70,8 @@ def SchurValue (s t u n : Nat) : Prop :=
   1 ≤ n ∧ (∃ χ, Good (params s t u) (n - 1) χ) ∧
     ¬ ∃ χ, Good (params s t u) n χ
 
-/-- Ahmed and Schaal's Conjecture 2 at the pair `(4, 7)`, where `M = 4 * 7 - 7 - 1 = 20`:
+/-- Ahmed and Schaal's conjecture (Conjecture 2.1 in the authors' preprint; Conjecture 2 in
+Song and Mao) at the pair `(4, 7)`, where `M = 4 * 7 - 7 - 1 = 20`:
 `S(3; 4, 7, u) = 20u - 1` for every `u ≥ 7`. -/
 def Conjecture47 : Prop :=
   ∀ u : Nat, 7 ≤ u → SchurValue 4 7 u (20 * u - 1)
@@ -271,8 +279,8 @@ of `encD u` implies `S(3; 4, 7, u) = 20u - 1`. -/
 theorem cell_D (u : Nat) (hu : 7 ≤ u) : CellStatement (encD u) u := by
   sorry
 
-/-- Unconditional Ahmed–Schaal lower bound: for every `u ≥ 7`, the explicit 3-colouring
-`colOf (lowF u)` avoids monochromatic solutions of `L(4)`, `L(7)`, `L(u)` on `[1, 20u - 2]`. -/
+/-- Unconditional Ahmed–Schaal lower bound: for every `u ≥ 7`, the explicit Ahmed–Schaal colouring
+`colOf (lowF u)` of `[1, 20u - 2]` avoids solutions of `L(4)`, `L(7)`, `L(u)` in colours `0`, `1`, `2`, respectively. -/
 theorem lower_holds (u : Nat) (hu : 7 ≤ u) :
     Good (params 4 7 u) (20 * u - 2) (colOf (lowF u)) := by
   sorry
@@ -291,6 +299,23 @@ theorem restricts : Restricts := by
 
 /-- Calibration theorem: `S(3; 3, 3, 2) = 5` (classical 2-colour Schur number `S(2) = 5`). -/
 theorem smallValue : SmallValue := by
+  sorry
+
+/-- Control satisfiability: for all `B ≥ 1` and `J ≥ 1`, the control formula
+`F_ctl(4, 7, B, J)` over the lattice `E(20, B, -2)` is satisfiable, so an encoder or solver
+reporting it unsatisfiable is faulty. -/
+theorem control_sat (B J : Nat) (hB : 1 ≤ B) (hJ : 1 ≤ J) :
+    Satisfiable (symClauses 4 7 B J (-2)) := by
+  sorry
+
+/-- Block-colouring satisfiability: for `4 ≤ s ≤ t`, `B ≥ 1`, `J ≥ 1`, and
+`M = s * t - t - 1`, the symbolic formula `F(s, t, B, J)` over `E(M, B, -1)` is satisfiable
+whenever `B ≤ M - 1` or `J * (B - M) ≤ M - 2` (integer arithmetic). -/
+theorem block_sat (s t B J : Nat) (hs : 4 ≤ s) (hst : s ≤ t) (hB : 1 ≤ B) (hJ : 1 ≤ J)
+    (hr : (B : Int) ≤ ((s * t - t - 1 : Nat) : Int) - 1 ∨
+      (J : Int) * ((B : Int) - ((s * t - t - 1 : Nat) : Int)) ≤
+        ((s * t - t - 1 : Nat) : Int) - 2) :
+    Satisfiable (symClauses s t B J (-1)) := by
   sorry
 
 end SchurT2

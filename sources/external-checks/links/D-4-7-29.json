@@ -1,0 +1,74 @@
+{
+ "cake_lpr": {
+  "exit": 0,
+  "last_line": "s VERIFIED UNSAT",
+  "limit_s": 900,
+  "run_folder": "/var/lib/fcheck/runs/main-D-4-7-29",
+  "stderr": [],
+  "stdout": [
+   "s VERIFIED UNSAT"
+  ],
+  "sudo_exit": 0,
+  "verified": true,
+  "wall_s": 6.173
+ },
+ "certified": true,
+ "cnf_sha256": "788674a21cee6be94076de253ca05a4ca89876ca913bc7e8f289d7525942254c",
+ "compare": {
+  "equal": true,
+  "header": [
+   23160,
+   5695044
+  ],
+  "held": true,
+  "job_lines": 5695044,
+  "job_sorted_sha256": "5321a7eeff94890ad238bd433c07dc809d03228bdf80d19c7d450e99b2471525",
+  "map": "the closed form, every var once",
+  "mine_lines": 5695044,
+  "mine_sorted_sha256": "5321a7eeff94890ad238bd433c07dc809d03228bdf80d19c7d450e99b2471525",
+  "wall_s": 15.254
+ },
+ "ended": "2026-11-17T12:04:09Z",
+ "kind": "D",
+ "map_sha256": "afa83539faafd1a2a0760bbd930e771ebf8901d490dd314b1a54463600f82ebf",
+ "name": "D-4-7-29",
+ "params": {
+  "ks": [
+   4,
+   7,
+   29
+  ],
+  "n": 579
+ },
+ "parse": {
+  "compare": {
+   "equal": true,
+   "header": [
+    23160,
+    5695044
+   ],
+   "held": true,
+   "job_lines": 5695044,
+   "job_sorted_sha256": "5321a7eeff94890ad238bd433c07dc809d03228bdf80d19c7d450e99b2471525",
+   "map": "the closed form, every var once",
+   "mine_lines": 5695044,
+   "mine_sorted_sha256": "5321a7eeff94890ad238bd433c07dc809d03228bdf80d19c7d450e99b2471525",
+   "wall_s": 14.636
+  },
+  "exit": 0,
+  "limit_s": 900,
+  "run_folder": "/var/lib/fcheck/runs/main-D-4-7-29-parse",
+  "stderr": [],
+  "sudo_exit": 0,
+  "wall_s": 22.294
+ },
+ "proof_sha256": "518dd238ebd4a963dd5afad1d357a9bf16060f510a20a9a83f636243ade34abe",
+ "started": "2026-11-17T12:03:06Z",
+ "write": {
+  "cnf_sha256": "788674a21cee6be94076de253ca05a4ca89876ca913bc7e8f289d7525942254c",
+  "exit": 0,
+  "map_sha256": "afa83539faafd1a2a0760bbd930e771ebf8901d490dd314b1a54463600f82ebf",
+  "printed_sha256": "788674a21cee6be94076de253ca05a4ca89876ca913bc7e8f289d7525942254c",
+  "wall_s": 5.02
+ }
+}

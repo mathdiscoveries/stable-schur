@@ -9,8 +9,9 @@ module
 # Generalized 3-Colour Schur Numbers at `(4, 7)`: Core Definitions
 
 Pure core Lean 4 definitions (no Mathlib) for generalized 3-colour Schur numbers
-`S(3; s, t, u)`, Ahmed and Schaal's Conjecture 2 at `(4, 7)`, the explicit Ahmed–Schaal
-lower-bound colouring `lowF`, and DIMACS CNF satisfiability statements.
+`S(3; s, t, u)`, Ahmed and Schaal's conjecture (Conjecture 2.1 in the authors' preprint;
+Conjecture 2 in Song and Mao) at `(4, 7)`, the explicit Ahmed–Schaal lower-bound colouring
+`lowF`, and DIMACS CNF satisfiability statements.
 -/
 
 @[expose] public section
@@ -44,7 +45,8 @@ def SchurValue (s t u n : Nat) : Prop :=
   1 ≤ n ∧ (∃ χ, Good (params s t u) (n - 1) χ) ∧
     ¬ ∃ χ, Good (params s t u) n χ
 
-/-- Ahmed and Schaal's Conjecture 2 at the pair `(4, 7)`, where `M = 4 * 7 - 7 - 1 = 20`:
+/-- Ahmed and Schaal's conjecture (Conjecture 2.1 in the authors' preprint; Conjecture 2 in
+Song and Mao) at the pair `(4, 7)`, where `M = 4 * 7 - 7 - 1 = 20`:
 `S(3; 4, 7, u) = 20u - 1` for every `u ≥ 7`. -/
 def Conjecture47 : Prop :=
   ∀ u : Nat, 7 ≤ u → SchurValue 4 7 u (20 * u - 1)

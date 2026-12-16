@@ -14,7 +14,7 @@ Pure core Lean 4 proofs of:
 - `restricts_holds : Restricts` (interval restriction monotonicity);
 - `smallValue_holds : SmallValue` (`S(3; 3, 3, 2) = 5`, classical 2-colour Schur number);
 - `lower_holds`: for every `u ≥ 7`, the explicit Ahmed–Schaal colouring `colOf (lowF u)`
-  of `[1, 20u - 2]` avoids monochromatic solutions of `L(4)`, `L(7)`, and `L(u)`;
+  of `[1, 20u - 2]` avoids solutions of `L(4)`, `L(7)`, `L(u)` in colours `0`, `1`, `2`, respectively;
 - `schurValue_of_none` and `conjecture_of_none`: lifting non-existence of good colourings
   on `[1, 20u - 1]` to exact Schur values.
 -/
@@ -298,8 +298,8 @@ theorem lowF_two (u x : Nat) :
     lowF u x = 2 ↔ (20 ≤ x ∧ x < 20 * u - 20) := by
   unfold lowF; (repeat' split) <;> omega
 
-/-- Unconditional Ahmed–Schaal lower bound: for every `u ≥ 7`, the explicit 3-colouring
-`colOf (lowF u)` avoids monochromatic solutions of `L(4)`, `L(7)`, `L(u)` on `[1, 20u - 2]`. -/
+/-- Unconditional Ahmed–Schaal lower bound: for every `u ≥ 7`, the explicit Ahmed–Schaal colouring
+`colOf (lowF u)` of `[1, 20u - 2]` avoids solutions of `L(4)`, `L(7)`, `L(u)` in colours `0`, `1`, `2`, respectively. -/
 theorem lower_holds (u : Nat) (hu : 7 ≤ u) :
     Good (params 4 7 u) (20 * u - 2) (colOf (lowF u)) := by
   intro i hsol

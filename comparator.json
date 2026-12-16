@@ -8,7 +8,9 @@
     "SchurT2.lower_holds",
     "SchurT2.dir_model",
     "SchurT2.restricts",
-    "SchurT2.smallValue"
+    "SchurT2.smallValue",
+    "SchurT2.control_sat",
+    "SchurT2.block_sat"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

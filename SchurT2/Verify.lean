@@ -10,8 +10,9 @@ public import SchurT2
 /-!
 # Complete Pure-Kernel Axiom Verification Audit for `SchurT2`
 
-Prints the Lean 4 kernel axioms used by every public theorem across all six proof modules
-of `SchurT2` (`Lower`, `Direct`, `DirectWf`, `Symbolic`, `SymbolicWf`, and `Results`).
+Prints the Lean 4 kernel axioms used by every public theorem across all nine proof modules
+of `SchurT2` (`Lower`, `Direct`, `DirectWf`, `Symbolic`, `SymbolicWf`, `Results`, `SymGen`,
+`Control`, and `Block`).
 A clean audit must show only Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) — never `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom
 axiom.
@@ -116,3 +117,56 @@ axiom.
 #print axioms SchurT2.symbolic_tail
 #print axioms SchurT2.restricts
 #print axioms SchurT2.smallValue
+
+-- SchurT2.SymGen (27 declarations)
+#print axioms SchurT2.k1_shape
+#print axioms SchurT2.kr_shape
+#print axioms SchurT2.kp_shape
+#print axioms SchurT2.row_mul
+#print axioms SchurT2.idx_row
+#print axioms SchurT2.idx_inj
+#print axioms SchurT2.exN_eq
+#print axioms SchurT2.idx_lt
+#print axioms SchurT2.gmem_pairs
+#print axioms SchurT2.hit_iff
+#print axioms SchurT2.hit_unique
+#print axioms SchurT2.hit_true
+#print axioms SchurT2.gc_ex
+#print axioms SchurT2.gc_uq
+#print axioms SchurT2.gr_k2
+#print axioms SchurT2.gr_k3
+#print axioms SchurT2.gr_k4
+#print axioms SchurT2.gp_k5
+#print axioms SchurT2.gp_k6
+#print axioms SchurT2.gp_k7
+#print axioms SchurT2.dm
+#print axioms SchurT2.col_dec
+#print axioms SchurT2.r1_dec
+#print axioms SchurT2.r2_dec
+#print axioms SchurT2.p_dec
+#print axioms SchurT2.pairs_rng
+#print axioms SchurT2.sym_sat
+
+-- SchurT2.Control (4 declarations)
+#print axioms SchurT2.lv_add
+#print axioms SchurT2.lv_add0
+#print axioms SchurT2.lv_range
+#print axioms SchurT2.control_sat
+
+-- SchurT2.Block (16 declarations)
+#print axioms SchurT2.bh_range
+#print axioms SchurT2.bh_two
+#print axioms SchurT2.bh_one
+#print axioms SchurT2.bcol_range
+#print axioms SchurT2.bcol_lt
+#print axioms SchurT2.bcol_three
+#print axioms SchurT2.bw_add
+#print axioms SchurT2.bw_zero
+#print axioms SchurT2.bw_top
+#print axioms SchurT2.gmem_zero
+#print axioms SchurT2.gmem_top
+#print axioms SchurT2.total_le
+#print axioms SchurT2.total_mem
+#print axioms SchurT2.block_m
+#print axioms SchurT2.block_sq
+#print axioms SchurT2.block_sat

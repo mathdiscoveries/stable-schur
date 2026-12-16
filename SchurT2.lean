@@ -13,3 +13,6 @@ public import SchurT2.DirectWf
 public import SchurT2.Symbolic
 public import SchurT2.SymbolicWf
 public import SchurT2.Results
+public import SchurT2.SymGen
+public import SchurT2.Control
+public import SchurT2.Block
