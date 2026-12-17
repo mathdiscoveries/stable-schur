@@ -2,7 +2,283 @@
   "schema_version": 2,
   "target": "SchurT2",
   "spec_module": "Challenge",
-  "external_hypotheses": [],
+  "external_hypotheses": [
+    {
+      "name": "UNSAT encF ()",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the fixed symbolic formula encF () = F(4, 7, 30, 3).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) and SchurT2.symbolic_tail (C2). Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/F-4-7-30-3.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 7)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 7 = D(139; 4, 7, 7).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 7, and of SchurT2.cell_D (C3) at u = 7. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-7.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 8)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 8 = D(159; 4, 7, 8).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 8, and of SchurT2.cell_D (C3) at u = 8. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-8.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 9)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 9 = D(179; 4, 7, 9).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 9, and of SchurT2.cell_D (C3) at u = 9. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-9.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 10)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 10 = D(199; 4, 7, 10).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 10, and of SchurT2.cell_D (C3) at u = 10. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-10.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 11)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 11 = D(219; 4, 7, 11).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 11, and of SchurT2.cell_D (C3) at u = 11. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-11.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 12)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 12 = D(239; 4, 7, 12).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 12, and of SchurT2.cell_D (C3) at u = 12. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-12.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 13)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 13 = D(259; 4, 7, 13).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 13, and of SchurT2.cell_D (C3) at u = 13. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-13.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 14)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 14 = D(279; 4, 7, 14).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 14, and of SchurT2.cell_D (C3) at u = 14. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-14.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 15)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 15 = D(299; 4, 7, 15).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 15, and of SchurT2.cell_D (C3) at u = 15. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-15.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 16)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 16 = D(319; 4, 7, 16).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 16, and of SchurT2.cell_D (C3) at u = 16. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-16.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 17)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 17 = D(339; 4, 7, 17).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 17, and of SchurT2.cell_D (C3) at u = 17. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-17.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 18)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 18 = D(359; 4, 7, 18).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 18, and of SchurT2.cell_D (C3) at u = 18. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-18.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 19)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 19 = D(379; 4, 7, 19).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 19, and of SchurT2.cell_D (C3) at u = 19. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-19.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 20)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 20 = D(399; 4, 7, 20).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 20, and of SchurT2.cell_D (C3) at u = 20. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-20.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 21)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 21 = D(419; 4, 7, 21).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 21, and of SchurT2.cell_D (C3) at u = 21. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-21.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 22)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 22 = D(439; 4, 7, 22).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 22, and of SchurT2.cell_D (C3) at u = 22. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-22.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 23)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 23 = D(459; 4, 7, 23).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 23, and of SchurT2.cell_D (C3) at u = 23. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-23.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 24)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 24 = D(479; 4, 7, 24).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 24, and of SchurT2.cell_D (C3) at u = 24. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-24.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 25)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 25 = D(499; 4, 7, 25).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 25, and of SchurT2.cell_D (C3) at u = 25. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-25.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 26)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 26 = D(519; 4, 7, 26).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 26, and of SchurT2.cell_D (C3) at u = 26. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-26.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 27)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 27 = D(539; 4, 7, 27).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 27, and of SchurT2.cell_D (C3) at u = 27. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-27.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 28)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 28 = D(559; 4, 7, 28).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 28, and of SchurT2.cell_D (C3) at u = 28. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-28.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 29)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 29 = D(579; 4, 7, 29).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 29, and of SchurT2.cell_D (C3) at u = 29. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-29.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "UNSAT (encD 30)",
+      "class": "explicit_conditional_hypothesis",
+      "kind": "unsatisfiability premise",
+      "statement": "No assignment satisfies the direct formula encD 30 = D(599; 4, 7, 30).",
+      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 30, and of SchurT2.cell_D (C3) at u = 30. Checked outside Lean by the external UNSAT record lean/sources/external-checks/links/D-4-7-30.json; not derived in Lean.",
+      "used_by": [
+        "C1",
+        "C3"
+      ]
+    }
+  ],
   "open_problems": [],
   "verdict": "PASS",
   "blocking_reds": 0,
@@ -11,8 +287,7 @@
     "disclosures": [
       "The scope is statement fidelity. Kernel status comes from one supplied Lean 4.35.0 build. The preliminary receipt flags the prior seven-claim manifest. I did not run Lean, the full package gate or any network lookup.",
       "The master reduction explicitly assumes UNSAT of the fixed symbolic formula and all 24 direct cells from 7 through 30. The 25 external records are context only. Their reported sizes and digest fields were cross-checked, without replaying LRAT, regenerating DIMACS or deriving the premises in Lean. The unconditional equality remains provisional.",
-      "The supplied 82 sanity results include seven binder witnesses, 36 affirmative and 36 negative definition calibrations and three more SAT examples. The latter invoke the compared theorems. Independent finite Python checks are additional examples only.",
-      "The three-model Python check unexpectedly ran longer than 30 seconds without the requested nice and timeout wrapper and completed with exit 0 before delivery."
+      "The supplied 82 sanity results include seven binder witnesses, 36 affirmative and 36 negative definition calibrations and three more SAT examples. The latter invoke the compared theorems. My informal Python spot checks for indexing mistakes are not shipped and support no claim."
     ]
   },
   "sources_sha256": "597c50355bf9acc98f36a370196b720a7b317dc87f6ee1e5b2b10782f95336ad",

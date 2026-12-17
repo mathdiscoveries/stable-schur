@@ -1395,7 +1395,6 @@
   },
   "declarations_verified": 135,
   "axioms_stdout_sha256": "4d37dc59460f36014fa9ed7ff0abc6015da662b4435a6be5c80abde334857ed5",
-  "axioms_out": "SchurT2/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3035,5 +3034,6 @@
         "SchurT2Sanity.wellFormed_neg"
       ]
     }
-  }
+  },
+  "axioms_out": "SchurT2/axioms.out"
 }

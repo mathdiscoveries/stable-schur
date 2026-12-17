@@ -343,17 +343,17 @@
     },
     {
       "path": "SchurT2/fidelity.json",
-      "source_sha256": "ffa980ed5b868b8ed87ad6bc171fcfce66fc80a440980c412e8ed311e423ecdb",
-      "source_lines": 336,
-      "reader_sha256": "bd54253490e2920c3617735a5d72db29e222bf7252f40974b9a4d398898c00bb",
-      "reader_lines": 285,
+      "source_sha256": "4605c7cb6cc8f4e965a75cb45d754bfee63c6d099182d4f9293a98e67078ac8c",
+      "source_lines": 611,
+      "reader_sha256": "92053237ae414ee067ec16d63cc1d90dcfd15ee7b61ff9771ad59ae86f9cccaa",
+      "reader_lines": 560,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "SchurT2/receipt.json",
-      "source_sha256": "75b7bc74d2f4be839a1814e7abc42896ee9d44944c0a9d21b0ae04b094c250bd",
-      "source_lines": 3495,
-      "reader_sha256": "0ecba8ace3411771b7688024ed2935d89a3822eb7a8ee1aa594dd2f8c3ce9749",
+      "source_sha256": "e56aae1c7d39e4ef1b272fff7362c9305959ba8800d713dbe5fc5cb8c271214f",
+      "source_lines": 3497,
+      "reader_sha256": "07f9698f28ca51a83d72d4b2aeef720e9ccc8cb23dfde35389049c266d49db14",
       "reader_lines": 3039,
       "summary": "standalone reader metadata export"
     },
