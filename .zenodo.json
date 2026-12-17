@@ -21,6 +21,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25327180",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/stable-schur",
       "relation": "isSupplementTo",
       "resource_type": "other"
