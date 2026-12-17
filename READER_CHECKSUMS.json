@@ -343,15 +343,15 @@
     },
     {
       "path": "SchurT2/fidelity.json",
-      "source_sha256": "4605c7cb6cc8f4e965a75cb45d754bfee63c6d099182d4f9293a98e67078ac8c",
+      "source_sha256": "995b4cf63b926c2195f6ca826229a0491ab10d2201a935dd8cba7061435330aa",
       "source_lines": 611,
-      "reader_sha256": "92053237ae414ee067ec16d63cc1d90dcfd15ee7b61ff9771ad59ae86f9cccaa",
+      "reader_sha256": "3d75631ff96347052d16e19327d31a97612ef149492b8b6bd6e6d6395272f435",
       "reader_lines": 560,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "SchurT2/receipt.json",
-      "source_sha256": "e56aae1c7d39e4ef1b272fff7362c9305959ba8800d713dbe5fc5cb8c271214f",
+      "source_sha256": "a9b7983ec75cda1872eb5ff2e5b356185f598ce8ab866fca2df9cce209e7a351",
       "source_lines": 3497,
       "reader_sha256": "07f9698f28ca51a83d72d4b2aeef720e9ccc8cb23dfde35389049c266d49db14",
       "reader_lines": 3039,
