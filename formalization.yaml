@@ -18,9 +18,9 @@ sources:
   - title: "Core Lean 4 Symbolic-SAT Reduction for S(3; 4, 7, u) = 20u - 1 (u >= 7) with Provisional External Certificates"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.25327180"
+    id: "https://mathdiscoveries.org/results/stable-schur"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.25327180"
+    location: "https://mathdiscoveries.org/results/stable-schur"
     relationship: formalizes
     author_endorsement: participated
     note: "Archive record and claim ledger at https://mathdiscoveries.org/results/stable-schur stating all 9 compared Lean 4 theorems (7 main theorems and 2 calibration theorems, 135 axiom-audited declarations in SchurT2/Verify.lean) in pure core Lean 4 (zero Mathlib imports, zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 9 sorry specification stubs, zero native_decide, standard axioms only). The unsatisfiability of F(4, 7, 30, 3) (36,567,039 clauses) and of the 24 direct formulas D(20u - 1; 4, 7, u) (7 <= u <= 30) is an explicit hypothesis of the Lean theorems; cake_lpr accepted a proof of each outside Lean, and its 25 run records are in sources/external-checks/links. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

@@ -1,560 +1,412 @@
 {
-  "schema_version": 2,
   "target": "SchurT2",
   "spec_module": "Challenge",
-  "external_hypotheses": [
-    {
-      "name": "UNSAT encF ()",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the fixed symbolic formula encF () = F(4, 7, 30, 3).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) and SchurT2.symbolic_tail (C2). Checked outside Lean by the external UNSAT record sources/external-checks/links/F-4-7-30-3.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C2"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 7)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 7 = D(139; 4, 7, 7).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 7, and of SchurT2.cell_D (C3) at u = 7. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-7.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 8)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 8 = D(159; 4, 7, 8).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 8, and of SchurT2.cell_D (C3) at u = 8. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-8.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 9)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 9 = D(179; 4, 7, 9).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 9, and of SchurT2.cell_D (C3) at u = 9. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-9.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 10)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 10 = D(199; 4, 7, 10).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 10, and of SchurT2.cell_D (C3) at u = 10. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-10.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 11)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 11 = D(219; 4, 7, 11).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 11, and of SchurT2.cell_D (C3) at u = 11. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-11.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 12)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 12 = D(239; 4, 7, 12).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 12, and of SchurT2.cell_D (C3) at u = 12. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-12.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 13)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 13 = D(259; 4, 7, 13).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 13, and of SchurT2.cell_D (C3) at u = 13. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-13.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 14)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 14 = D(279; 4, 7, 14).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 14, and of SchurT2.cell_D (C3) at u = 14. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-14.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 15)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 15 = D(299; 4, 7, 15).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 15, and of SchurT2.cell_D (C3) at u = 15. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-15.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 16)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 16 = D(319; 4, 7, 16).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 16, and of SchurT2.cell_D (C3) at u = 16. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-16.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 17)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 17 = D(339; 4, 7, 17).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 17, and of SchurT2.cell_D (C3) at u = 17. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-17.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 18)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 18 = D(359; 4, 7, 18).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 18, and of SchurT2.cell_D (C3) at u = 18. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-18.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 19)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 19 = D(379; 4, 7, 19).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 19, and of SchurT2.cell_D (C3) at u = 19. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-19.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 20)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 20 = D(399; 4, 7, 20).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 20, and of SchurT2.cell_D (C3) at u = 20. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-20.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 21)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 21 = D(419; 4, 7, 21).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 21, and of SchurT2.cell_D (C3) at u = 21. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-21.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 22)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 22 = D(439; 4, 7, 22).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 22, and of SchurT2.cell_D (C3) at u = 22. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-22.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 23)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 23 = D(459; 4, 7, 23).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 23, and of SchurT2.cell_D (C3) at u = 23. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-23.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 24)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 24 = D(479; 4, 7, 24).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 24, and of SchurT2.cell_D (C3) at u = 24. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-24.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 25)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 25 = D(499; 4, 7, 25).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 25, and of SchurT2.cell_D (C3) at u = 25. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-25.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 26)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 26 = D(519; 4, 7, 26).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 26, and of SchurT2.cell_D (C3) at u = 26. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-26.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 27)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 27 = D(539; 4, 7, 27).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 27, and of SchurT2.cell_D (C3) at u = 27. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-27.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 28)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 28 = D(559; 4, 7, 28).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 28, and of SchurT2.cell_D (C3) at u = 28. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-28.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 29)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 29 = D(579; 4, 7, 29).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 29, and of SchurT2.cell_D (C3) at u = 29. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-29.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    },
-    {
-      "name": "UNSAT (encD 30)",
-      "class": "explicit_conditional_hypothesis",
-      "kind": "unsatisfiability premise",
-      "statement": "No assignment satisfies the direct formula encD 30 = D(599; 4, 7, 30).",
-      "citation": "Explicit hypothesis of SchurT2.main (C1) for u = 30, and of SchurT2.cell_D (C3) at u = 30. Checked outside Lean by the external UNSAT record sources/external-checks/links/D-4-7-30.json; not derived in Lean.",
-      "used_by": [
-        "C1",
-        "C3"
-      ]
-    }
-  ],
-  "open_problems": [],
+  "sources_sha256": "597c50355bf9acc98f36a370196b720a7b317dc87f6ee1e5b2b10782f95336ad",
+  "schema_version": 2,
+  "discipline": "pure-math",
   "verdict": "PASS",
   "blocking_reds": 0,
-  "scope": {
-    "summary": "9 of 9 claims exact in Lean, including 7 of 7 main and 2 of 2 calibration claims. I checked 40 of 40 packet definitions, 27 of 27 merged warnings, 7 of 7 required nonvacuity witnesses and 36 of 36 paired definition tests. The supplied comparator reports 50 of 50 checks with no mismatches.",
-    "disclosures": [
-      "The scope is statement fidelity. Kernel status comes from one supplied Lean 4.35.0 build. The preliminary receipt flags the prior seven-claim manifest. I did not run Lean, the full package gate or any network lookup.",
-      "The master reduction explicitly assumes UNSAT of the fixed symbolic formula and all 24 direct cells from 7 through 30. The 25 external records are context only. Their reported sizes and digest fields were cross-checked, without replaying LRAT, regenerating DIMACS or deriving the premises in Lean. The unconditional equality remains provisional.",
-      "The supplied 82 sanity results include seven binder witnesses, 36 affirmative and 36 negative definition calibrations and three more SAT examples. The latter invoke the compared theorems. My informal Python spot checks for indexing mistakes are not shipped and support no claim."
-    ]
-  },
-  "sources_sha256": "597c50355bf9acc98f36a370196b720a7b317dc87f6ee1e5b2b10782f95336ad",
+  "open_problems": [],
+  "scope": "The 9 compared theorems cover the master, tail and direct cell implications, the explicit lower colouring, direct soundness, restriction, the small threshold and two symbolic satisfiability families. Reviewed 40 packet definitions, 27 merged footgun signoffs, 7 required nonvacuity witnesses and 2 ground theorems with witness coverage inapplicable (SchurT2.main and SchurT2.smallValue), plus 36 affirmative and 36 negative definition calibration tests. The 25 SAT UNSAT premises remain external hypotheses outside Lean. The direct cell implication itself applies to every u ≥ 7.",
   "claims": [
     {
       "claim_id": "C1",
-      "is_main": true,
-      "lean_theorem": "SchurT2.main",
-      "informal_statement": "The symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`) is well-formed (every literal in every clause is nonzero), every direct CNF formula `encD u` (`D(20u - 1; 4, 7, u)`) for natural `u` is well-formed, and if `encF ()` is unsatisfiable and `encD u` is unsatisfiable for every integer `u` with `7 <= u < 31`, then Ahmed and Schaal's conjecture (Conjecture 2.1 in the authors' preprint; Conjecture 2 in Song and Mao) holds at `(4, 7)`: for every integer `u >= 7`, `S(3; 4, 7, u) = 20u - 1` (that is, `1 <= 20u - 1`, `[1, 20u - 2]` admits a good 3-colouring for `(4, 7, u)`, and `[1, 20u - 1]` admits none).",
-      "lean_statement_sha256": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae",
-      "nonvacuous_witness": null,
+      "id": "C1",
+      "informal_statement": "The symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`) is well-formed (every literal in\n  every clause is nonzero), every direct CNF formula `encD u` (`D(20u - 1; 4, 7, u)`) for\n  natural `u` is well-formed, and if `encF ()` is unsatisfiable and `encD u` is\n  unsatisfiable for every integer `u` with `7 <= u < 31`, then Ahmed and Schaal's\n  conjecture (Conjecture 2.1 in the authors' preprint; Conjecture 2 in Song and Mao) holds\n  at `(4, 7)`: for every integer `u >= 7`, `S(3; 4, 7, u) = 20u - 1`\n  (that is, `1 <= 20u - 1`, `[1, 20u - 2]` admits a good 3-colouring for `(4, 7, u)`, and\n  `[1, 20u - 1]` admits none).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "Nonzero literals for the fixed F and every D(u), including u = 0 and 1, are independent of both premises. Only the value assertion assumes UNSAT of F and of all 24 cells 7 through 30. Conjecture47 ranges afresh over all u ≥ 7, with positivity, existence at 20u − 2 and nonexistence at 20u − 1. Naturals above this positive lower bound cover precisely the stated integers."
+      "is_main": true,
+      "lean_theorem": "SchurT2.main",
+      "lean_statement_sha256": "6c5e84992458abee425ea2cd53e6e752ff1b4e3e12999d1b51968f923f2df4ae",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
       "claim_id": "C2",
-      "is_main": true,
-      "lean_theorem": "SchurT2.symbolic_tail",
-      "informal_statement": "For every integer `U >= 31`, the fixed symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`) is well-formed, and if `encF ()` is unsatisfiable then `S(3; 4, 7, U) = 20U - 1`.",
-      "lean_statement_sha256": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0",
-      "nonvacuous_witness": "SchurT2Sanity.symbolic_tail_nonvacuous",
+      "id": "C2",
+      "informal_statement": "For every integer `U >= 31`, the fixed symbolic CNF formula `encF ()` (`F(4, 7, 30, 3)`)\n  is well-formed, and if `encF ()` is unsatisfiable then `S(3; 4, 7, U) = 20U - 1`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering fixes the same Unit-indexed F for each U ≥ 31, including 31. WellFormed is a separate conjunct. Only ¬Satisfiable F is required for SchurValue at 20U − 1, with no direct-cell premise or upper cutoff. The natural and integer domains agree here."
+      "is_main": true,
+      "lean_theorem": "SchurT2.symbolic_tail",
+      "lean_statement_sha256": "807535b205828dec99a412af856ad779576f20a69989ed4abc703404387ab2e0",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.symbolic_tail_nonvacuous"
     },
     {
       "claim_id": "C3",
-      "is_main": true,
-      "lean_theorem": "SchurT2.cell_D",
-      "informal_statement": "For every integer `u >= 7`, `7 <= u`, the direct CNF formula `encD u` (`D(20u - 1; 4, 7, u)`) is well-formed, and if `encD u` is unsatisfiable then `S(3; 4, 7, u) = 20u - 1`.",
-      "lean_statement_sha256": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1",
-      "nonvacuous_witness": "SchurT2Sanity.cell_D_nonvacuous",
+      "id": "C3",
+      "informal_statement": "For every integer `u >= 7`, `7 <= u`, the direct CNF formula `encD u`\n  (`D(20u - 1; 4, 7, u)`) is well-formed, and if `encD u` is unsatisfiable then\n  `S(3; 4, 7, u) = 20u - 1`.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering preserves the input 7 ≤ u and the repeated first conjunct of CellStatement. The second conjunct gives nonzero literals for D(20u − 1) and the third uses only the UNSAT of that cell for the adjacent bounds. All integers from 7 onward are included, even beyond 30."
+      "is_main": true,
+      "lean_theorem": "SchurT2.cell_D",
+      "lean_statement_sha256": "a3134530c11a1b83a8a8805c7d54c9934487b729c56dc809689df3267cc362c1",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.cell_D_nonvacuous"
     },
     {
       "claim_id": "C4",
-      "is_main": true,
-      "lean_theorem": "SchurT2.lower_holds",
-      "informal_statement": "For every integer `u >= 7`, the explicit 3-colouring `colOf (lowF u)` of `[1, 20u - 2]` (colour 0 on `{1, 2, 18, 19}` and `{20u - 20, 20u - 19, 20u - 3, 20u - 2}`, colour 1 on `[3, 17]` and `[20u - 18, 20u - 4]`, and colour 2 on `[20, 20u - 21]`) contains no monochromatic solution of `x_1 + x_2 + x_3 = x_4` in colour 0, `x_1 + ... + x_6 = x_7` in colour 1, or `x_1 + ... + x_(u-1) = x_u` in colour 2.",
-      "lean_statement_sha256": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b",
-      "nonvacuous_witness": "SchurT2Sanity.lower_holds_nonvacuous",
+      "id": "C4",
+      "informal_statement": "For every integer `u >= 7`, the explicit 3-colouring `colOf (lowF u)` of `[1, 20u - 2]`\n  (colour 0 on `{1, 2, 18, 19}` and `{20u - 20, 20u - 19, 20u - 3, 20u - 2}`, colour 1 on\n  `[3, 17]` and `[20u - 18, 20u - 4]`, and colour 2 on `[20, 20u - 21]`) contains no\n  monochromatic solution of `x_1 + x_2 + x_3 = x_4` in colour 0, `x_1 + ... + x_6 = x_7`\n  in colour 1, or `x_1 + ... + x_(u-1) = x_u` in colour 2.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering gives the very same total colouring, restricted by Good to 1 through 20u − 2 for all u ≥ 7. The strict middle test ends at 20u − 21, followed by two zeros, fifteen ones and two zeros. The first 19 points have the stated 2,15,2 run lengths. Reduction modulo 3 preserves every output. Summand counts are 3, 6 and u − 1 with repetition, and the sum must have the same colour in range."
+      "is_main": true,
+      "lean_theorem": "SchurT2.lower_holds",
+      "lean_statement_sha256": "cc340682fb953e06aa727acd197df11545e70044dab6d4655df23a3af4ebc58b",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.lower_holds_nonvacuous"
     },
     {
       "claim_id": "C5",
-      "is_main": true,
-      "lean_theorem": "SchurT2.dir_model",
-      "informal_statement": "For every natural number `N`, every integer `u >= 2`, and every 3-colouring `chi : Nat -> Fin 3` that is good on `[1, N]` for parameters `(4, 7, u)`, the direct CNF formula `dirClauses N [4, 7, u]` is satisfiable.",
-      "lean_statement_sha256": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331",
-      "nonvacuous_witness": "SchurT2Sanity.dir_model_nonvacuous",
+      "id": "C5",
+      "informal_statement": "For every natural number `N`, every integer `u >= 2`, and every 3-colouring\n  `chi : Nat -> Fin 3` that is good on `[1, N]` for parameters `(4, 7, u)`, the direct CNF\n  formula `dirClauses N [4, 7, u]` is satisfiable.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering quantifies over every natural N, every u ≥ 2 and every total χ, with only goodness on 1 through N needed for the indicated SAT assertion. The assignment is existential with no extra agreement condition or converse. At N = 0 the empty formula is intentional. At u = 2 a singleton excludes the third colour even for nonempty intervals."
+      "is_main": true,
+      "lean_theorem": "SchurT2.dir_model",
+      "lean_statement_sha256": "e63cda378738ca7fa059e0d1a06620cf661ebc3f1109734f8ab3512ce7ea7331",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.dir_model_nonvacuous"
     },
     {
       "claim_id": "C6",
-      "is_main": false,
-      "lean_theorem": "SchurT2.restricts",
-      "informal_statement": "For all parameters `k : Fin 3 -> Nat`, all `N <= N'`, and every 3-colouring `chi : Nat -> Fin 3`, if `chi` is good on `[1, N']` for `k` then `chi` is good on `[1, N]` for `k` (confirming that `SchurValue` characterizes the exact least forcing threshold).",
-      "lean_statement_sha256": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc",
-      "nonvacuous_witness": "SchurT2Sanity.restricts_nonvacuous",
+      "id": "C6",
+      "informal_statement": "For all parameters `k : Fin 3 -> Nat`, all `N <= N'`, and every 3-colouring\n  `chi : Nat -> Fin 3`, if `chi` is good on `[1, N']` for `k` then `chi` is good on\n  `[1, N]` for `k` (confirming that `SchurValue` characterizes the exact least forcing\n  threshold).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering keeps arbitrary k, natural bounds N ≤ N′ and the identical χ in the implication from larger to smaller. Equality, zero bounds and k values 0 or 1 are permitted. A forbidden list at N would also work at N′. This makes a good witness at n − 1 sufficient for all lesser positive bounds."
+      "is_main": false,
+      "lean_theorem": "SchurT2.restricts",
+      "lean_statement_sha256": "0096ae2a1192071b092c8716c0196657974cf044a6baa896d12a5ea8b45d54fc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.restricts_nonvacuous"
     },
     {
       "claim_id": "C7",
-      "is_main": false,
-      "lean_theorem": "SchurT2.smallValue",
-      "informal_statement": "`S(3; 3, 3, 2) = 5`: `1 <= 5`, `[1, 4]` admits a good 3-colouring for `(3, 3, 2)`, and `[1, 5]` admits none (where colour 2 avoids `x_1 = x_2` and is unusable, recovering the classical 2-colour Schur number `S(2) = 5`).",
-      "lean_statement_sha256": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e",
-      "nonvacuous_witness": null,
+      "id": "C7",
+      "informal_statement": "`S(3; 3, 3, 2) = 5`: `1 <= 5`, `[1, 4]` admits a good 3-colouring for `(3, 3, 2)`, and\n  `[1, 5]` admits none (where colour 2 avoids `x_1 = x_2` and is unusable, recovering the\n  classical 2-colour Schur number `S(2) = 5`).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering expands SmallValue to positivity of 5, existence on 1 through 4 and exclusion of every good colouring on 1 through 5. With parameter 2 each occurrence of colour 2 supplies its own singleton sum. The other two colours forbid x + y = z including x = y. This gives the least forcing value under the ledger convention."
+      "is_main": false,
+      "lean_theorem": "SchurT2.smallValue",
+      "lean_statement_sha256": "ef4adcb8a1ec094ddbc31e1eadf70d054db0502e1dcdbf062b209e597609523e",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
       "claim_id": "C8",
-      "is_main": true,
-      "lean_theorem": "SchurT2.control_sat",
-      "informal_statement": "For all natural numbers `B >= 1` and `J >= 1`, the control CNF formula `F_ctl(4, 7, B, J)` (`symClauses 4 7 B J (-2)`: the clauses K1–K7 of `F(4, 7, B, J)` over the lattice `E(20, B, -2)`, where `M = 4 * 7 - 7 - 1 = 20`) is satisfiable. Source: \"every control formula `F_ctl(4, 7, B, J)` is necessarily satisfiable. An encoder or solver reporting UNSAT on `F_ctl` is therefore provably faulty.\"",
-      "lean_statement_sha256": "d6cfffb2923853484e36df59819df5adef0c1772ed90bcce81a6ffb724334f40",
-      "nonvacuous_witness": "SchurT2Sanity.control_sat_nonvacuous",
+      "id": "C8",
+      "informal_statement": "For all natural numbers `B >= 1` and `J >= 1`, the control CNF formula\n  `F_ctl(4, 7, B, J)` (`symClauses 4 7 B J (-2)`: the clauses K1–K7 of `F(4, 7, B, J)`\n  over the lattice `E(20, B, -2)`, where `M = 4 * 7 - 7 - 1 = 20`) is satisfiable.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering has exactly B,J ≥ 1 and positive satisfiability for top −2 at s = 4, t = 7. All K1–K7 use M = 20 and the same lattice with 20(2B + 1) − 2 ≥ 58 points. At B = 1 only the last row vanishes. K1 and the c = 1 clauses remain. J has no further bound. An UNSAT report for this exact formula would contradict the result."
+      "is_main": true,
+      "lean_theorem": "SchurT2.control_sat",
+      "lean_statement_sha256": "d6cfffb2923853484e36df59819df5adef0c1772ed90bcce81a6ffb724334f40",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.control_sat_nonvacuous"
     },
     {
       "claim_id": "C9",
-      "is_main": true,
-      "lean_theorem": "SchurT2.block_sat",
-      "informal_statement": "For all natural numbers `s, t, B, J` with `4 <= s <= t`, `B >= 1` and `J >= 1`, writing `M = st - t - 1`, if `B <= M - 1` or `J (B - M) <= M - 2` (integer arithmetic), then the symbolic CNF formula `F(s, t, B, J)` (`symClauses s t B J (-1)`: the clauses K1–K7 over the lattice `E(M, B, -1)`) is satisfiable. Source: \"Thus `β` gives a satisfying assignment whenever `B <= M - 1` or `J(B - M) <= M - 2`.\"",
-      "lean_statement_sha256": "f9633b8280e8594af4c78867871623cd367fda5c10c2739ce48ca524137f21fa",
-      "nonvacuous_witness": "SchurT2Sanity.block_sat_nonvacuous",
+      "id": "C9",
+      "informal_statement": "For all natural numbers `s, t, B, J` with `4 <= s <= t`, `B >= 1` and `J >= 1`, writing\n  `M = st - t - 1`, if `B <= M - 1` or `J (B - M) <= M - 2` (integer arithmetic), then the\n  symbolic CNF formula `F(s, t, B, J)` (`symClauses s t B J (-1)`: the clauses K1–K7 over\n  the lattice `E(M, B, -1)`) is satisfiable.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "justification": "The rendering retains the four natural parameters, 4 ≤ s ≤ t, B,J ≥ 1 and precisely the stated inclusive disjunction. Since (s − 1)t ≥ 12, M ≥ 11 with no truncation. Each difference outside M is signed, including B − M. B = M and equality in the product bound are included. K1–K7 use top −1 throughout. This asserts existence of a model, constructed in Block.lean using bcol, bR and bP, with no converse or assertion beyond the guard."
+      "is_main": true,
+      "lean_theorem": "SchurT2.block_sat",
+      "lean_statement_sha256": "f9633b8280e8594af4c78867871623cd367fda5c10c2739ce48ca524137f21fa",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchurT2Sanity.block_sat_nonvacuous"
+    }
+  ],
+  "external_hypotheses": [
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encF ())",
+      "citation": "¬ Satisfiable (encF ()) in SchurT2.main and SchurT2.symbolic_tail. External UNSAT record sources/external-checks/links/F-4-7-30-3.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 7)",
+      "citation": "¬ Satisfiable (encD 7) in SchurT2.main at u = 7 and SchurT2.cell_D at u = 7. External UNSAT record sources/external-checks/links/D-4-7-7.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 8)",
+      "citation": "¬ Satisfiable (encD 8) in SchurT2.main at u = 8 and SchurT2.cell_D at u = 8. External UNSAT record sources/external-checks/links/D-4-7-8.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 9)",
+      "citation": "¬ Satisfiable (encD 9) in SchurT2.main at u = 9 and SchurT2.cell_D at u = 9. External UNSAT record sources/external-checks/links/D-4-7-9.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 10)",
+      "citation": "¬ Satisfiable (encD 10) in SchurT2.main at u = 10 and SchurT2.cell_D at u = 10. External UNSAT record sources/external-checks/links/D-4-7-10.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 11)",
+      "citation": "¬ Satisfiable (encD 11) in SchurT2.main at u = 11 and SchurT2.cell_D at u = 11. External UNSAT record sources/external-checks/links/D-4-7-11.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 12)",
+      "citation": "¬ Satisfiable (encD 12) in SchurT2.main at u = 12 and SchurT2.cell_D at u = 12. External UNSAT record sources/external-checks/links/D-4-7-12.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 13)",
+      "citation": "¬ Satisfiable (encD 13) in SchurT2.main at u = 13 and SchurT2.cell_D at u = 13. External UNSAT record sources/external-checks/links/D-4-7-13.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 14)",
+      "citation": "¬ Satisfiable (encD 14) in SchurT2.main at u = 14 and SchurT2.cell_D at u = 14. External UNSAT record sources/external-checks/links/D-4-7-14.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 15)",
+      "citation": "¬ Satisfiable (encD 15) in SchurT2.main at u = 15 and SchurT2.cell_D at u = 15. External UNSAT record sources/external-checks/links/D-4-7-15.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 16)",
+      "citation": "¬ Satisfiable (encD 16) in SchurT2.main at u = 16 and SchurT2.cell_D at u = 16. External UNSAT record sources/external-checks/links/D-4-7-16.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 17)",
+      "citation": "¬ Satisfiable (encD 17) in SchurT2.main at u = 17 and SchurT2.cell_D at u = 17. External UNSAT record sources/external-checks/links/D-4-7-17.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 18)",
+      "citation": "¬ Satisfiable (encD 18) in SchurT2.main at u = 18 and SchurT2.cell_D at u = 18. External UNSAT record sources/external-checks/links/D-4-7-18.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 19)",
+      "citation": "¬ Satisfiable (encD 19) in SchurT2.main at u = 19 and SchurT2.cell_D at u = 19. External UNSAT record sources/external-checks/links/D-4-7-19.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 20)",
+      "citation": "¬ Satisfiable (encD 20) in SchurT2.main at u = 20 and SchurT2.cell_D at u = 20. External UNSAT record sources/external-checks/links/D-4-7-20.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 21)",
+      "citation": "¬ Satisfiable (encD 21) in SchurT2.main at u = 21 and SchurT2.cell_D at u = 21. External UNSAT record sources/external-checks/links/D-4-7-21.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 22)",
+      "citation": "¬ Satisfiable (encD 22) in SchurT2.main at u = 22 and SchurT2.cell_D at u = 22. External UNSAT record sources/external-checks/links/D-4-7-22.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 23)",
+      "citation": "¬ Satisfiable (encD 23) in SchurT2.main at u = 23 and SchurT2.cell_D at u = 23. External UNSAT record sources/external-checks/links/D-4-7-23.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 24)",
+      "citation": "¬ Satisfiable (encD 24) in SchurT2.main at u = 24 and SchurT2.cell_D at u = 24. External UNSAT record sources/external-checks/links/D-4-7-24.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 25)",
+      "citation": "¬ Satisfiable (encD 25) in SchurT2.main at u = 25 and SchurT2.cell_D at u = 25. External UNSAT record sources/external-checks/links/D-4-7-25.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 26)",
+      "citation": "¬ Satisfiable (encD 26) in SchurT2.main at u = 26 and SchurT2.cell_D at u = 26. External UNSAT record sources/external-checks/links/D-4-7-26.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 27)",
+      "citation": "¬ Satisfiable (encD 27) in SchurT2.main at u = 27 and SchurT2.cell_D at u = 27. External UNSAT record sources/external-checks/links/D-4-7-27.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 28)",
+      "citation": "¬ Satisfiable (encD 28) in SchurT2.main at u = 28 and SchurT2.cell_D at u = 28. External UNSAT record sources/external-checks/links/D-4-7-28.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 29)",
+      "citation": "¬ Satisfiable (encD 29) in SchurT2.main at u = 29 and SchurT2.cell_D at u = 29. External UNSAT record sources/external-checks/links/D-4-7-29.json reports s VERIFIED UNSAT. This premise remains outside Lean."
+    },
+    {
+      "class": "explicit_conditional_hypothesis",
+      "name": "¬ Satisfiable (encD 30)",
+      "citation": "¬ Satisfiable (encD 30) in SchurT2.main at u = 30 and SchurT2.cell_D at u = 30. External UNSAT record sources/external-checks/links/D-4-7-30.json reports s VERIFIED UNSAT. This premise remains outside Lean."
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.CellStatement",
-      "justification": "The value uses 20u − 1 only in a proposition also requiring 7 ≤ u, and C3 supplies this premise. Thus 20u ≥ 140 and the threshold and its predecessor are ordinary integer differences.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The first conjunct requires 7 ≤ u, so 20u ≥ 140 and subtraction of 1 gives a positive endpoint. A smaller u already falsifies the conjunction independently of D."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.Conjecture47",
-      "justification": "The universal implication tests 7 ≤ u before requiring the value. Its smallest threshold is 139, so natural subtraction never shortens the requested interval.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The implication only calls for a threshold when u ≥ 7. Then 20u − 1 ≥ 139 and the next predecessor is 20u − 2. Natural subtraction loses no eligible integer."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.HasSolution",
-      "justification": "At k ≥ 2 the length is literally k − 1. At k = 2 a singleton is allowed. At k = 0 or 1 the only candidate is empty with total 0, which fails 1 ≤ total. This convention affects neither the positive arities used nor the unrestricted restriction implication.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "For k ≥ 2 the length is exactly k − 1, including a singleton at k = 2. At k = 0 or 1 only the empty list fits, and its zero sum violates 1 ≤ total xs. The unrestricted restriction theorem preserves this empty solution set."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.SchurValue",
-      "justification": "The separate conjunct 1 ≤ n rules out a spurious value at n = 0. At n = 1 the predecessor correctly describes the empty interval, and at larger n it is the usual n − 1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The conjunct 1 ≤ n rules out n = 0. At n = 1 the predecessor is exactly 0 and the smaller interval really is empty. At larger n the test uses adjacent endpoints."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.block_sat",
-      "justification": "Under 4 ≤ s ≤ t, st − t = (s − 1)t ≥ 12, so both natural subtractions give M ≥ 11 exactly. The cast precedes both right-side subtractions and both operands of B − M are integers. At B = M the product is zero. At (4,4,14,3) it equals 9 = M − 2 and passes.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "From t ≥ s ≥ 4 one gets st − t = (s − 1)t ≥ 12. Both Nat subtractions in M are exact. The two comparisons use Int after casting M, so B − M stays negative for B < M and the right branch includes B = M."
     },
     {
-      "kind": "modulo_operator",
       "declaration": "SchurT2.colOf",
-      "justification": "The modulus is the positive natural 3. The Fin bound follows from Nat.mod_lt. Every lowF branch returns 0, 1 or 2, so the remainder leaves the explicit colouring unchanged. The sanity input 4 reduces to 1 for a general function.",
-      "blocking": false
+      "kind": "modulo_operator",
+      "status": "safe",
+      "justification": "The divisor is the fixed positive natural 3. Remainders are below 3 as required by Fin 3, and every branch of lowF already gives 0, 1 or 2. Reduction preserves each specified colour."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirBase",
-      "justification": "Each generated label i is in 1 through ks.length. Hence i − 1 is exact and take consumes just the preceding entries, namely 0, 1 or 2 entries for [4,7,u]. An oversized take would return all of ks, but cannot occur. Each width uses signed subtraction after casting k.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "dirClauses supplies 1 ≤ i ≤ ks.length. Taking i − 1 entries therefore counts exactly the preceding blocks. The widths subtract 1 after casting to Int, and for [4,7,u] only 4 and 7 can occur before the current entry."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirClauses",
-      "justification": "The inclusive label loop 1 through ks.length makes 0 ≤ i − 1 < ks.length. The getD default 0 is unreachable, including for an empty ks where the loop never runs. The actual list selects 4, 7 and u in order.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The inclusive loop starts at 1 and ends at ks.length, so 0 ≤ i − 1 < ks.length on every iteration. The fallback 0 in getD is unreachable, and [4,7,u] gives exactly three families."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirKR",
-      "justification": "For k ≥ 2 the natural upper bound k − 1 is exact and k = 2 produces no transitions. Always 1 ≤ y ≤ N, so N − y gives exactly the admissible positive addends, none at y = N. The final layer casts k before subtracting. For encD 1 layer 0 still yields positive codes, and encD 0 has no positions.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The y loop ensures 1 ≤ y ≤ N, hence N − y admits exactly the positive addends fitting the interval. At y = N none fit. For k ≥ 2 the depth bound k − 1 is exact, with no transitions at k = 2. In encD the cases u = 0 and 1 require only nonzero literals, with no positions at 0 and signed final depth 0 for the third family at 1."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.dirR",
-      "justification": "The displayed differences use integer j and x with N already cast. Ordinary layers start at j = 1 and positions at x = 1. Even at encD 1 the final third-family layer j = 0 gives 11N + x, nonzero despite reuse of second-family codes.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Both j and x are Int and N is cast before multiplication. For 1 ≤ x ≤ N, x − 1 indexes N consecutive entries. At u = 1 the third base is 12N + 1, so layer zero gives 11N + x, still positive despite overlap with the second family. No such overlap occurs for u ≥ 2."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.encD",
-      "justification": "For u ≥ 1 the length 20u − 1 is exact. At u = 0 it truncates to 0 and all direct loops over points vanish. C1 asks only for nonzero literals there, and every UNSAT use of encD has u ≥ 7.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "At u = 0 the truncated endpoint is 0. All position loops are empty, so the all-natural well-formedness claim holds there. For u ≥ 1 the endpoint is exact, and every direct UNSAT implication requires u ≥ 7."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exIndex",
-      "justification": "The entire displacement b − exLo is signed. On the enumerated row it starts at zero and ends at the row length minus one. Generated K5 coordinates are also valid because 1 ≤ c ≤ min(B,M) and −M ≤ top when c = M.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The offset, b and lower endpoint are integers. Subtracting exLo gives displacement 0 at the first valid b and increases by 1 along the row, even when the row begins at −B. Generated triples and seeds use in-row coordinates."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exN",
-      "justification": "The count uses integer arithmetic and equals M(2B + 1) + top for M > 0. The final row has B + top + 1 entries, nonnegative at both cutoffs. Its only zero case is B = 1 at top −2 and 58 points still remain there.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The count is signed throughout. For M ≥ 11 it is B + (M − 1)(2B + 1) + (top + B + 1). The final contribution is B or B − 1 for the two cutoffs, hence nonnegative even when the control top row is empty at B = 1."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exOff",
-      "justification": "Row 0 takes the separate zero branch. Otherwise a is cast to Int before subtracting 1, with a ≥ 1. The offset skips exactly B first-row points and a − 1 complete rows of width 2B + 1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Row zero returns 0 directly. In the other branch a ≥ 1 and the cast precedes subtraction. B + (a − 1)(2B + 1) skips the B initial points and exactly a − 1 full interior rows."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.exPairs",
-      "justification": "The outer List.range forces a1 ≤ M, so M + 1 − a1 is at least 1 and includes a2 = M − a1. The signed b2 intersection enforces both the input row and b1 + b2 − shift in the result row. Equal inputs are allowed.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "List.range (M + 1) gives a₁ ≤ M. The inner length M + 1 − a₁ is positive and includes a₂ = M − a₁ as its last index. The shifted offset arithmetic is signed, with both the input and output bounds imposed on b₂."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.irange",
-      "justification": "Only the final integer length hi − lo + 1 is converted by toNat. An inverted interval gives length zero, equality gives one, and negative coordinates survive. In particular the control last row at B = 1 is correctly empty.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Int.toNat acts on the length hi − lo + 1, never on either endpoint. This gives zero for reversed bounds and includes both endpoints otherwise. Adding an integer offset to lo preserves negative coordinates."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.lowF",
-      "justification": "For u ≥ 7 the moving subtrahends 20, 19 and 4 are all below 20u. The strict test x < 20u − 20 makes 20u − 21 the last middle point. The next two inclusive tests end at 20u − 19 and 20u − 4.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "At u ≥ 7, 20u ≥ 140 dominates all subtrahends 20, 19 and 4. The strict test ends the middle run at 20u − 21. The next two inclusive tests end the first two upper runs at 20u − 19 and 20u − 4, leaving the final two points colour 0."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.lower_holds",
-      "justification": "At u = 7 the length is 138 and it grows by 20 per step. Thus 20u − 2 is the exact predecessor of 20u − 1 throughout C4, with endpoints 1 and 20u − 2 included by Good.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The hypothesis yields 20u − 2 ≥ 138. This is precisely the predecessor of 20u − 1, so the colouring is required on the full nonempty lower interval."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.nrange",
-      "justification": "List.range uses length (hi + 1) ∸ lo. This is zero exactly for hi < lo, one for equal endpoints and otherwise gives the full inclusive range after translation by lo. In particular nrange 1 0 is empty.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "For lo ≤ hi the length hi + 1 − lo counts both endpoints, including a singleton at equality. For hi < lo the natural length is zero as required, in particular for an exhausted addend range 1 through 0."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symClauses",
-      "justification": "The common natural expression st − t − 1 equals 20 in C1, C2 and C8. In C9, st − t ≥ 12, so M ≥ 11. Every exN, exPairs and symKP call and the upper bound min(B,M) therefore use the intended M with at least one c.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Every compared use fixes (4,7) or assumes 4 ≤ s ≤ t. Then st ≥ t + 12 and M = st − t − 1 ≥ 11 with no saturation. The same M controls the row count, triples and the nonempty range 1 through min(B,M)."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symKP",
-      "justification": "The previous step is ↑j − 1 in Int with j ranging from 1 through J. It starts at 0. The seed uses −↑c, and the exclusion range contains both 0 and J. Shifts and coordinates remain signed.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "Transition depths j run from 1 through J and are converted to Int before subtracting 1. Thus the predecessor starts at 0 and ends at J − 1. The seed uses signed −c, and 1 ≤ c ≤ min(B,M) puts it inside row c even at c = M ≥ 11 with top −2."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symKR",
-      "justification": "For both blocks k = s or t is at least 4. The natural j loop covers exactly 2 through k − 1, the previous and final layers subtract in Int, and signed n − 1 ends the full point range since n ≥ 32.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The natural loop bound k − 1 uses k = s or t, both at least 4 in the symbolic claims. It includes the final transition. The point bound n − 1 and the cast depth differences are integer operations, so all indices 0 through n − 1 and depths 1 through k − 1 are retained."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symP",
-      "justification": "The argument c is an integer obtained from a positive constant. Thus c − 1 starts at 0. The stride ↑J + 1 reserves separate layers for every j from 0 through J, without overlap between constants.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The constant c is an Int in this expression, with c ≥ 1 at calls. The factor (c − 1)(J + 1) skips entire preceding groups of layers. With 0 ≤ j ≤ J and 0 ≤ e < n, adjacent groups have disjoint consecutive positive codes."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symPB",
-      "justification": "The offset (↑t − 1)n is signed, t ≥ 4 and n is positive. The P block begins immediately after the last of the t − 1 second-family layers.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The cast of t precedes subtraction in Int. Since t ≥ 4 and n is positive, (t − 1)n is the full second reachability block width, placing the first P variable immediately after its last entry."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symR",
-      "justification": "Both j and n are integers. Used layers range from 1 to k − 1, so the first offset is zero and each succeeding layer advances by n, with e in 0 through n − 1.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The layer j is an integer between 1 and k − 1 in generated clauses. Thus (j − 1)n + e starts at zero and ends at (k − 1)n − 1 for 0 ≤ e < n. Only labels 1 and 2 use this selector."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symR2",
-      "justification": "The cast of s to Int precedes subtraction. Since s ≥ 4, adding (s − 1)n to symR1 skips exactly the entire first block. In the fixed 4,7 cases this is 3n.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "The subtraction uses the integer cast of s. With s ≥ 4 the positive offset (s − 1)n skips all layers of the first family, whose last index is symR1 n + (s − 1)n − 1."
     },
     {
-      "kind": "nat_truncating_sub",
       "declaration": "SchurT2.symbolic_tail",
-      "justification": "U ≥ 31 gives 20U ≥ 620. The first upper bound is 619 and the lower bound 618. Neither natural difference truncates and the fixed formula has no dependence on U.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "status": "safe",
+      "justification": "For 31 ≤ U the natural product is at least 620, so the endpoint 20U − 1 is at least 619 and its predecessor is exactly 20U − 2. The fixed formula imposes no upper bound on U."
     }
-  ],
-  "shipped_source_files": 14
+  ]
 }
